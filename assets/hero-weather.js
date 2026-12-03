@@ -2,6 +2,8 @@
    - 날씨: Open-Meteo 무료 API (부산 35.18, 129.08), 30분마다 다시 확인
    - 비 → 우산 쓴 아이들 / 눈 → 눈밭 / 한여름·28도 이상 → 해운대 바다 / 흐림·안개 → 연날리기 / 밤 → 담요 텐트 책읽기
      맑음 → 계절(봄 벚꽃, 여름 바다, 가을 낙엽, 겨울 공원)
+   - 2026-12-04 대표님 요청: 부산은 겨울에도 따뜻한 편 → 겨울 맑은 날은 기온별로 옷차림 다르게
+     5도 미만 두꺼운 패딩(눈 없는 바닷가 공원) / 5~10도 가벼운 패딩·조끼, 모자 없음 / 10도 이상 플리스·가디건, 모자·목도리 없음
    - 교육 프로그램 페이지 그림(11개 영역)은 그대로. 휴대폰·태블릿은 홈 그림 자체를 숨김 */
 (function () {
   var art = document.querySelector('.home-hero .hero-art');
@@ -15,7 +17,9 @@
     sea: '여름 해운대 바다에서 물놀이하며 웃는 아이들',
     spring: '봄날 벚꽃 아래를 뛰어노는 아이들',
     autumn: '가을 낙엽 더미에서 노는 아이들',
-    winter: '맑은 겨울날 공원에서 비눗방울 놀이를 하는 아이들',
+    winter: '추운 겨울날 부산 바닷가 공원에서 비눗방울 놀이를 하는 아이들',
+    'winter-mild': '포근한 겨울날 부산 바닷가 산책길에서 뛰노는 아이들',
+    'winter-warm': '따뜻한 겨울 오후 부산 바닷가 잔디밭에서 바람개비를 들고 노는 아이들',
     cloudy: '흐린 날 바닷가 언덕에서 연을 날리는 아이들',
     night: '밤에 담요 텐트 안에서 그림책을 읽는 아이들'
   };
@@ -50,11 +54,13 @@
     if (!day) return 'night';
     if (t >= 28 || (mo >= 7 && mo <= 8 && c <= 2)) return 'sea';
     if (c === 3 || c === 45 || c === 48) return 'cloudy';
-    return season(mo);
+    var s = season(mo);
+    if (s === 'winter' && t != null) { if (t >= 10) return 'winter-warm'; if (t >= 5) return 'winter-mild'; }
+    return s;
   };
   var badge = null, ai = null, current = '';
   var show = function (key, info) {
-    var url = BASE + key + '.jpg' + VER;
+    var url = BASE + key + '.jpg' + (/^winter/.test(key) ? '?v=2' : VER);
     var done = function () {
       if (current !== key) { img.style.opacity = '0'; setTimeout(function () { img.src = url; img.alt = ALT[key] + ' (AI로 만든 이미지)'; img.style.opacity = '1'; }, current ? 250 : 0); }
       current = key; art.classList.add('wx');
