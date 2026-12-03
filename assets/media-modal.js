@@ -278,3 +278,23 @@
       return open({ title: t2, kicker: tag ? tag.textContent.trim() : '부모교육행사', html: '<div class="mm-pe">' + (top ? top.outerHTML : '') + (body ? body.outerHTML : '') + '</div>', area: '부모교육행사', program: t2, ctaText: '이 행사 상담하기' }); }
   });
 })();
+
+/* 2026-12-03 수업컨텐츠영상 자동재생 보완: 휴대폰(특히 아이폰)에서 소리 있는 자동재생이 막히면
+   소리를 끈 채 바로 재생하고 '🔊 소리 켜기' 버튼을 띄운다 */
+(function () {
+  if (window.__mmAutoFix) return; window.__mmAutoFix = 1;
+  function fix(v) {
+    if (!v || v.__af) return; v.__af = 1;
+    var p = v.play && v.play(); if (!p || !p.catch) return;
+    p.catch(function () {
+      v.muted = true; v.play().catch(function () {});
+      var box = v.closest('.mm-video') || v.parentNode; if (!box) return;
+      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = '🔊 소리 켜기';
+      b.style.cssText = 'position:absolute;right:12px;top:12px;z-index:5;border:0;border-radius:999px;padding:8px 14px;background:rgba(3,17,56,.8);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer';
+      b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); v.muted = false; v.play().catch(function () {}); b.remove(); };
+      box.appendChild(b);
+    });
+  }
+  new MutationObserver(function () { document.querySelectorAll('.mm-video video[autoplay]').forEach(fix); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
