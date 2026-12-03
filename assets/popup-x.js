@@ -1,9 +1,9 @@
 /* 2026-12-04 대표님 요청: 모든 팝업 오른쪽 위 X는 그대로, 팝업 안이 길어 스크롤이 생길 때만 오른쪽 아래에도 X 표시 */
 (function () {
   if (window.__jbPopX) return; window.__jbPopX = 1;
-  var SEL = '.seminar-overlay, .mm, .mz, .bio-ov, .shopv, .nt-reader, .gx, .zx, .jb-zv, [role="dialog"], [aria-modal="true"]';
+  var SEL = 'dialog[open], .seminar-overlay, .mm, .mz, .bio-ov, .shopv, .nt-reader, .gx, .zx, .jb-zv, [role="dialog"], [aria-modal="true"]';
   var SKIP = '#jbA2, .jba2';
-  var CLOSE = '.seminar-close, .mm-x, .mz-x, .bio-x, .shopv-x, .nt-x, .gx-x, .zx-x, [aria-label*="닫기"], [aria-label*="close" i]';
+  var CLOSE = '.mb-close, .seminar-close, .mm-x, .mz-x, .bio-x, .shopv-x, .nt-x, .gx-x, .zx-x, [aria-label*="닫기"], [aria-label*="close" i]';
   var css = document.createElement('style');
   css.textContent = '.jb-px2{position:fixed;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#031138;font:700 26px/46px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(3,17,56,.22);display:none}.jb-px2:hover{background:#FEBE3E}.nt-x2w{display:none!important}';
   document.head.appendChild(css);
@@ -14,8 +14,8 @@
     for (var i = 0; i < list.length; i++) { var e = list[i]; if (e.scrollHeight - e.clientHeight < 60) continue; var oy = getComputedStyle(e).overflowY; if (oy !== 'auto' && oy !== 'scroll') continue; if (e.clientHeight > bh && e.clientHeight > 160) { best = e; bh = e.clientHeight; } }
     return best;
   }
-  function closer(ov) { var c = ov.querySelectorAll(CLOSE); for (var i = 0; i < c.length; i++) { if (!c[i].classList.contains('jb-px2') && !c[i].closest('.nt-x2w')) return c[i]; } return null; }
-  function btn(ov) { var b = map.get(ov); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'jb-px2'; b.setAttribute('aria-label', '닫기'); b.textContent = '×'; b.addEventListener('click', function (e) { e.preventDefault(); var c = closer(ov); if (c) c.click(); setTimeout(tick, 60); }); document.body.appendChild(b); map.set(ov, b); } return b; }
+  function closer(ov) { var c = ov.querySelectorAll(CLOSE); for (var i = 0; i < c.length; i++) { if (!c[i].classList.contains('jb-px2') && c[i].tagName !== 'DIALOG' && !c[i].closest('.nt-x2w')) return c[i]; } return null; }
+  function btn(ov) { var b = map.get(ov); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'jb-px2'; b.setAttribute('aria-label', '닫기'); b.textContent = '×'; b.addEventListener('click', function (e) { e.preventDefault(); var c = closer(ov); if (c) c.click(); setTimeout(tick, 60); }); map.set(ov, b); } var host = ov.tagName === 'DIALOG' ? ov : document.body; if (b.parentNode !== host) host.appendChild(b); return b; }
   function tick() {
     var ovs = document.querySelectorAll(SEL), seen = new Set();
     for (var i = 0; i < ovs.length; i++) {
