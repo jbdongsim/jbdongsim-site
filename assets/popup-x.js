@@ -1,0 +1,38 @@
+/* 2026-12-04 대표님 요청: 모든 팝업 오른쪽 위 X는 그대로, 팝업 안이 길어 스크롤이 생길 때만 오른쪽 아래에도 X 표시 */
+(function () {
+  if (window.__jbPopX) return; window.__jbPopX = 1;
+  var SEL = '.seminar-overlay, .mm, .mz, .bio-ov, .shopv, .nt-reader, .gx, .zx, .jb-zv, [role="dialog"], [aria-modal="true"]';
+  var SKIP = '#jbA2, .jba2';
+  var CLOSE = '.seminar-close, .mm-x, .mz-x, .bio-x, .shopv-x, .nt-x, .gx-x, .zx-x, [aria-label*="닫기"], [aria-label*="close" i]';
+  var css = document.createElement('style');
+  css.textContent = '.jb-px2{position:fixed;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#031138;font:700 26px/46px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(3,17,56,.22);display:none}.jb-px2:hover{background:#FEBE3E}.nt-x2w{display:none!important}';
+  document.head.appendChild(css);
+  var map = new Map();
+  function vis(el) { if (!el.isConnected) return false; var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.05) return false; var r = el.getBoundingClientRect(); return r.width > 200 && r.height > 160 && r.bottom > 0 && r.top < innerHeight; }
+  function scroller(ov) {
+    var best = null, bh = 0, list = [ov].concat([].slice.call(ov.querySelectorAll('*')));
+    for (var i = 0; i < list.length; i++) { var e = list[i]; if (e.scrollHeight - e.clientHeight < 60) continue; var oy = getComputedStyle(e).overflowY; if (oy !== 'auto' && oy !== 'scroll') continue; if (e.clientHeight > bh && e.clientHeight > 160) { best = e; bh = e.clientHeight; } }
+    return best;
+  }
+  function closer(ov) { var c = ov.querySelectorAll(CLOSE); for (var i = 0; i < c.length; i++) { if (!c[i].classList.contains('jb-px2') && !c[i].closest('.nt-x2w')) return c[i]; } return null; }
+  function btn(ov) { var b = map.get(ov); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'jb-px2'; b.setAttribute('aria-label', '닫기'); b.textContent = '×'; b.addEventListener('click', function (e) { e.preventDefault(); var c = closer(ov); if (c) c.click(); setTimeout(tick, 60); }); document.body.appendChild(b); map.set(ov, b); } return b; }
+  function tick() {
+    var ovs = document.querySelectorAll(SEL), seen = new Set();
+    for (var i = 0; i < ovs.length; i++) {
+      var ov = ovs[i]; if (ov.matches(SKIP) || ov.closest(SKIP)) continue;
+      if (ov.parentElement && ov.parentElement.closest(SEL) && vis(ov.parentElement.closest(SEL))) continue;
+      if (getComputedStyle(ov).position !== 'fixed' && !ov.closest('[style*="fixed"]')) { var p = ov, fx = false; while (p && p !== document.body) { if (getComputedStyle(p).position === 'fixed') { fx = true; break; } p = p.parentElement; } if (!fx) continue; }
+      if (!vis(ov) || !closer(ov)) continue;
+      var sc = scroller(ov), b = btn(ov); seen.add(ov);
+      if (!sc) { b.style.display = 'none'; continue; }
+      var r = sc.getBoundingClientRect(), bottom = Math.min(r.bottom, innerHeight), right = Math.min(r.right, innerWidth);
+      b.style.right = Math.max(8, innerWidth - right + 16) + 'px';
+      b.style.bottom = Math.max(8, innerHeight - bottom + 16) + 'px';
+      b.style.display = 'block';
+    }
+    map.forEach(function (b, ov) { if (!seen.has(ov)) b.style.display = 'none'; });
+  }
+  var q = 0; function soon() { if (q) return; q = requestAnimationFrame(function () { q = 0; tick(); }); }
+  function start() { tick(); new MutationObserver(soon).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'open', 'hidden', 'aria-hidden'] }); addEventListener('resize', soon); addEventListener('hashchange', function () { setTimeout(tick, 50); }); addEventListener('load', soon); setInterval(tick, 700); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
