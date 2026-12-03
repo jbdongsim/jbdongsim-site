@@ -65,6 +65,13 @@
 .nt-art .ev-list{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.nt-art .ev-list li{background:#f5f6fb;border-radius:14px;padding:14px 16px;margin:0}.nt-art .ev-list button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:0;font:inherit;font-size:15.5px;color:var(--ink);text-align:left;cursor:pointer;word-break:keep-all}.nt-art .ev-list button span{flex:none;font-size:13px;font-weight:800;color:#fff;background:#6B4FD8;border-radius:999px;padding:7px 13px}.nt-art .ev-list button:hover span{background:#031138}
 .nt-x2w{display:flex;justify-content:flex-end;margin-top:14px}.nt-x2{width:52px;height:52px;border-radius:50%;border:0;background:#031138;color:#FEBE3E;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -8px rgba(3,17,56,.6)}.nt-x2:hover{background:#12294A}
 @media (min-width:1081px){.nt-chips{flex-wrap:nowrap;gap:6px}.nt-chips button{flex:0 1 auto;white-space:nowrap;padding:8px 11px;font-size:13.5px}.nt-chips .ci{margin-right:4px}}
+.nt-art .ab{position:relative}
+.nt-meta{position:absolute;top:22px;right:26px;display:flex;align-items:center;gap:8px;font-size:13.5px;color:#5B6B82}
+.nt-meta .rd{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;background:#f2f5fa;font-weight:700}
+.nt-meta .lk{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;border:1.5px solid #f3b4bd;background:#fff;color:#c2334a;font:inherit;font-weight:800;cursor:pointer}
+.nt-meta .lk.on{background:#fde9ec;border-color:#e46a7e}
+.nt-meta .lk:active{transform:scale(.96)}
+@media(max-width:600px){.nt-meta{position:static;margin:0 0 10px;justify-content:flex-end}}
 </style>
 </head>
 <body data-page="desk">
@@ -190,7 +197,7 @@ document.body.appendChild(t);});
 <script>
 (function(){
 var R=document.getElementById('ntReader'),B=document.getElementById('ntBody');
-function open(id){var tp=document.getElementById('art-'+id);if(!tp)return;B.innerHTML='';B.appendChild(tp.content.cloneNode(true));var ab=B.querySelector('.ab');if(ab&&!ab.querySelector('.nt-x2')){var w=document.createElement('div');w.className='nt-x2w';w.innerHTML='<button type="button" class="nt-x2" aria-label="닫고 목록으로">✕</button>';ab.appendChild(w);}
+function open(id){var tp=document.getElementById('art-'+id);if(!tp)return;B.innerHTML='';B.appendChild(tp.content.cloneNode(true));var ab=B.querySelector('.ab');if(ab&&!ab.querySelector('.nt-x2')){var w=document.createElement('div');w.className='nt-x2w';w.innerHTML='<button type="button" class="nt-x2" aria-label="닫고 목록으로">✕</button>';ab.appendChild(w);}if(window.deskMeta)window.deskMeta(id);
 B.querySelectorAll('[data-copy]').forEach(function(el){var b=document.createElement('button');b.className='cp';b.type='button';b.textContent='📋 문장 복사';b.onclick=function(){var txt=el.childNodes[0]?el.innerText.replace(/📋 문장 복사|✓ 복사됨/g,'').trim():'';(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent='✓ 복사됨';setTimeout(function(){b.textContent='📋 문장 복사'},1800)}).catch(function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);});};el.appendChild(b);});
 R.classList.add('open');R.scrollTop=0;document.body.style.overflow='hidden';if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);}
 function close(){R.classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);}
@@ -200,6 +207,44 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&R.classList
 document.querySelectorAll('#ntChips button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#ntChips button').forEach(function(x){x.classList.toggle('on',x===b)});var c=b.dataset.c;document.querySelectorAll('.nt-card').forEach(function(k){k.style.display=(!c||k.dataset.cat===c)?'':'none'})}});
 if(location.hash.length>1)open(location.hash.slice(1));
 window.addEventListener('hashchange',function(){if(location.hash.length>1)open(location.hash.slice(1))});
+})();
+</script>
+<script>
+/* 2026-12-03 원운영데스크 글 좋아요·읽음 수 (abacus 카운터, 브라우저당 글마다 1회)
+   - 읽음: 글 팝업을 끝까지 스크롤했을 때만 1 올림 / 좋아요: 버튼을 눌렀을 때 1 올림
+   - 내부 접속(?notrack=1 기기)과 검색로봇은 숫자를 올리지 않음 */
+(function(){
+var API='https://abacus.jasoncameron.dev', NS='jbdongsim-co-kr';
+var R=document.getElementById('ntReader'), B=document.getElementById('ntBody');
+var mine=false; try{mine=localStorage.getItem('jb-notrack')==='1'}catch(e){}
+var bot=navigator.webdriver||/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent);
+var skip=mine||bot;
+function key(t,id){return ('desk-'+t+'-'+id).replace(/[^A-Za-z0-9_.-]/g,'-').slice(0,64)}
+function done(t,id){try{return localStorage.getItem(key(t,id))==='1'}catch(e){return false}}
+function mark(t,id){try{localStorage.setItem(key(t,id),'1')}catch(e){}}
+function call(op,k){return fetch(API+'/'+op+'/'+NS+'/'+k,{cache:'no-store'}).then(function(r){if(r.status===404)return {value:0};return r.json()}).then(function(d){return Number(d.value)||0}).catch(function(){return null})}
+var cur=null, scrollFn=null, timer=null;
+window.deskMeta=function(id){
+  cur=id; var ab=B.querySelector('.ab'); if(!ab) return;
+  var m=document.createElement('div'); m.className='nt-meta';
+  m.innerHTML='<span class="rd" title="끝까지 읽은 수">👁 읽음 <b>-</b></span><button type="button" class="lk" aria-label="좋아요"><span>♡</span> 좋아요 <b>-</b></button>';
+  ab.insertBefore(m, ab.firstChild);
+  var rdB=m.querySelector('.rd b'), lk=m.querySelector('.lk'), lkB=lk.querySelector('b');
+  if(done('like',id)){lk.classList.add('on');lk.firstChild.textContent='♥';}
+  call('get',key('read',id)).then(function(v){if(cur===id&&v!==null)rdB.textContent=v.toLocaleString('ko-KR')});
+  call('get',key('like',id)).then(function(v){if(cur===id&&v!==null)lkB.textContent=v.toLocaleString('ko-KR')});
+  lk.onclick=function(){ if(done('like',id)) return; mark('like',id); lk.classList.add('on'); lk.firstChild.textContent='♥';
+    var n=(parseInt(lkB.textContent.replace(/,/g,''))||0)+1; lkB.textContent=n.toLocaleString('ko-KR');
+    if(!skip) call('hit',key('like',id)).then(function(v){if(cur===id&&v!==null)lkB.textContent=v.toLocaleString('ko-KR')}); };
+  if(scrollFn) R.removeEventListener('scroll',scrollFn); clearTimeout(timer);
+  if(done('read',id)) return;
+  scrollFn=function(){ if(cur!==id||!R.classList.contains('open')) return;
+    if(R.scrollTop+R.clientHeight>=R.scrollHeight-60){ R.removeEventListener('scroll',scrollFn); scrollFn=null; mark('read',id);
+      var n=(parseInt(rdB.textContent.replace(/,/g,''))||0)+1; rdB.textContent=n.toLocaleString('ko-KR');
+      if(!skip) call('hit',key('read',id)).then(function(v){if(cur===id&&v!==null)rdB.textContent=v.toLocaleString('ko-KR')}); } };
+  R.addEventListener('scroll',scrollFn,{passive:true});
+  timer=setTimeout(function(){ if(R.scrollHeight<=R.clientHeight+60&&scrollFn) scrollFn(); },4000);
+};
 })();
 </script>
 <script src="assets/site.js?v=area33"></script>
