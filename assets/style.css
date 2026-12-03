@@ -836,3 +836,21 @@ nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-
 @media (max-width:1180px){.home-hero .hero-art{display:none!important}}
 /* 2026-12-03 대표님 요청: 휴대폰 홈 선물 2칸 위아래 줄이기 (버튼을 태그 줄로) */
 @media (max-width:600px){#seasonal-gifts .row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"tag btn" "txt txt"!important;align-items:center!important;gap:6px 10px!important;padding:12px 0!important}#seasonal-gifts .row .tag{grid-area:tag!important;justify-self:start!important;width:auto!important;padding:4px 10px!important;font-size:12.5px!important;margin:0!important}#seasonal-gifts .row>div{grid-area:txt!important;min-width:0}#seasonal-gifts .row h3{font-size:17px!important;margin:0!important;line-height:1.3!important}#seasonal-gifts .row p{font-size:13px!important;margin:3px 0 0!important;line-height:1.45!important}#seasonal-gifts .row .btn{grid-area:btn!important;width:auto!important;min-height:0!important;padding:7px 12px!important;font-size:12.5px!important;white-space:nowrap;margin:0!important}#seasonal-gifts .box{padding-top:4px!important;padding-bottom:4px!important}}
+/* 2026-12-03 홈 칸 줄이기 */
+/* 휴대폰: 통계 4칸·중부산동심이 도와드리는 일·공식 채널 */
+@media (max-width:600px){
+.stat{padding:12px 8px!important;border-radius:14px!important}.stat b{font-size:23px!important}.stat b small{font-size:14px!important}.stat>span{font-size:12.5px!important;margin-top:2px!important;line-height:1.35}
+.menu{gap:10px!important;margin-top:18px!important}
+.menu a{grid-template-columns:46px minmax(0,1fr)!important;gap:10px!important;padding:12px 12px!important;align-items:center!important}
+.menu img{width:46px!important;height:46px!important;border-radius:12px!important}
+.menu small{font-size:11.5px!important}.menu b{font-size:16.5px!important;line-height:1.3}.menu span.d{font-size:12.5px!important;line-height:1.4;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.menu .go{grid-column:2!important;justify-self:start!important;min-width:0!important;padding:5px 11px!important;font-size:12px!important;border-radius:9px!important;margin-top:-2px}
+.chcards{gap:8px!important;margin-top:16px!important}
+.chcard{grid-template-columns:40px minmax(0,1fr)!important;column-gap:12px!important;row-gap:0!important;padding:10px 14px!important;border-radius:16px!important}
+.chcard .sns-ico{grid-row:1/span 4!important;width:40px!important;height:40px!important;border-radius:12px!important}
+.chcard .sns-ico svg{width:22px!important;height:22px!important}
+.chcard h3{font-size:15.5px!important;grid-column:2}.chcard .id{font-size:12.5px!important;grid-column:2}.chcard p{font-size:12.5px!important;grid-column:2;line-height:1.35}
+.chcard .go{grid-column:2!important;margin:2px 0 0!important;font-size:12.5px!important;white-space:nowrap}
+}
+/* 태블릿: 통계 4칸 */
+@media (min-width:601px) and (max-width:1180px){.stat{padding:14px 10px!important;border-radius:16px!important}.stat b{font-size:26px!important}.stat b small{font-size:15px!important}.stat>span{font-size:13.5px!important;margin-top:2px!important;line-height:1.35}}
