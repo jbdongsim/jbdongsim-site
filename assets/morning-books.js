@@ -67,15 +67,48 @@
   var monthNow = today.slice(0, 7);
   var countLine = '이번 달 ' + books.filter(function (x) { return x.date.slice(0, 7) === monthNow; }).length + '권 · 지금까지 ' + books.length + '권';
 
-  // 지난 책 모아보기
-  var past = books.slice(0, -1).reverse();
-  var months = [], tags = [];
-  past.forEach(function (x) { var m = x.date.slice(0, 7); if (months.indexOf(m) < 0) months.push(m); (x.tags || []).forEach(function (g) { if (tags.indexOf(g) < 0) tags.push(g); }); });
-  var archive = past.length ? '<div class="mb-arch-head"><h4>지난 책 모아보기</h4><div class="mb-chips"><button type="button" class="on" data-f="all">전체</button>' +
-      months.map(function (m) { return '<button type="button" data-f="m:' + m + '">' + (+m.slice(5)) + '월</button>'; }).join('') +
-      tags.slice(0, 8).map(function (g) { return '<button type="button" data-f="t:' + esc(g) + '">#' + esc(g) + '</button>'; }).join('') + '</div></div>' +
-      '<div class="mb-arch">' + past.map(function (x) { return '<button type="button" class="mb-item" data-book="' + x.date + '" data-m="' + x.date.slice(0, 7) + '" data-t="' + esc((x.tags || []).join('|')) + '">' + cover(x, 'mb-mini') + '<small>No.' + x.no + ' · ' + label(x.date).replace('요일', '') + '</small><b>' + esc(x.title) + '</b></button>'; }).join('') + '</div>'
-    : '';
+  // 지난 책 모아보기 (2026-12-03 대표님 요청: 월별 도서관 바. 이번 주 책장에 있는 책은 빼고, 주가 지나면 그 달 바로 자동으로 들어감)
+  var weekStart = fmt(monday);
+  var past = books.filter(function (x) { return x.date < weekStart; }).reverse();
+  var monthsAll = [];
+  books.forEach(function (x) { var mm = x.date.slice(0, 7); if (monthsAll.indexOf(mm) < 0) monthsAll.push(mm); });
+  monthsAll.sort().reverse();
+  var spineCols = ['#C8553D','#2F6690','#3A7D44','#E0A458','#7B5EA7','#A23B72','#2E4057','#D17A22','#5C8A8A','#8C2F39'];
+  var bars = monthsAll.map(function (mm, mi) {
+    var list = past.filter(function (x) { return x.date.slice(0, 7) === mm; });
+    var inWeek = books.filter(function (x) { return x.date.slice(0, 7) === mm && x.date >= weekStart; }).length;
+    if (!list.length && !inWeek) return '';
+    var spines = list.slice(0, 14).map(function (x, i) { return '<i style="background:' + spineCols[(x.no || i) % spineCols.length] + ';height:' + (22 + ((x.no * 7) % 13)) + 'px"></i>'; }).join('');
+    var y = mm.slice(0, 4), mo = +mm.slice(5);
+    return '<div class="mb-month' + (mi === 0 && list.length ? '' : '') + '" data-m="' + mm + '">' +
+      '<button type="button" class="mb-bar" aria-expanded="false"><span class="mb-plate">' + mo + '월 아침책방</span>' +
+      '<span class="mb-bar-cnt">' + (list.length ? list.length + '권' : '') + (inWeek ? (list.length ? ' · ' : '') + '이번 주 ' + inWeek + '권은 책장에' : '') + '</span>' +
+      '<span class="mb-spines">' + spines + '</span><span class="mb-arr" aria-hidden="true">▾</span></button>' +
+      '<div class="mb-shelfbox" hidden>' + (list.length ? '<div class="mb-arch">' + list.map(function (x) { return '<button type="button" class="mb-item" data-book="' + x.date + '">' + cover(x, 'mb-mini') + '<small>No.' + x.no + ' · ' + label(x.date).replace('요일', '') + '</small><b>' + esc(x.title) + '</b></button>'; }).join('') + '</div>'
+        : '<p class="mb-shelf-note">이번 주 책장의 책들이 다음 주 월요일에 이 서가로 옮겨집니다.</p>') + '</div></div>';
+  }).join('');
+  var archive = bars ? '<div class="mb-arch-head"><h4>지난 책 모아보기</h4><span class="mb-arch-sub">달마다 서가에 꽂아 두었어요. 눌러서 펼쳐 보세요.</span></div><div class="mb-library">' + bars + '</div>' : '';
+  if (!document.getElementById('mb-lib-css')) {
+    var lcss = document.createElement('style'); lcss.id = 'mb-lib-css';
+    lcss.textContent = '.mb-arch-sub{font-size:13.5px;color:var(--muted)}' +
+      '.mb-library{display:grid;gap:12px}' +
+      '.mb-bar{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 18px;border:0;border-radius:14px;cursor:pointer;font:inherit;text-align:left;color:#fbeed3;' +
+        'background:repeating-linear-gradient(92deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.035) 2px 5px,transparent 5px 11px),linear-gradient(180deg,#9a6a3f 0%,#7d5130 45%,#5f3a20 100%);' +
+        'box-shadow:inset 0 2px 0 rgba(255,236,200,.28),inset 0 -7px 0 #4b2d17,0 10px 18px -10px rgba(60,35,15,.6)}' +
+      '.mb-bar:hover{filter:brightness(1.06)}' +
+      '.mb-plate{flex:none;padding:7px 14px;border-radius:6px;font-weight:800;font-size:16px;letter-spacing:-.01em;color:#3b2410;background:linear-gradient(180deg,#f7e2a1,#d2a94f 60%,#b88c34);box-shadow:inset 0 1px 0 #fff6d2,0 2px 3px rgba(0,0,0,.35);border:1px solid #8f6a22}' +
+      '.mb-bar-cnt{font-size:13.5px;font-weight:700;color:#f3dfb8;white-space:nowrap}' +
+      '.mb-spines{margin-left:auto;display:flex;align-items:flex-end;gap:3px;height:36px;padding:0 6px;border-bottom:3px solid #3e2412}' +
+      '.mb-spines i{display:block;width:9px;border-radius:2px 2px 0 0;box-shadow:inset -2px 0 0 rgba(0,0,0,.18),inset 1px 0 0 rgba(255,255,255,.25)}' +
+      '.mb-arr{flex:none;font-size:18px;color:#f7e2a1;transition:transform .2s}' +
+      '.mb-month.open .mb-arr{transform:rotate(180deg)}' +
+      '.mb-shelfbox{margin-top:-10px;padding:24px 16px 16px;border-radius:0 0 14px 14px;border:1px solid #e3d0b0;border-top:0;' +
+        'background:linear-gradient(180deg,#efe1c8 0,#f8efe0 18px),#f8efe0;box-shadow:inset 0 6px 8px -6px rgba(80,50,20,.35)}' +
+      '.mb-shelf-note{margin:0;text-align:center;color:#7a5a36;font-size:14px}' +
+      '@media(max-width:680px){.mb-bar{gap:10px;padding:10px 12px;min-height:58px}.mb-plate{font-size:14.5px;padding:6px 10px}.mb-bar-cnt{font-size:12.5px}.mb-spines{gap:2px;height:30px}.mb-spines i{width:7px}.mb-spines i:nth-child(n+7){display:none}}' +
+      '@media(max-width:380px){.mb-spines{display:none}.mb-arr{margin-left:auto}}';
+    document.head.appendChild(lcss);
+  }
 
   root.innerHTML = '<div class="wrap"><div class="mb-head"><div><div class="eyebrow">MORNING BOOK · 평일 아침</div><h2>원장님이 읽는 아침책방</h2><p>평일 아침 7시, 책 한 권을 3분 요약과 1분 영상으로 전해 드립니다. 원에서 바로 써 볼 활동과 가정에서 나눌 질문도 함께 담았어요.</p></div></div>' +
     todayHtml +
@@ -119,15 +152,8 @@
     if (e.target.closest('.mb-close') || e.target === dlg) { dlg.close(); return; }
     var vb = e.target.closest('.mb-video'); if (vb) { openVideo(vb.dataset.video); return; }
     var o = e.target.closest('[data-book]'); if (o && (root.contains(o) || dlg.contains(o))) { open(o.dataset.book); return; }
-    var f = e.target.closest('.mb-chips button');
-    if (f) {
-      root.querySelectorAll('.mb-chips button').forEach(function (b) { b.classList.toggle('on', b === f); });
-      var v = f.dataset.f;
-      root.querySelectorAll('.mb-item').forEach(function (it) {
-        var show = v === 'all' || (v.indexOf('m:') === 0 && it.dataset.m === v.slice(2)) || (v.indexOf('t:') === 0 && it.dataset.t.split('|').indexOf(v.slice(2)) >= 0);
-        it.hidden = !show;
-      });
-    }
+    var bar = e.target.closest('.mb-bar');
+    if (bar && root.contains(bar)) { var mo = bar.parentNode, box = mo.querySelector('.mb-shelfbox'), op = !mo.classList.contains('open'); mo.classList.toggle('open', op); box.hidden = !op; bar.setAttribute('aria-expanded', op ? 'true' : 'false'); }
   });
   dlg.addEventListener('close', function () { dlg.querySelectorAll('video').forEach(function (v) { v.pause(); }); if (location.hash.indexOf('#book-') === 0 && history.replaceState) history.replaceState(null, '', location.pathname + location.search); });
   if (location.hash === '#morning-books') { setTimeout(function () { root.scrollIntoView(); }, 60); }
