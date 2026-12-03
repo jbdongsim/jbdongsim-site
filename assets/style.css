@@ -832,3 +832,5 @@ nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-
 
 /* 2026-12-03 대표님 요청: 휴대폰·태블릿에서는 메뉴 페이지 맨 위 그림(카테고리별 3D 그림) 숨김, PC는 그대로 */
 @media (max-width:1180px){.phero .phero-art{display:none!important}.phero .wrap{grid-template-columns:minmax(0,1fr)!important}}
+/* 2026-12-03 대표님 요청: 휴대폰·태블릿 홈 첫 화면 3D 그림(11개 영역) 숨김, PC 그대로 */
+@media (max-width:1180px){.home-hero .hero-art{display:none!important}}
