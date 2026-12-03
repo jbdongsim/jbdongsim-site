@@ -1,0 +1,88 @@
+/* 2026-12-03 대표님 요청: 홈 첫 화면 그림을 그날 부산 날씨에 맞춘 실사(AI) 사진으로 실시간 교체
+   - 날씨: Open-Meteo 무료 API (부산 35.18, 129.08), 30분마다 다시 확인
+   - 비 → 우산 쓴 아이들 / 눈 → 눈밭 / 한여름·28도 이상 → 해운대 바다 / 흐림·안개 → 연날리기 / 밤 → 담요 텐트 책읽기
+     맑음 → 계절(봄 벚꽃, 여름 바다, 가을 낙엽, 겨울 공원)
+   - 교육 프로그램 페이지 그림(11개 영역)은 그대로. 휴대폰·태블릿은 홈 그림 자체를 숨김 */
+(function () {
+  var art = document.querySelector('.home-hero .hero-art');
+  if (!art) return;
+  var img = art.querySelector('.visual-link img') || art.querySelector('img');
+  if (!img) return;
+  var BASE = '/images/wx/home-wx-', VER = '?v=1';
+  var ALT = {
+    rain: '비 오는 날 우산을 쓰고 웃으며 걸어가는 아이들',
+    snow: '눈 오는 날 눈밭에서 뒹굴며 노는 아이들',
+    sea: '여름 해운대 바다에서 물놀이하며 웃는 아이들',
+    spring: '봄날 벚꽃 아래를 뛰어노는 아이들',
+    autumn: '가을 낙엽 더미에서 노는 아이들',
+    winter: '맑은 겨울날 공원에서 비눗방울 놀이를 하는 아이들',
+    cloudy: '흐린 날 바닷가 언덕에서 연을 날리는 아이들',
+    night: '밤에 담요 텐트 안에서 그림책을 읽는 아이들'
+  };
+  var st = document.createElement('style');
+  st.textContent =
+    '.home-hero .hero-art.wx .pin,.home-hero .hero-art.wx .pin-link,.home-hero .hero-art.wx .hero-hotspot{display:none!important}' +
+    '.home-hero .hero-art.wx img{transition:opacity .5s}' +
+    '.home-hero .hero-art .wx-badge{position:absolute;left:18px;bottom:18px;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(3,17,56,.62);color:#fff;font-size:14px;font-weight:800;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none;letter-spacing:-.01em}' +
+    '.home-hero .hero-art .wx-badge i{font-style:normal;font-size:17px}' +
+    '.home-hero .hero-art .wx-badge small{font-weight:600;opacity:.85;font-size:12.5px}' +
+    '.home-hero .hero-art .wx-ai{position:absolute;right:16px;bottom:14px;z-index:3;font-size:11px;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}';
+  document.head.appendChild(st);
+
+  var kst = function () { return new Date(Date.now() + 9 * 3600e3); };
+  var season = function (mo) { return mo >= 3 && mo <= 5 ? 'spring' : mo >= 6 && mo <= 8 ? 'sea' : mo >= 9 && mo <= 11 ? 'autumn' : 'winter'; };
+  var WMO = function (c) {
+    if (c === 0) return ['☀️', '맑음'];
+    if (c <= 2) return ['🌤️', '구름 조금'];
+    if (c === 3) return ['☁️', '흐림'];
+    if (c === 45 || c === 48) return ['🌫️', '안개'];
+    if (c >= 51 && c <= 57) return ['🌦️', '이슬비'];
+    if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return ['🌧️', '비'];
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ['❄️', '눈'];
+    if (c >= 95) return ['⛈️', '뇌우'];
+    return ['🌤️', '날씨'];
+  };
+  var pick = function (c, t, day) {
+    var mo = kst().getUTCMonth() + 1;
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'snow';
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'rain';
+    if (!day) return 'night';
+    if (t >= 28 || (mo >= 7 && mo <= 8 && c <= 2)) return 'sea';
+    if (c === 3 || c === 45 || c === 48) return 'cloudy';
+    return season(mo);
+  };
+  var badge = null, ai = null, current = '';
+  var show = function (key, info) {
+    var url = BASE + key + '.jpg' + VER;
+    var done = function () {
+      if (current !== key) { img.style.opacity = '0'; setTimeout(function () { img.src = url; img.alt = ALT[key] + ' (AI로 만든 이미지)'; img.style.opacity = '1'; }, current ? 250 : 0); }
+      current = key; art.classList.add('wx');
+      if (!ai) { ai = document.createElement('span'); ai.className = 'wx-ai'; ai.textContent = 'AI로 만든 이미지'; art.appendChild(ai); }
+      if (info) {
+        if (!badge) { badge = document.createElement('div'); badge.className = 'wx-badge'; art.appendChild(badge); }
+        badge.innerHTML = '<i>' + info[0] + '</i>부산 지금 · ' + info[1] + (info[2] != null ? ' <small>' + Math.round(info[2]) + '°C</small>' : '');
+      }
+    };
+    var pre = new Image(); pre.onload = done; pre.onerror = function () {}; pre.src = url;
+  };
+  var guess = function () { var k = kst(), h = k.getUTCHours(); return (h >= 19 || h < 6) ? 'night' : season(k.getUTCMonth() + 1); };
+  // 최근 30분 안에 확인한 날씨가 있으면 먼저 보여 줌 (깜빡임 줄이기)
+  try { var c = JSON.parse(sessionStorage.getItem('jb-wx') || 'null'); if (c && Date.now() - c.t < 30 * 60e3) show(c.k, c.i); } catch (e) {}
+  var load = function () {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=35.1796&longitude=129.0756&current=weather_code,temperature_2m,is_day&timezone=Asia%2FSeoul', ctl ? { signal: ctl.signal } : {})
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        clearTimeout(to);
+        var cu = d && d.current; if (!cu) throw 0;
+        var key = pick(cu.weather_code, cu.temperature_2m, cu.is_day === 1);
+        var w = WMO(cu.weather_code), info = [cu.is_day === 1 || key === 'rain' || key === 'snow' ? w[0] : '🌙', w[1], cu.temperature_2m];
+        try { sessionStorage.setItem('jb-wx', JSON.stringify({ t: Date.now(), k: key, i: info })); } catch (e) {}
+        show(key, info);
+      })
+      .catch(function () { clearTimeout(to); if (!current) show(guess(), null); });
+  };
+  load();
+  setInterval(load, 30 * 60e3);
+})();
