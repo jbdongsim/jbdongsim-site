@@ -73,6 +73,17 @@
 .nt-meta .lk:active{transform:scale(.96)}
 @media(max-width:600px){.nt-meta{position:static;margin:0 0 10px;justify-content:flex-end}}
 @media (min-width:601px) and (max-width:1080px){.nt-chips{justify-content:center}}
+.nt-libwrap{grid-column:1/-1}
+.nt-libbar{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 18px;border:0;border-radius:14px;cursor:pointer;font:inherit;text-align:left;color:#fbeed3;background:repeating-linear-gradient(92deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.035) 2px 5px,transparent 5px 11px),linear-gradient(180deg,#9a6a3f 0%,#7d5130 45%,#5f3a20 100%);box-shadow:inset 0 2px 0 rgba(255,236,200,.28),inset 0 -7px 0 #4b2d17,0 10px 18px -10px rgba(60,35,15,.6)}
+.nt-plate{flex:none;padding:7px 14px;border-radius:6px;font-weight:800;font-size:16px;color:#3b2410;background:linear-gradient(180deg,#f7e2a1,#d2a94f 60%,#b88c34);box-shadow:inset 0 1px 0 #fff6d2,0 2px 3px rgba(0,0,0,.35);border:1px solid #8f6a22}
+.nt-libcnt{font-size:13.5px;font-weight:700;color:#f3dfb8}
+.nt-spines{margin-left:auto;display:flex;align-items:flex-end;gap:3px;height:36px;padding:0 6px;border-bottom:3px solid #3e2412}
+.nt-spines i{display:block;width:9px;border-radius:2px 2px 0 0;box-shadow:inset -2px 0 0 rgba(0,0,0,.18)}
+.nt-libarr{flex:none;color:#f7e2a1;font-size:18px;transition:transform .2s}.nt-libwrap.open .nt-libarr{transform:rotate(180deg)}
+.nt-libbox{margin-top:-10px;padding:24px 16px 16px;border-radius:0 0 14px 14px;border:1px solid #e3d0b0;border-top:0;background:#f8efe0}
+.nt-libgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.nt-libgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.nt-libgrid{grid-template-columns:minmax(0,1fr)}.nt-libbar{gap:10px;padding:10px 12px}.nt-plate{font-size:14.5px;padding:6px 10px}.nt-spines{gap:2px;height:30px}.nt-spines i{width:7px}.nt-spines i:nth-child(n+7){display:none}}
 </style>
 </head>
 <body data-page="desk">
@@ -186,13 +197,23 @@ var S='/', CAT='원장님이 읽는 아침책방';
 function e(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 var all=(window.MORNING_BOOKS||[]);
 var grid=document.getElementById('ntGrid');
+/* 2026-12-03 대표님 요청: 한 달이 끝나면 그 달 책을 'N월 아침책방' 서가 바로 묶음. 11월·12월은 2026-12-31이 지난 뒤(2027-01-01)부터 함께 묶고, 그 전에는 지금처럼 낱장 카드 */
+var LIB_START='2027-01-01', curM=today.slice(0,7), groups={}, gOrder=[];
+function shelved(m){return today>=LIB_START && m<curM}
 B.forEach(function(b){var no=all.indexOf(b)+1, id='book-'+b.date;
 var c=document.createElement('button');c.className='nt-card bk';c.dataset.id=id;c.dataset.cat=CAT;
 c.innerHTML='<img src="'+S+b.cover+'" alt="" loading="lazy"><div class="nb"><span class="nt-badge c5">📚 '+CAT+' No.'+no+'</span><h3>'+e(b.title)+'</h3><p>'+e(b.subtitle||b.quote)+'</p></div>';
-grid.appendChild(c);
+var mm=b.date.slice(0,7); if(shelved(mm)){ if(!groups[mm]){groups[mm]=[];gOrder.push(mm);} groups[mm].push(c); } else grid.appendChild(c);
 var t=document.createElement('template');t.id='art-'+id;
 t.innerHTML='<img class="bk-cover" src="'+S+b.cover+'" alt=""><div class="ab"><span class="nt-badge c5">📚 '+CAT+' No.'+no+'</span><h2>'+e(b.title)+'</h2><p class="sub">'+e(b.subtitle)+' · '+e(b.author)+' · '+e(b.publisher)+'</p>'+(b.quote?'<div class="bk-q">“'+e(b.quote)+'”</div>':'')+'<h4>핵심 3줄</h4><ul>'+(b.points||[]).map(function(p){return '<li>'+e(p)+'</li>'}).join('')+'</ul>'+(b.atSchool?'<h4>원에서는</h4><p>'+e(b.atSchool)+'</p>':'')+(b.atHome?'<h4>가정에서는</h4><p>'+e(b.atHome)+'</p>':'')+'<div class="nt-more"><a href="'+S+'book-'+b.date+'">책 페이지에서 전체 요약 읽기 →</a>'+(b.video?'<a href="'+S+'#book-'+b.date+'">1분 영상 보기 →</a>':'')+'</div><p class="nt-foot">요약 · 중부산동심 &nbsp;|&nbsp; 표지 이미지 출처 · '+e(b.publisher)+'</p></div>';
 document.body.appendChild(t);});
+var cols=['#C8553D','#2F6690','#3A7D44','#E0A458','#7B5EA7','#A23B72','#2E4057','#D17A22','#5C8A8A','#8C2F39'];
+gOrder.forEach(function(mm){var cards=groups[mm]; var w=document.createElement('div'); w.className='nt-libwrap'; w.dataset.cat=CAT;
+var sp=cards.slice(0,14).map(function(c,i){return '<i style="background:'+cols[i%cols.length]+';height:'+(22+((i*7)%13))+'px"></i>'}).join('');
+w.innerHTML='<button type="button" class="nt-libbar" aria-expanded="false"><span class="nt-plate">'+(+mm.slice(5))+'월 아침책방</span><span class="nt-libcnt">'+cards.length+'권</span><span class="nt-spines">'+sp+'</span><span class="nt-libarr">▾</span></button><div class="nt-libbox" hidden><div class="nt-libgrid"></div></div>';
+var g=w.querySelector('.nt-libgrid'); cards.forEach(function(c){g.appendChild(c)});
+w.querySelector('.nt-libbar').onclick=function(){var op=!w.classList.contains('open'); w.classList.toggle('open',op); w.querySelector('.nt-libbox').hidden=!op; this.setAttribute('aria-expanded',op?'true':'false');};
+grid.appendChild(w);});
 })();
 </script>
 <script>
@@ -205,7 +226,7 @@ function close(){R.classList.remove('open');document.body.style.overflow='';hist
 document.querySelectorAll('.nt-card').forEach(function(c){c.onclick=function(){open(c.dataset.id)}});
 document.getElementById('ntX').onclick=close;B.addEventListener('click',function(e){if(e.target.closest('.nt-x2'))close()});R.onclick=function(e){if(e.target===R)close()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&R.classList.contains('open'))close()});
-document.querySelectorAll('#ntChips button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#ntChips button').forEach(function(x){x.classList.toggle('on',x===b)});var c=b.dataset.c;document.querySelectorAll('.nt-card').forEach(function(k){k.style.display=(!c||k.dataset.cat===c)?'':'none'})}});
+document.querySelectorAll('#ntChips button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#ntChips button').forEach(function(x){x.classList.toggle('on',x===b)});var c=b.dataset.c;document.querySelectorAll('.nt-card,.nt-libwrap').forEach(function(k){k.style.display=(!c||k.dataset.cat===c)?'':'none'})}});
 if(location.hash.length>1)open(location.hash.slice(1));
 window.addEventListener('hashchange',function(){if(location.hash.length>1)open(location.hash.slice(1))});
 })();
