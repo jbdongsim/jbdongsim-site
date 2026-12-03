@@ -23,6 +23,7 @@
   st.textContent =
     '.home-hero .hero-art.wx .pin,.home-hero .hero-art.wx .pin-link,.home-hero .hero-art.wx .hero-hotspot{display:none!important}' +
     '.home-hero .hero-art.wx img{transition:opacity .5s}' +
+    '.home-hero .hero-art.wx .visual-link{pointer-events:none;cursor:default}.home-hero .hero-art.wx{cursor:default}' +
     '.home-hero .hero-art .wx-badge{position:absolute;left:18px;bottom:18px;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(3,17,56,.62);color:#fff;font-size:14px;font-weight:800;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none;letter-spacing:-.01em}' +
     '.home-hero .hero-art .wx-badge i{font-style:normal;font-size:17px}' +
     '.home-hero .hero-art .wx-badge small{font-weight:600;opacity:.85;font-size:12.5px}' +
@@ -57,6 +58,8 @@
     var done = function () {
       if (current !== key) { img.style.opacity = '0'; setTimeout(function () { img.src = url; img.alt = ALT[key] + ' (AI로 만든 이미지)'; img.style.opacity = '1'; }, current ? 250 : 0); }
       current = key; art.classList.add('wx');
+      /* 2026-12-03 대표님 요청: 홈 사진은 눌러도 이동하지 않음 */
+      var lk = art.querySelector('.visual-link'); if (lk && lk.hasAttribute('href')) { lk.removeAttribute('href'); lk.removeAttribute('aria-label'); lk.setAttribute('tabindex', '-1'); lk.setAttribute('aria-hidden', 'true'); }
       /* 2026-12-03 대표님 요청: 홈 사진 위 'AI로 만든 이미지' 글자는 표시하지 않음 (이미지 설명 alt에는 남김) */
       if (info) {
         if (!badge) { badge = document.createElement('div'); badge.className = 'wx-badge'; art.appendChild(badge); }
