@@ -866,3 +866,5 @@ nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-
 /* 2026-12-03 대표님 요청: 모든 메뉴 페이지 첫 화면(크리스마스 배경)의 버튼 삭제. 교육 프로그램의 "2027 연간계획안 받기"만 남김 */
 .phero .btns>:not(.btn-plan){display:none!important}
 .phero .btns:not(:has(.btn-plan)){display:none!important}
+/* 2026-12-03 대표님 요청: 홈 첫 화면 버튼 2개(2027 프로그램 보기·상담 문의) 삭제 */
+.home-hero .cta{display:none!important}
