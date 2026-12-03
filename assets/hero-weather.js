@@ -57,7 +57,7 @@
     var done = function () {
       if (current !== key) { img.style.opacity = '0'; setTimeout(function () { img.src = url; img.alt = ALT[key] + ' (AI로 만든 이미지)'; img.style.opacity = '1'; }, current ? 250 : 0); }
       current = key; art.classList.add('wx');
-      if (!ai) { ai = document.createElement('span'); ai.className = 'wx-ai'; ai.textContent = 'AI로 만든 이미지'; art.appendChild(ai); }
+      /* 2026-12-03 대표님 요청: 홈 사진 위 'AI로 만든 이미지' 글자는 표시하지 않음 (이미지 설명 alt에는 남김) */
       if (info) {
         if (!badge) { badge = document.createElement('div'); badge.className = 'wx-badge'; art.appendChild(badge); }
         badge.innerHTML = '<i>' + info[0] + '</i>부산 지금 · ' + info[1] + (info[2] != null ? ' <small>' + Math.round(info[2]) + '°C</small>' : '');
