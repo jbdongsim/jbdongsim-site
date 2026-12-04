@@ -21,7 +21,7 @@
   '.wg-x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#031138;font:700 22px/40px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var ov = document.createElement('div'); ov.className = 'wg-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','2027 협약원 대상 무료 원가 만들기 프로젝트');
-  ov.innerHTML = '<div class="wg-box"><button type="button" class="wg-x" aria-label="닫기">×</button>'+
+  ov.innerHTML = '<div class="wg-box">'+
     '<a class="wg-img" href="/wonga"><img src="/images/event/wonga-cover.jpg?v=2" alt="2027 협약 감사 이벤트 - 우리 원 원가 만들기 프로젝트. 중부산동심과 2027년 협약을 맺어 주시는 원에 원하시는 노랫말과 리듬으로 우리 원만의 원가를 무료로 만들어 드립니다."></a>'+
     '<div class="wg-act"><a class="wg-go" href="/wonga"><span class="hand">👆</span>원가 만들기 자세히 보기</a></div>'+
     '<div class="wg-foot"><button type="button" class="wg-hide">오늘 하루 보지 않기</button><button type="button" class="wg-cl">닫기</button></div></div>';
