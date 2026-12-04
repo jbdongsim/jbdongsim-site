@@ -3,7 +3,7 @@
 /* 움직이는 로고 불러오기 (모든 페이지 공통, 통계 제외와 무관) */
 (function () { try { var P = document.createElement('script'); P.src = '/assets/pcview.js?v=1'; document.head.appendChild(P); } catch (e) {} })();
 /* 팝업 아래 X (2026-12-04) */
-(function () { try { var X = document.createElement('script'); X.src = '/assets/popup-x.js?v=2'; X.defer = true; document.head.appendChild(X); } catch (e) {} })();
+(function () { try { var X = document.createElement('script'); X.src = '/assets/popup-x.js?v=3'; X.defer = true; document.head.appendChild(X); } catch (e) {} })();
 /* 홈 화면에 추가(앱처럼 바로 열기) 안내 2026-12-02 */
 (function () { try { var A = document.createElement('script'); A.src = '/assets/a2hs.js?v=2'; A.defer = true; document.head.appendChild(A); } catch (e) {} })();
 (function () { try { var U = document.createElement('script'); U.src = '/assets/ui.js?v=14'; document.head.appendChild(U); } catch (e) {} })();

@@ -14,6 +14,7 @@
     for (var i = 0; i < list.length; i++) { var e = list[i]; if (e.scrollHeight - e.clientHeight < 60) continue; var oy = getComputedStyle(e).overflowY; if (oy !== 'auto' && oy !== 'scroll') continue; if (e.clientHeight > bh && e.clientHeight > 160) { best = e; bh = e.clientHeight; } }
     return best;
   }
+  function panel(sc) { var r = sc.getBoundingClientRect(); if (r.width < innerWidth * 0.9) return sc; var q = [].slice.call(sc.children), d = 0; while (q.length && d < 4) { var nx = []; for (var i = 0; i < q.length; i++) { var e = q[i]; if (e.classList.contains('jb-px2')) continue; var er = e.getBoundingClientRect(), bg = getComputedStyle(e).backgroundColor, m = bg.match(/rgba?\(([^)]+)\)/), a = m ? (m[1].split(',')[3] == null ? 1 : +m[1].split(',')[3]) : 0; if (a > 0.9 && er.width > 200 && er.width < r.width * 0.95) return e; nx = nx.concat([].slice.call(e.children)); } q = nx; d++; } return sc; }
   function closer(ov) { var c = ov.querySelectorAll(CLOSE); for (var i = 0; i < c.length; i++) { if (!c[i].classList.contains('jb-px2') && c[i].tagName !== 'DIALOG' && !c[i].closest('.nt-x2w')) return c[i]; } return null; }
   function btn(ov) { var b = map.get(ov); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'jb-px2'; b.setAttribute('aria-label', '닫기'); b.textContent = '×'; b.addEventListener('click', function (e) { e.preventDefault(); var c = closer(ov); if (c) c.click(); setTimeout(tick, 60); }); map.set(ov, b); } var host = ov.tagName === 'DIALOG' ? ov : document.body; if (b.parentNode !== host) host.appendChild(b); return b; }
   function tick() {
@@ -25,7 +26,7 @@
       if (!vis(ov) || !closer(ov)) continue;
       var sc = scroller(ov), b = btn(ov); seen.add(ov);
       if (!sc) { b.style.display = 'none'; continue; }
-      var r = sc.getBoundingClientRect(), bottom = Math.min(r.bottom, innerHeight), right = Math.min(r.right, innerWidth);
+      var r = panel(sc).getBoundingClientRect(), bottom = Math.min(r.bottom, innerHeight), right = Math.min(r.right, innerWidth);
       b.style.right = Math.max(8, innerWidth - right + 16) + 'px';
       b.style.bottom = Math.max(8, innerHeight - bottom + 16) + 'px';
       b.style.display = 'block';
