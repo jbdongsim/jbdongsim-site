@@ -4,9 +4,15 @@
    - 다른 음악·영상(아침책방 음악, 제품영상 등)이 나오면 잠시 멈췄다가, 끝나면 다시 이어서 재생 */
 (function(){
   if (window.__jbBrandBgm) return; window.__jbBrandBgm = 1;
+  /* 2026-12-05: 홈페이지 모든 메뉴에서 이어서 재생 (재무관리 화면 제외). 페이지를 옮겨도 듣던 위치부터 이어짐 */
+  if (/^\/finance/.test(location.pathname) || document.body && document.body.getAttribute('data-page')==='finance') return;
+  var TK='jb-bbgm-t';
   var KEY='jb-brandbgm', SRC='/assets/jbdongsim-brandsong.mp3?v=1', VOL=0.32;
   var off=false; try{ off = localStorage.getItem(KEY)==='off'; }catch(e){}
   var a=new Audio(); a.src=SRC; a.loop=true; a.preload='auto'; a.volume=VOL; a.setAttribute('data-brandbgm','1');
+  try{ var sv=parseFloat(sessionStorage.getItem(TK)); if(sv>0){ a.addEventListener('loadedmetadata', function(){ if(sv < (a.duration||9999)-1) a.currentTime=sv; }, {once:true}); } }catch(e){}
+  function saveT(){ try{ if(!isNaN(a.currentTime)) sessionStorage.setItem(TK, String(a.currentTime)); }catch(e){} }
+  setInterval(function(){ if(!a.paused) saveT(); }, 1500);
   var yielded=false, waiting=false;
   var css='.jb-bbgm{position:fixed;left:14px;z-index:8500;display:flex;align-items:center;gap:8px;border:1.5px solid rgba(3,17,56,.14);background:rgba(255,255,255,.95);backdrop-filter:blur(6px);color:#031138;border-radius:999px;padding:7px 14px 7px 10px;font:800 13px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;box-shadow:0 6px 18px rgba(3,17,56,.16);cursor:pointer;transition:transform .2s}'+
   '.jb-bbgm:hover{transform:translateY(-2px)}.jb-bbgm .eq{display:inline-flex;align-items:flex-end;gap:2px;width:18px;height:14px}'+
@@ -33,7 +39,8 @@
   function stopAll(){ if(!a.paused){ hidP=true; a.pause(); } [].slice.call(document.querySelectorAll('audio,video')).forEach(function(m){ if(m!==a && !m.paused){ try{ m.pause(); }catch(e){} } }); }
   document.addEventListener('visibilitychange', function(){ if(document.hidden){ stopAll(); } else if(hidP){ hidP=false; if(!off) play(); } });
   document.addEventListener('freeze', stopAll);
-  addEventListener('pagehide', stopAll);
+  addEventListener('pagehide', function(){ saveT(); stopAll(); });
+  addEventListener('beforeunload', saveT);
   addEventListener('blur', function(){ setTimeout(function(){ if(document.hidden) stopAll(); }, 300); });
   function start(){ document.body.appendChild(b); place(); ui(); addEventListener('resize', place); setTimeout(place, 1200); if(!off) play(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
