@@ -25,6 +25,7 @@
       if (getComputedStyle(ov).position !== 'fixed' && !ov.closest('[style*="fixed"]')) { var p = ov, fx = false; while (p && p !== document.body) { if (getComputedStyle(p).position === 'fixed') { fx = true; break; } p = p.parentElement; } if (!fx) continue; }
       if (!vis(ov) || !closer(ov)) continue;
       var sc = scroller(ov), b = btn(ov); seen.add(ov);
+      if (ov.matches('.bio-ov') && innerWidth <= 1180) { b.style.display = 'none'; continue; } /* 2026-12-04 대표님 요청: 대표 약력은 휴대폰·태블릿에서 아래 X 없음 (PC는 그대로) */
       if (!sc) { b.style.display = 'none'; continue; }
       var r = panel(sc).getBoundingClientRect(), bottom = Math.min(r.bottom, innerHeight), right = Math.min(r.right, innerWidth);
       b.style.right = Math.max(8, innerWidth - right + 16) + 'px';
