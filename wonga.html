@@ -56,8 +56,9 @@
 .wg-sample-t{flex:1 1 220px}.wg-sample-t b{display:block;font-size:17px;color:var(--navy)}.wg-sample-t small{color:var(--muted);font-size:14px}
 .wg-sample audio{flex:1 1 280px;width:100%;min-width:0}
 .wg-hrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 16px}.wg-hrow .wg-h{margin:0}
-.wg-mini{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;box-shadow:0 4px 12px rgba(18,41,74,.06)}
-.wg-mini-l{font-size:13.5px;font-weight:800;color:var(--navy);white-space:nowrap}
+.wg-mini{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#FFF1C7,#FFE6EC);border:1.5px solid #FFC94D;border-radius:999px;padding:4px 6px 4px 14px;box-shadow:0 6px 16px rgba(254,190,62,.28);animation:wgGlow 2.4s ease-in-out infinite}
+@keyframes wgGlow{0%,100%{box-shadow:0 6px 16px rgba(254,190,62,.25)}50%{box-shadow:0 6px 22px rgba(254,150,62,.5)}}
+.wg-mini-l{font-size:13.5px;font-weight:900;color:#B4410C;white-space:nowrap}
 .wg-mini audio{height:34px;width:320px;max-width:60vw}
 @media(max-width:600px){.wg-mini{width:100%;box-sizing:border-box}.wg-mini audio{flex:1;width:auto;max-width:none}}
 .wg-note{font-size:14px;color:var(--muted);margin:0 0 34px}
