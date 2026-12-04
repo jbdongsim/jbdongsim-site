@@ -124,7 +124,7 @@ if (cards) {
     $$('button', areaBtns).forEach(b => b.classList.toggle('on', b.dataset.area === area));
   };
   $('#ageSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { age = b.dataset.age; if (age === 'all') area = 'all'; render(); } });
-  areaBtns.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { area = area === b.dataset.area ? 'all' : b.dataset.area; render(); } });
+  areaBtns.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { area = area === b.dataset.area ? 'all' : b.dataset.area; render(); /* 2026-12-04 대표님 요청: 영역을 누르면 그 과목 프로그램 목록으로 바로 이동 (PC·태블릿·휴대폰) */ if (area !== 'all') { const t = $('#count') || cards; const hd = document.querySelector('header.top, header'); const off = (hd && getComputedStyle(hd).position !== 'static' ? hd.getBoundingClientRect().height : 0) + 14; requestAnimationFrame(() => window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - off), behavior: 'smooth' })); } } });
   // 2026-11-29 교육 프로그램 첫 화면 그림(영역 이름·그림)을 누르면 그 영역 프로그램만 보이게 연동
   const pArt = $('.phero-art');
   if (pArt) {
