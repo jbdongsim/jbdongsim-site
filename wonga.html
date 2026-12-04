@@ -60,7 +60,10 @@
 @keyframes wgGlow{0%,100%{box-shadow:0 6px 16px rgba(254,190,62,.25)}50%{box-shadow:0 6px 22px rgba(254,150,62,.5)}}
 .wg-mini-l{font-size:13.5px;font-weight:900;color:#B4410C;white-space:nowrap}
 .wg-mini audio{height:34px;width:320px;max-width:60vw}
-@media(max-width:600px){.wg-mini{width:100%;box-sizing:border-box;flex-wrap:wrap;border-radius:18px;padding:8px 10px}.wg-mini audio{flex:1 1 100%;width:100%;max-width:none;order:3}}
+@media(max-width:600px){.wg-minis{width:100%}.wg-mini{width:100%;box-sizing:border-box;flex-wrap:wrap;border-radius:18px;padding:8px 10px}.wg-mini audio{flex:1 1 100%;width:100%;max-width:none;order:3}}
+.wg-minis{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.wg-mini2{background:linear-gradient(90deg,#DDF3EA,#E3EDFF)!important;border-color:#62C6A0!important;animation:none!important;box-shadow:0 6px 16px rgba(29,140,110,.18)!important}.wg-mini2 .wg-mini-l{color:#11735A}
+.wg-lyr-out{margin-top:10px!important;font-weight:700;color:#11735A!important}
 .wg-lyr-btn{border:0;background:#031138;color:#FEBE3E;font:800 13px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}.wg-lyr-btn:hover{background:#12294A}
 .wg-lyr{margin:-4px 0 18px;border-radius:20px;border:1.5px solid #FFC94D;background:#fffdf5 repeating-linear-gradient(transparent 0 33px,rgba(3,17,56,.07) 33px 34px);padding:20px 24px;box-shadow:0 8px 22px rgba(254,190,62,.18)}
 .wg-lyr-head b{display:block;font-size:18px;font-weight:900;color:var(--navy)}.wg-lyr-head small{color:var(--muted);font-size:13.5px}
@@ -97,7 +100,8 @@
 </div></section>
 <section class="wg-sec"><div class="wrap wg-wrap">
   <div class="wg-hrow"><h2 class="wg-h"><span>01</span>누가 받을 수 있나요?</h2>
-  <div class="wg-mini"><span class="wg-mini-l">♪ 원가 샘플 음원</span><audio controls preload="none" src="/assets/wonga-sample-1.mp3?v=1" aria-label="원가 샘플 음원 - 사랑이 피어나는 동심 유치원"></audio><button type="button" class="wg-lyr-btn" aria-expanded="false" aria-controls="wgLyr">가사 보기 ▾</button></div></div>
+  <div class="wg-minis"><div class="wg-mini"><span class="wg-mini-l">♪ 원가 샘플 음원</span><audio controls preload="none" src="/assets/wonga-sample-1.mp3?v=1" aria-label="원가 샘플 음원 - 사랑이 피어나는 동심 유치원"></audio><button type="button" class="wg-lyr-btn" aria-expanded="false" aria-controls="wgLyr">가사 보기 ▾</button></div>
+  <div class="wg-mini wg-mini2"><span class="wg-mini-l">♪ 중부산동심 브랜드송</span><audio controls preload="none" src="/assets/jbdongsim-brandsong.mp3?v=1" aria-label="중부산동심 브랜드송 - 함께해요 중부산동심"></audio><button type="button" class="wg-lyr-btn" aria-expanded="false" aria-controls="wgLyr2">가사 보기 ▾</button></div></div></div>
   <div class="wg-lyr" id="wgLyr" hidden>
     <div class="wg-lyr-head"><b>사랑이 피어나는 동심 유치원</b><small>원가 샘플 가사 · 원마다 노랫말을 새로 지어 드립니다</small></div>
     <div class="wg-lyr-body">
@@ -106,7 +110,15 @@
       <div class="wg-lyr-part"><em>마무리</em><p>사랑해 동심 유치원</p></div>
     </div>
   </div>
-  <script>(function(){var b=document.querySelector('.wg-lyr-btn'),p=document.getElementById('wgLyr');if(!b||!p)return;b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'가사 닫기 ▴':'가사 보기 ▾';});})();</script>
+  <div class="wg-lyr" id="wgLyr2" hidden>
+    <div class="wg-lyr-head"><b>함께해요 중부산동심</b><small>중부산동심 브랜드송</small></div>
+    <div class="wg-lyr-body">
+      <div class="wg-lyr-part"><em>1절</em><p>살랑살랑 바람 타고 원에 찾아가요<br>원장님 안녕하세요 오늘도 웃으며<br>작은 고민 하나까지 먼저 들어 드릴게요<br>노영근 대표가 달려가요 언제든지 불러요</p></div>
+      <div class="wg-lyr-part"><em>후렴 앞</em><p>아이들 웃음소리 꽃처럼 피어나면<br>우리 마음도 함께 두근두근해요</p></div>
+      <div class="wg-lyr-part"><em>후렴</em><p>함께해요 함께해요 중부산동심<br>든든한 교육 파트너 늘 곁에 있어요<br>아이들의 밝은 내일 함께 그려요<br>부산 일등 파트너 중부산동심</p><p class="wg-lyr-out">랄라랄라 함께해요 중부산동심</p></div>
+    </div>
+  </div>
+  <script>(function(){document.querySelectorAll('.wg-lyr-btn').forEach(function(b){var p=document.getElementById(b.getAttribute('aria-controls'));if(!p)return;b.addEventListener('click',function(){var o=p.hidden;document.querySelectorAll('.wg-lyr').forEach(function(x){x.hidden=true});document.querySelectorAll('.wg-lyr-btn').forEach(function(y){y.setAttribute('aria-expanded','false');y.textContent='가사 보기 ▾'});if(o){p.hidden=false;b.setAttribute('aria-expanded','true');b.textContent='가사 닫기 ▴'}})});document.querySelectorAll('.wg-minis audio').forEach(function(a){a.addEventListener('play',function(){document.querySelectorAll('.wg-minis audio').forEach(function(z){if(z!==a)z.pause()})})});})();</script>
   <div class="wg-card"><p><strong>2027학년도 중부산동심의 <span class="wg-hl">교육 프로그램</span> <span class="wg-plus">+</span> <span class="wg-hl">디지털컨텐츠 테비박스</span> 협약을 맺어 주시는 유치원 · 어린이집</strong></p></div>
   <h2 class="wg-h"><span>02</span>무엇을 만들어 드리나요?</h2>
   <div class="wg-card"><ul class="wg-list">
