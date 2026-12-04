@@ -3,7 +3,7 @@
    - LIVE=false 동안은 주소에 ?wonga=1 이 있을 때만 보임 (대표님 최종 확인용) */
 (function(){
   if (window.__wongaEv) return; window.__wongaEv = 1;
-  var LIVE = false;
+  var LIVE = true; /* 2026-12-05 대표님 정식 오픈 승인 */
   var force = /[?&]wonga=1/.test(location.search);
   if (!LIVE && !force) return;
   var KEY = 'jb-wonga-hide', today = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
