@@ -13,11 +13,11 @@
   '@keyframes wgIn{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}'+
   '.wg-box a.wg-img{display:block;line-height:0}.wg-box img{display:block;width:100%;height:auto;aspect-ratio:4/5}'+
   '.wg-act{padding:14px 16px 6px;background:#0b1b4a;text-align:center}'+
-  '.wg-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;background:#FEBE3E;color:#031138;font:900 17px/1.2 Pretendard,system-ui,sans-serif;text-decoration:none;padding:14px 16px;border-radius:14px;box-shadow:0 8px 20px rgba(254,190,62,.35);letter-spacing:-.3px}'+
+  '.wg-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;background:#FEBE3E;color:#031138;font:900 clamp(15px,4.4vw,17px)/1.2 Pretendard,system-ui,sans-serif;white-space:nowrap;text-decoration:none;padding:14px 12px;border-radius:14px;box-shadow:0 8px 20px rgba(254,190,62,.35);letter-spacing:-.4px}'+
   '.wg-go:hover{background:#ffcd5c}.wg-go .hand{font-size:22px;display:inline-block;animation:wgTap 1.1s ease-in-out infinite}'+
   '@keyframes wgTap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(-8deg)}}'+
   '.wg-foot{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 12px;background:#0b1b4a}'+
-  '.wg-foot button{background:none;border:0;color:#c9d3f2;font:600 13.5px Pretendard,system-ui,sans-serif;cursor:pointer;padding:6px 2px}'+
+  '.wg-foot button{letter-spacing:0;background:none;border:0;color:#c9d3f2;font:600 13.5px Pretendard,system-ui,sans-serif;cursor:pointer;padding:6px 2px}'+
   '.wg-x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#031138;font:700 22px/40px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var ov = document.createElement('div'); ov.className = 'wg-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','2027 협약원 대상 무료 원가 만들기 프로젝트');
