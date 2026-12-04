@@ -24,10 +24,15 @@
   function wait(){ if(waiting) return; waiting=true; var go=function(e){ if(e && e.target && e.target.closest && e.target.closest('.jb-bbgm')) return; rm(); waiting=false; play(); }; var rm=function(){ ['pointerdown','keydown','touchend'].forEach(function(t){ removeEventListener(t,go,true); }); }; ['pointerdown','keydown','touchend'].forEach(function(t){ addEventListener(t,go,true); }); }
   b.addEventListener('click', function(){ if(a.paused){ off=false; try{localStorage.removeItem(KEY);}catch(e){} yielded=false; var p=a.play(); if(p&&p.catch) p.catch(function(){}); } else { off=true; try{localStorage.setItem(KEY,'off');}catch(e){} a.pause(); } ui(); });
   a.addEventListener('play', ui); a.addEventListener('pause', ui);
-  document.addEventListener('play', function(e){ var m=e.target; if(m!==a && m.tagName && !m.muted){ if(!a.paused){ yielded=true; a.pause(); } } }, true);
+  document.addEventListener('play', function(e){ if(document.hidden) return; var m=e.target; if(m!==a && m.tagName && !m.muted){ if(!a.paused){ yielded=true; a.pause(); } } }, true);
   var resumeT; function maybeResume(){ clearTimeout(resumeT); resumeT=setTimeout(function(){ if(yielded && !off && !others()){ yielded=false; play(); } }, 600); }
   document.addEventListener('pause', function(e){ if(e.target!==a) maybeResume(); }, true);
   document.addEventListener('ended', function(e){ if(e.target!==a) maybeResume(); }, true);
+  /* 2026-12-05: 휴대폰에서 앱을 닫거나 다른 앱·탭으로 가면 멈추고, 다시 돌아오면 이어서 재생 */
+  var hidP=false;
+  document.addEventListener('visibilitychange', function(){ if(document.hidden){ if(!a.paused){ hidP=true; a.pause(); } } else if(hidP){ hidP=false; if(!off) play(); } });
+  addEventListener('pagehide', function(){ if(!a.paused){ hidP=true; a.pause(); } });
+  addEventListener('blur', function(){ setTimeout(function(){ if(document.hidden && !a.paused){ hidP=true; a.pause(); } }, 300); });
   function start(){ document.body.appendChild(b); place(); ui(); addEventListener('resize', place); setTimeout(place, 1200); if(!off) play(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
