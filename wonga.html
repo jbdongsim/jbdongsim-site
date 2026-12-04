@@ -46,9 +46,9 @@
 .wg-list li:before{content:"♪";position:absolute;left:2px;top:10px;color:#e8a20f;font-weight:900}
 .wg-list li small{display:block;color:var(--muted);font-size:14.5px}
 .wg-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:34px}
-.wg-step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 8px 22px rgba(18,41,74,.06)}
+.wg-step{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;text-align:left;box-shadow:0 8px 22px rgba(18,41,74,.06)}
 .wg-step i{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#031138;color:#FEBE3E;font-style:normal;font-weight:900}
-.wg-step b{display:block;margin:10px 0 6px;font-size:17px;color:var(--navy)}.wg-step p{margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.wg-step i{justify-self:start}.wg-step b{display:block;margin:12px 0 6px;align-self:start;font-size:17px;color:var(--navy)}.wg-step p{align-self:start;margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)}
 .wg-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.wg-chips span{background:#fff3d6;border:2px solid #FEBE3E;color:#031138;font-weight:800;padding:9px 16px;border-radius:999px;font-size:15px}
 .wg-note{font-size:14px;color:var(--muted);margin:0 0 34px}
 .wg-contact{background:#031138;color:#fff;border-radius:22px;padding:30px 24px;text-align:center;margin-bottom:56px}
