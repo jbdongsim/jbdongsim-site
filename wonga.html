@@ -55,6 +55,11 @@
 .wg-sample{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:0 8px 22px rgba(18,41,74,.06);margin-bottom:34px}
 .wg-sample-t{flex:1 1 220px}.wg-sample-t b{display:block;font-size:17px;color:var(--navy)}.wg-sample-t small{color:var(--muted);font-size:14px}
 .wg-sample audio{flex:1 1 280px;width:100%;min-width:0}
+.wg-hrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 16px}.wg-hrow .wg-h{margin:0}
+.wg-mini{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;box-shadow:0 4px 12px rgba(18,41,74,.06)}
+.wg-mini-l{font-size:13.5px;font-weight:800;color:var(--navy);white-space:nowrap}
+.wg-mini audio{height:34px;width:250px;max-width:60vw}
+@media(max-width:600px){.wg-mini{width:100%;box-sizing:border-box}.wg-mini audio{flex:1;width:auto;max-width:none}}
 .wg-note{font-size:14px;color:var(--muted);margin:0 0 34px}
 .wg-contact{background:#031138;color:#fff;border-radius:22px;padding:30px 24px;text-align:center;margin-bottom:56px}
 .wg-contact small{color:#FEBE3E;font-weight:800;font-size:15px}.wg-contact b{display:block;margin-top:8px;font-size:clamp(24px,3.6vw,34px);font-weight:900}
@@ -83,9 +88,8 @@
   <span class="wg-free">🎁 원가 제작 무료</span>
 </div></section>
 <section class="wg-sec"><div class="wrap wg-wrap">
-  <h2 class="wg-h"><span class="wg-note-ic">♪</span>원가 샘플 들어보기</h2>
-  <div class="wg-sample"><div class="wg-sample-t"><b>사랑이 피어나는 동심 유치원</b><small>원가 샘플 · 약 1분</small></div><audio controls preload="none" src="/assets/wonga-sample-1.mp3?v=1"></audio></div>
-  <h2 class="wg-h"><span>01</span>누가 받을 수 있나요?</h2>
+  <div class="wg-hrow"><h2 class="wg-h"><span>01</span>누가 받을 수 있나요?</h2>
+  <div class="wg-mini"><span class="wg-mini-l">♪ 원가 샘플 음원</span><audio controls preload="none" src="/assets/wonga-sample-1.mp3?v=1" aria-label="원가 샘플 음원 - 사랑이 피어나는 동심 유치원"></audio></div></div>
   <div class="wg-card"><p><strong>2027학년도 중부산동심의 <span class="wg-hl">교육 프로그램</span> <span class="wg-plus">+</span> <span class="wg-hl">디지털컨텐츠 테비박스</span> 협약을 맺어 주시는 유치원 · 어린이집</strong></p></div>
   <h2 class="wg-h"><span>02</span>무엇을 만들어 드리나요?</h2>
   <div class="wg-card"><ul class="wg-list">
