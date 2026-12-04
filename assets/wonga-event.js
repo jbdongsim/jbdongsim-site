@@ -13,11 +13,11 @@
   '@keyframes wgIn{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}'+
   '.wg-box a.wg-img{display:block;line-height:0}.wg-box img{display:block;width:100%;height:auto;aspect-ratio:4/5}'+
   '.wg-act{padding:12px 16px 2px;background:#0b1b4a;text-align:center}'+
-  '.wg-go{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;box-sizing:border-box;background:#FEBE3E;color:#031138;font:800 14.5px/1.2 Pretendard,system-ui,sans-serif;white-space:nowrap;text-decoration:none;padding:9px 18px;border-radius:12px;box-shadow:0 6px 14px rgba(254,190,62,.3);letter-spacing:-.3px}'+
-  '.wg-go:hover{background:#ffcd5c}.wg-go .hand{font-size:17px;display:inline-block;animation:wgTap 1.1s ease-in-out infinite}'+
+  '.wg-go{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;box-sizing:border-box;color:#031138;font:900 15px/1.2 "Pretendard Variable",Pretendard,system-ui,sans-serif;white-space:nowrap;text-decoration:none;padding:10px 20px;border-radius:12px;border:1.5px solid rgba(3,17,56,.18);background-color:#fffdf5;background-image:linear-gradient(rgba(3,17,56,.22),rgba(3,17,56,.22)),linear-gradient(rgba(3,17,56,.22),rgba(3,17,56,.22)),linear-gradient(rgba(3,17,56,.22),rgba(3,17,56,.22)),linear-gradient(rgba(3,17,56,.22),rgba(3,17,56,.22)),linear-gradient(rgba(3,17,56,.22),rgba(3,17,56,.22));background-repeat:no-repeat;background-size:100% 1px;background-position:0 calc(50% - 10px),0 calc(50% - 5px),0 50%,0 calc(50% + 5px),0 calc(50% + 10px);box-shadow:0 6px 16px rgba(0,0,0,.25);letter-spacing:-.3px;text-shadow:0 0 3px #fffdf5,0 0 3px #fffdf5}'+
+  '.wg-go:hover{background-color:#fff3d0}.wg-go .hand{font-size:17px;display:inline-block;animation:wgTap 1.1s ease-in-out infinite}'+
   '@keyframes wgTap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(-8deg)}}'+
   '.wg-foot{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 12px;background:#0b1b4a}'+
-  '.wg-foot button{letter-spacing:0;background:none;border:0;color:#c9d3f2;font:600 13.5px Pretendard,system-ui,sans-serif;cursor:pointer;padding:6px 2px}'+
+  '.wg-foot button{letter-spacing:0;background:none;border:0;color:#c9d3f2;font:700 13.5px "Pretendard Variable",Pretendard,system-ui,sans-serif;cursor:pointer;padding:6px 2px}'+
   '.wg-x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#031138;font:700 22px/40px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var ov = document.createElement('div'); ov.className = 'wg-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','2027 협약원 대상 무료 원가 만들기 프로젝트');
