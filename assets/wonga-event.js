@@ -5,7 +5,9 @@
   if (window.__wongaEv) return; window.__wongaEv = 1;
   var LIVE = false;
   if (!LIVE && !/[?&]wonga=1/.test(location.search)) return;
-  var IMG = '/images/event/', MP3 = '/assets/wonga-bgm.mp3?v=1', V = '?v=1';
+  var IMG = '/images/event/', V = '?v=1';
+  /* 샘플 음악: Pixabay 무료 음원(상업적 사용 가능, 출처 표기 불필요). 확인 기간에는 ?bgm=1~4 로 골라 듣기 */
+  var BG = (location.search.match(/[?&]bgm=(\d)/)||[])[1] || '1'; var MP3 = '/assets/wonga-bgm-' + BG + '.mp3?v=1';
   var css = '.wg-bar{position:relative;display:block;margin:22px auto 6px;width:min(1180px,calc(100% - 32px));border:0;padding:0;cursor:pointer;border-radius:22px;overflow:hidden;text-align:left;font-family:Pretendard,GmarketSans,system-ui,sans-serif;background:linear-gradient(100deg,#ff5a5f 0%,#ff8a3d 38%,#FEBE3E 100%);box-shadow:0 14px 34px rgba(255,90,95,.32);animation:wgBob 3s ease-in-out infinite}'+
   '@keyframes wgBob{50%{transform:translateY(-3px)}}'+
   '.wg-bar:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 60%);transform:translateX(-100%);animation:wgShine 3.2s ease-in-out infinite}'+
@@ -35,9 +37,10 @@
   function close(){ stop(); if (ov) ov.remove(); ov = null; document.documentElement.style.overflow = ''; }
   function open(){
     ov = document.createElement('div'); ov.className = 'wg-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','무료 원가 만들기 프로젝트 안내');
-    ov.innerHTML = '<div class="wg-box"><button type="button" class="wg-snd">🔇</button><button type="button" class="wg-x" aria-label="닫기">×</button><div class="wg-scroll"><img src="'+IMG+'wonga-detail.jpg'+V+'" alt="2027 협약원 대상 무료 원가 만들기 프로젝트 안내: 대상 2027학년도 중부산동심 협약 유치원·어린이집, 원하시는 노랫말과 리듬으로 원가 무료 제작, 신청-노랫말 전달-샘플 확인-수정·완성 순서, 문의 노영근 대표 010-3752-2699"></div><div class="wg-foot"><a class="wg-call" href="tel:01037522699">📞 노영근 대표 010-3752-2699</a></div></div>';
+    var pick = LIVE ? '' : '<div style="position:absolute;left:62px;top:14px;z-index:3;display:flex;gap:6px">' + [1,2,3,4].map(function(n){ return '<button type="button" class="wg-pick" data-n="'+n+'" style="border:0;border-radius:999px;padding:8px 11px;font:800 13px Pretendard,system-ui;cursor:pointer;background:'+(String(n)===BG?'#FEBE3E':'rgba(3,17,56,.8)')+';color:'+(String(n)===BG?'#031138':'#fff')+'">음악'+n+'</button>'; }).join('') + '</div>';
+    ov.innerHTML = '<div class="wg-box">' + pick + '<button type="button" class="wg-snd">🔇</button><button type="button" class="wg-x" aria-label="닫기">×</button><div class="wg-scroll"><img src="'+IMG+'wonga-detail.jpg'+V+'" alt="2027 협약원 대상 무료 원가 만들기 프로젝트 안내: 대상 2027학년도 중부산동심 협약 유치원·어린이집, 원하시는 노랫말과 리듬으로 원가 무료 제작, 신청-노랫말 전달-샘플 확인-수정·완성 순서, 문의 노영근 대표 010-3752-2699"></div><div class="wg-foot"><a class="wg-call" href="tel:01037522699">📞 노영근 대표 010-3752-2699</a></div></div>';
     snd = ov.querySelector('.wg-snd');
-    ov.addEventListener('click', function(e){ if (e.target === ov || e.target.closest('.wg-x')) return close(); if (e.target.closest('.wg-snd')) return playing ? stop() : play(); });
+    ov.addEventListener('click', function(e){ if (e.target === ov || e.target.closest('.wg-x')) return close(); if (e.target.closest('.wg-snd')) return playing ? stop() : play(); var pk = e.target.closest('.wg-pick'); if (pk) { BG = pk.dataset.n; stop(); au.src = '/assets/wonga-bgm-' + BG + '.mp3?v=1'; ov.querySelectorAll('.wg-pick').forEach(function(b){ var on = b.dataset.n === BG; b.style.background = on ? '#FEBE3E' : 'rgba(3,17,56,.8)'; b.style.color = on ? '#031138' : '#fff'; }); play(); } });
     document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden'; setSnd(); play();
   }
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && ov) close(); });
