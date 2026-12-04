@@ -60,7 +60,14 @@
 @keyframes wgGlow{0%,100%{box-shadow:0 6px 16px rgba(254,190,62,.25)}50%{box-shadow:0 6px 22px rgba(254,150,62,.5)}}
 .wg-mini-l{font-size:13.5px;font-weight:900;color:#B4410C;white-space:nowrap}
 .wg-mini audio{height:34px;width:320px;max-width:60vw}
-@media(max-width:600px){.wg-mini{width:100%;box-sizing:border-box}.wg-mini audio{flex:1;width:auto;max-width:none}}
+@media(max-width:600px){.wg-mini{width:100%;box-sizing:border-box;flex-wrap:wrap;border-radius:18px;padding:8px 10px}.wg-mini audio{flex:1 1 100%;width:100%;max-width:none;order:3}}
+.wg-lyr-btn{border:0;background:#031138;color:#FEBE3E;font:800 13px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}.wg-lyr-btn:hover{background:#12294A}
+.wg-lyr{margin:-4px 0 18px;border-radius:20px;border:1.5px solid #FFC94D;background:#fffdf5 repeating-linear-gradient(transparent 0 33px,rgba(3,17,56,.07) 33px 34px);padding:20px 24px;box-shadow:0 8px 22px rgba(254,190,62,.18)}
+.wg-lyr-head b{display:block;font-size:18px;font-weight:900;color:var(--navy)}.wg-lyr-head small{color:var(--muted);font-size:13.5px}
+.wg-lyr-body{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 26px;margin-top:14px}
+.wg-lyr-part em{display:inline-block;font-style:normal;font-weight:900;font-size:13px;color:#B4410C;background:#FFE7B0;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.wg-lyr-part p{margin:0;font-size:16px;line-height:1.85;color:var(--ink)}
+@media(max-width:760px){.wg-lyr-body{grid-template-columns:1fr}.wg-lyr{padding:18px}}
 .wg-note{font-size:14px;color:var(--muted);margin:0 0 34px}
 .wg-contact{background:#031138;color:#fff;border-radius:22px;padding:30px 24px;text-align:center;margin-bottom:56px}
 .wg-contact small{color:#FEBE3E;font-weight:800;font-size:15px}.wg-contact b{display:block;margin-top:8px;font-size:clamp(24px,3.6vw,34px);font-weight:900}
@@ -90,7 +97,16 @@
 </div></section>
 <section class="wg-sec"><div class="wrap wg-wrap">
   <div class="wg-hrow"><h2 class="wg-h"><span>01</span>누가 받을 수 있나요?</h2>
-  <div class="wg-mini"><span class="wg-mini-l">♪ 원가 샘플 음원</span><audio controls preload="none" src="/assets/wonga-sample-1.mp3?v=1" aria-label="원가 샘플 음원 - 사랑이 피어나는 동심 유치원"></audio></div></div>
+  <div class="wg-mini"><span class="wg-mini-l">♪ 원가 샘플 음원</span><audio controls preload="none" src="/assets/wonga-sample-1.mp3?v=1" aria-label="원가 샘플 음원 - 사랑이 피어나는 동심 유치원"></audio><button type="button" class="wg-lyr-btn" aria-expanded="false" aria-controls="wgLyr">가사 보기 ▾</button></div></div>
+  <div class="wg-lyr" id="wgLyr" hidden>
+    <div class="wg-lyr-head"><b>사랑이 피어나는 동심 유치원</b><small>원가 샘플 가사 · 원마다 노랫말을 새로 지어 드립니다</small></div>
+    <div class="wg-lyr-body">
+      <div class="wg-lyr-part"><em>1절</em><p>햇살이 먼저 와서 문을 열어요<br>작은 손 꼭 잡고 웃으며 들어와<br>오늘도 반짝반짝 꿈이 자라는 곳<br>사랑이 피어나는 동심 유치원</p></div>
+      <div class="wg-lyr-part"><em>후렴</em><p>랄랄라 노래해요 우리 다 함께<br>꿈꾸는 아이들 별처럼 빛나요<br>사랑해 고마워 언제나 함께해<br>행복이 가득한 동심 유치원</p></div>
+      <div class="wg-lyr-part"><em>마무리</em><p>사랑해 동심 유치원</p></div>
+    </div>
+  </div>
+  <script>(function(){var b=document.querySelector('.wg-lyr-btn'),p=document.getElementById('wgLyr');if(!b||!p)return;b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'가사 닫기 ▴':'가사 보기 ▾';});})();</script>
   <div class="wg-card"><p><strong>2027학년도 중부산동심의 <span class="wg-hl">교육 프로그램</span> <span class="wg-plus">+</span> <span class="wg-hl">디지털컨텐츠 테비박스</span> 협약을 맺어 주시는 유치원 · 어린이집</strong></p></div>
   <h2 class="wg-h"><span>02</span>무엇을 만들어 드리나요?</h2>
   <div class="wg-card"><ul class="wg-list">
