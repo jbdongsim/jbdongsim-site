@@ -9,7 +9,7 @@
   var TK='jb-bbgm-t-'+((function(){var m=new Date(Date.now()+9*3600e3).getUTCMonth()+1;return (m===12||m<=2)?'w':'s';})());
   /* 2026-12-05: 12~2월(겨울)은 겨울 편곡 브랜드송, 3~11월은 원래 봄 브랜드송 (한국 시간 기준 자동 전환) */
   var MON = new Date(Date.now()+9*3600e3).getUTCMonth()+1, WINTER = (MON===12 || MON<=2);
-  var KEY='jb-brandbgm', SRC = WINTER ? '/assets/jbdongsim-brandsong-winter3.mp3?v=1' : '/assets/jbdongsim-brandsong.mp3?v=1', VOL=0.32;
+  var KEY='jb-brandbgm', SRC = WINTER ? '/assets/jbdongsim-brandsong-winter2.mp3?v=1' : '/assets/jbdongsim-brandsong.mp3?v=1', VOL=0.32;
   var off=false; try{ off = localStorage.getItem(KEY)==='off'; }catch(e){}
   var a=new Audio(); a.src=SRC; a.loop=true; a.preload='auto'; a.volume=VOL; a.setAttribute('data-brandbgm','1');
   try{ var sv=parseFloat(sessionStorage.getItem(TK)); if(sv>0){ a.addEventListener('loadedmetadata', function(){ if(sv < (a.duration||9999)-1) a.currentTime=sv; }, {once:true}); } }catch(e){}
