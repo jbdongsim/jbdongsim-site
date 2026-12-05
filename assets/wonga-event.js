@@ -9,7 +9,7 @@
   var KEY = 'jb-wonga-hide', today = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
   if (!force) { try { if (localStorage.getItem(KEY) === today) return; } catch(e){} }
   var css = '.wg-ov{position:fixed;inset:0;z-index:9000;background:rgba(3,17,56,.6);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}'+
-  '.wg-box{position:relative;width:min(400px,100%,calc((100vh - 190px)*0.8));background:#0b1b4a;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:wgIn .3s ease}'+
+  '.wg-box{position:relative;width:min(400px,100%,calc((100vh - 190px)*0.8));background:#0b1b4a;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:wgIn .18s ease}'+
   '@keyframes wgIn{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}'+
   '.wg-box a.wg-img{display:block;line-height:0}.wg-box img{display:block;width:100%;height:auto;aspect-ratio:4/5}'+
   '.wg-act{padding:12px 16px 2px;background:#0b1b4a;text-align:center;display:flex;justify-content:center;-webkit-text-size-adjust:100%;text-size-adjust:100%}'+
@@ -19,6 +19,7 @@
   '@keyframes wgTap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(-8deg)}}'+
   '.wg-foot{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 12px;background:#0b1b4a}'+
   '.wg-foot button{letter-spacing:0;background:none;border:0;color:#c9d3f2;font:700 13.5px "Pretendard Variable",Pretendard,system-ui,sans-serif;cursor:pointer;padding:6px 2px}'+
+  '.wg-box.wg-land{display:grid;grid-template-rows:1fr auto;align-items:center}.wg-box.wg-land a.wg-img{grid-row:1/3;grid-column:1}.wg-box.wg-land .wg-act{grid-column:2;grid-row:1;padding:16px 18px;align-self:center}.wg-box.wg-land .wg-foot{grid-column:2;grid-row:2;padding:8px 18px 16px}'+
   '.wg-x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#031138;font:700 22px/40px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var ov = document.createElement('div'); ov.className = 'wg-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','2027 협약원 대상 무료 원가 만들기 프로젝트');
@@ -32,9 +33,12 @@
     if (e.target.closest('.wg-hide')) { try { localStorage.setItem(KEY, today); } catch(_){} return close(); }
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && ov.isConnected) close(); });
-  function fit(){ var act = ov.querySelector('.wg-act'), go = ov.querySelector('.wg-go'); if (!act || !go) return; var bw = ov.querySelector('.wg-box').offsetWidth || 400; var fs = Math.round(Math.max(15, Math.min(22, bw * 0.0375)) * 2) / 2; go.style.fontSize = fs + 'px'; [].forEach.call(ov.querySelectorAll('.wg-foot button'), function(b){ b.style.fontSize = Math.max(13.5, fs * 0.9) + 'px'; }); var room = act.clientWidth - 32; while ((go.scrollWidth > go.clientWidth + 1 || go.offsetWidth >= room - 1) && fs > 9) { fs -= 0.5; go.style.fontSize = fs + 'px'; } }
-  function size(){ var box = ov.querySelector('.wg-box'), act = ov.querySelector('.wg-act'), foot = ov.querySelector('.wg-foot'); if (!box) return; var coarse = matchMedia('(pointer:coarse)').matches, shortSide = Math.min(screen.width, screen.height); var kind = window.__wgKind || (!coarse ? 'pc' : (shortSide >= 600 ? 'tablet' : 'phone')); if (kind === 'pc') return; var maxW = kind === 'tablet' ? 640 : 440; var pad = innerWidth <= 640 ? 8 : 16; ov.style.padding = pad + 'px'; var extra = (act ? act.offsetHeight : 60) + (foot ? foot.offsetHeight : 45); var w = Math.floor(Math.min(maxW, innerWidth - pad * 2, (innerHeight - pad * 2 - extra - 12) / 1.25)); box.style.width = Math.max(220, w) + 'px'; }
+  function fit(){ var act = ov.querySelector('.wg-act'), go = ov.querySelector('.wg-go'); if (!act || !go) return; var bxx = ov.querySelector('.wg-box'); var bw = bxx.dataset.side ? (+bxx.dataset.side) * 1.6 : (bxx.offsetWidth || 400); var fs = Math.round(Math.max(15, Math.min(22, bw * 0.0375)) * 2) / 2; go.style.fontSize = fs + 'px'; [].forEach.call(ov.querySelectorAll('.wg-foot button'), function(b){ b.style.fontSize = Math.max(13.5, fs * 0.9) + 'px'; }); var room = act.clientWidth - 32; while ((go.scrollWidth > go.clientWidth + 1 || go.offsetWidth >= room - 1) && fs > 9) { fs -= 0.5; go.style.fontSize = fs + 'px'; } }
+  function size(){ var box = ov.querySelector('.wg-box'), act = ov.querySelector('.wg-act'), foot = ov.querySelector('.wg-foot'), img = ov.querySelector('a.wg-img'); if (!box) return; var coarse = matchMedia('(pointer:coarse)').matches, shortSide = Math.min(screen.width, screen.height); var kind = window.__wgKind || (!coarse ? 'pc' : (shortSide >= 600 ? 'tablet' : 'phone')); if (kind === 'pc') return; var pad = innerWidth <= 640 ? 8 : 16; ov.style.padding = pad + 'px';
+    var land = kind === 'tablet' && innerWidth > innerHeight * 1.15; box.classList.toggle('wg-land', land);
+    if (land) { var H = innerHeight - pad * 2 - 12, iw = Math.floor(H * 0.8), sw = Math.max(230, Math.min(320, Math.floor(iw * 0.6))); if (iw + sw > innerWidth - pad * 2) { iw = Math.floor((innerWidth - pad * 2) / 1.6); sw = Math.floor(iw * 0.6); } box.style.width = (iw + sw) + 'px'; box.style.gridTemplateColumns = iw + 'px ' + sw + 'px'; box.dataset.side = sw; return; }
+    box.style.gridTemplateColumns = ''; delete box.dataset.side; var maxW = kind === 'tablet' ? 640 : 440; var extra = (act ? act.offsetHeight : 60) + (foot ? foot.offsetHeight : 45); var w = Math.floor(Math.min(maxW, innerWidth - pad * 2, (innerHeight - pad * 2 - extra - 12) / 1.25)); box.style.width = Math.max(220, w) + 'px'; }
   function relayout(){ size(); fit(); size(); }
   function show(){ document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden'; relayout(); setTimeout(relayout, 300); addEventListener('resize', relayout); }
-  if (document.readyState === 'complete') setTimeout(show, 500); else addEventListener('load', function(){ setTimeout(show, 500); });
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
 })();
