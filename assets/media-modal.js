@@ -168,9 +168,13 @@
     else if (view === 'frame') h = '<iframe class="mm-frame" src="' + it.frame + '" title="' + esc(it.title) + '" allowfullscreen></iframe>';
     else if (view === 'html') h = it.html;
     host.innerHTML = h;
+    if (view === 'video') { fitVid(); setTimeout(fitVid, 120); }
     if (view === 'cat' && (isPC() || box.querySelector('.mm-box.mwide'))) { mvList = catList(it); mvShow(0); } else mvList = [];
     host.scrollTop = 0; $('.mm-body').scrollTop = 0;
   }
+  /* 2026-12-05 태블릿·휴대폰: 영상이 한 화면 안에 다 보이도록 폭을 높이에 맞춤 (PC 그대로) */
+  function fitVid() { var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches; if (isPC() && !touch) return; var sc = box.querySelector('.mm-mscroll'), v = sc && sc.querySelector('.mm-video'); if (!v || sc.querySelectorAll('.mm-video').length > 1) return; v.style.maxWidth = ''; v.style.margin = ''; var lab = sc.querySelector('.mm-label'), cs = getComputedStyle(sc); if (lab) lab.style.display = ''; var base = sc.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - 4; var avail = base - (lab ? lab.offsetHeight + 14 : 0); if (avail < 120) return; var mw = Math.floor(avail * 16 / 9); if (mw < v.offsetWidth) { if (lab && box.querySelector('.mm-tabs:not([hidden])')) { lab.style.display = 'none'; mw = Math.floor(base * 16 / 9); } if (mw < v.offsetWidth) { v.style.maxWidth = mw + 'px'; v.style.margin = '0 auto'; } } }
+  window.addEventListener('resize', function () { if (box.classList.contains('on') && box.querySelector('.mm-mscroll .mm-video')) fitVid(); });
   function open(it, view) {
     current = it;
     $('.mm-head h3').innerHTML = (it.kicker ? '<small>' + esc(it.kicker) + '</small>' : '') + esc(it.title || '');
