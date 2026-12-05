@@ -32,7 +32,9 @@
     if (e.target.closest('.wg-hide')) { try { localStorage.setItem(KEY, today); } catch(_){} return close(); }
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && ov.isConnected) close(); });
-  function fit(){ var act = ov.querySelector('.wg-act'), go = ov.querySelector('.wg-go'); if (!act || !go) return; var fs = 15; go.style.fontSize = fs + 'px'; var room = act.clientWidth - 32; while ((go.scrollWidth > go.clientWidth + 1 || go.offsetWidth >= room - 1) && fs > 9) { fs -= 0.5; go.style.fontSize = fs + 'px'; } }
-  function show(){ document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden'; fit(); setTimeout(fit, 300); addEventListener('resize', fit); }
+  function fit(){ var act = ov.querySelector('.wg-act'), go = ov.querySelector('.wg-go'); if (!act || !go) return; var bw = ov.querySelector('.wg-box').offsetWidth || 400; var fs = Math.round(Math.max(15, Math.min(22, bw * 0.0375)) * 2) / 2; go.style.fontSize = fs + 'px'; [].forEach.call(ov.querySelectorAll('.wg-foot button'), function(b){ b.style.fontSize = Math.max(13.5, fs * 0.9) + 'px'; }); var room = act.clientWidth - 32; while ((go.scrollWidth > go.clientWidth + 1 || go.offsetWidth >= room - 1) && fs > 9) { fs -= 0.5; go.style.fontSize = fs + 'px'; } }
+  function size(){ var box = ov.querySelector('.wg-box'), act = ov.querySelector('.wg-act'), foot = ov.querySelector('.wg-foot'); if (!box) return; var coarse = matchMedia('(pointer:coarse)').matches, shortSide = Math.min(screen.width, screen.height); var kind = window.__wgKind || (!coarse ? 'pc' : (shortSide >= 600 ? 'tablet' : 'phone')); if (kind === 'pc') return; var maxW = kind === 'tablet' ? 640 : 440; var pad = innerWidth <= 640 ? 8 : 16; ov.style.padding = pad + 'px'; var extra = (act ? act.offsetHeight : 60) + (foot ? foot.offsetHeight : 45); var w = Math.floor(Math.min(maxW, innerWidth - pad * 2, (innerHeight - pad * 2 - extra - 12) / 1.25)); box.style.width = Math.max(220, w) + 'px'; }
+  function relayout(){ size(); fit(); size(); }
+  function show(){ document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden'; relayout(); setTimeout(relayout, 300); addEventListener('resize', relayout); }
   if (document.readyState === 'complete') setTimeout(show, 500); else addEventListener('load', function(){ setTimeout(show, 500); });
 })();
