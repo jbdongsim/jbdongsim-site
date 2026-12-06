@@ -25,7 +25,7 @@
   /* 사이트 안 링크를 누르는 순간: 위치 저장 + 짧게 소리 줄이기 (이동은 막지 않음) */
   addEventListener('click', function(e){ var l=e.target && e.target.closest && e.target.closest('a[href]'); if(!l || e.defaultPrevented || l.target==='_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return; var u; try{ u=new URL(l.href, location.href); }catch(_){ return; } if(u.origin!==location.origin || (u.pathname===location.pathname && u.hash)) return; saveT(); if(!a.paused) fadeTo(0.06, 160); }, true);
   var yielded=false, waiting=false;
-  var css='.jb-bbgm{position:fixed;left:14px;z-index:8500;display:flex;align-items:center;gap:8px;border:1.5px solid rgba(3,17,56,.14);background:rgba(255,255,255,.95);backdrop-filter:blur(6px);color:#031138;border-radius:999px;padding:7px 14px 7px 10px;font:800 13px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;box-shadow:0 6px 18px rgba(3,17,56,.16);cursor:pointer;transition:transform .2s}'+
+  var css='.jb-bbgm{position:fixed;right:14px;z-index:8500;display:flex;align-items:center;gap:8px;border:1.5px solid rgba(3,17,56,.14);background:rgba(255,255,255,.95);backdrop-filter:blur(6px);color:#031138;border-radius:999px;padding:7px 14px 7px 10px;font:800 13px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;box-shadow:0 6px 18px rgba(3,17,56,.16);cursor:pointer;transition:transform .2s}'+
   '.jb-bbgm:hover{transform:translateY(-2px)}.jb-bbgm .eq{display:inline-flex;align-items:flex-end;gap:2px;width:18px;height:14px}'+
   '.jb-bbgm .eq i{display:block;width:3px;height:4px;background:#E8590C;border-radius:2px}'+
   '.jb-bbgm.on .eq i{animation:jbEq .9s ease-in-out infinite}.jb-bbgm.on .eq i:nth-child(2){animation-delay:.2s}.jb-bbgm.on .eq i:nth-child(3){animation-delay:.4s}.jb-bbgm.on .eq i:nth-child(4){animation-delay:.1s}'+
