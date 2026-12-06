@@ -4,6 +4,8 @@
      맑음 → 계절(봄 벚꽃, 여름 바다, 가을 낙엽, 겨울 공원)
    - 2026-12-04 대표님 요청: 부산은 겨울에도 따뜻한 편 → 겨울 맑은 날은 기온별로 옷차림 다르게
      5도 미만 두꺼운 패딩(눈 없는 바닷가 공원) / 5~10도 가벼운 패딩·조끼, 모자 없음 / 10도 이상 플리스·가디건, 모자·목도리 없음
+   - 2026-12-06 대표님 요청: 여름(6~8월) 맑은 낮은 28도 이상 해운대 바다, 28도 미만 여름 숲 물총놀이
+     밤은 6~8월이거나 25도 이상(열대야)이면 얇은 여름 잠옷 텐트 사진
    - 교육 프로그램 페이지 그림(11개 영역)은 그대로. 휴대폰·태블릿은 홈 그림 자체를 숨김 */
 (function () {
   var art = document.querySelector('.home-hero .hero-art');
@@ -21,7 +23,9 @@
     'winter-mild': '포근한 겨울날 부산 바닷가 산책길에서 뛰노는 아이들',
     'winter-warm': '따뜻한 겨울 오후 부산 바닷가 잔디밭에서 바람개비를 들고 노는 아이들',
     cloudy: '흐린 날 바닷가 언덕에서 연을 날리는 아이들',
-    night: '밤에 담요 텐트 안에서 그림책을 읽는 아이들'
+    night: '밤에 담요 텐트 안에서 그림책을 읽는 아이들',
+    'summer-forest': '여름 숲 그늘 시냇물에서 물총놀이를 하는 아이들',
+    'night-summer': '여름밤 얇은 잠옷을 입고 텐트 안에서 그림책을 읽는 아이들'
   };
   var st = document.createElement('style');
   st.textContent =
@@ -51,10 +55,11 @@
     var mo = kst().getUTCMonth() + 1;
     if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'snow';
     if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'rain';
-    if (!day) return 'night';
-    if (t >= 28 || (mo >= 7 && mo <= 8 && c <= 2)) return 'sea';
+    if (!day) return ((mo >= 6 && mo <= 8) || (t != null && t >= 25)) ? 'night-summer' : 'night';
+    if (t != null && t >= 28) return 'sea';
     if (c === 3 || c === 45 || c === 48) return 'cloudy';
     var s = season(mo);
+    if (s === 'sea') return 'summer-forest';
     if (s === 'winter' && t != null) { if (t >= 10) return 'winter-warm'; if (t >= 5) return 'winter-mild'; }
     return s;
   };
@@ -74,7 +79,7 @@
     };
     var pre = new Image(); pre.onload = done; pre.onerror = function () {}; pre.src = url;
   };
-  var guess = function () { var k = kst(), h = k.getUTCHours(); return (h >= 19 || h < 6) ? 'night' : season(k.getUTCMonth() + 1); };
+  var guess = function () { var k = kst(), h = k.getUTCHours(); var mo = k.getUTCMonth() + 1; return (h >= 19 || h < 6) ? (mo >= 6 && mo <= 8 ? 'night-summer' : 'night') : (season(mo) === 'sea' ? 'summer-forest' : season(mo)); };
   // 최근 30분 안에 확인한 날씨가 있으면 먼저 보여 줌 (깜빡임 줄이기)
   try { var c = JSON.parse(sessionStorage.getItem('jb-wx') || 'null'); if (c && Date.now() - c.t < 30 * 60e3) show(c.k, c.i); } catch (e) {}
   var load = function () {
