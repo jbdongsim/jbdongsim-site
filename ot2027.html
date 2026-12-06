@@ -251,6 +251,9 @@
 
 .ot-playhint{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:8px 16px;border-radius:999px;background:#fff7e0;border:1px solid #f6d98a;color:#5a4508;font-weight:700;font-size:15px}
 @media (max-width:760px){.ot-playhint{font-size:14px;padding:7px 13px}}
+
+/* 2026-12-06 다운로드 비밀번호 창 */
+.ot-dlpw{border:0;padding:0;border-radius:20px;max-width:min(380px,calc(100vw - 32px));width:100%;box-shadow:0 20px 60px rgba(18,41,74,.35)}.ot-dlpw::backdrop{background:rgba(18,41,74,.5)}.ot-dlpw-box{padding:26px 24px 22px;text-align:center;display:flex;flex-direction:column;gap:10px}.ot-dlpw-box .em{font-size:30px}.ot-dlpw-t{font-size:17px;color:#12294A}.ot-dlpw-box p{margin:0;color:#5D687F;font-size:14px}.ot-dlpw-box input{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #D9DFEA;border-radius:12px;text-align:center}.ot-dlpw-box small{color:#C2412C;min-height:16px;font-size:12.5px}.ot-dlpw-box .row{display:flex;gap:8px;justify-content:center}.ot-dlpw-box .row .btn{flex:1}
 </style>
 <script src="assets/season.js?v=4"></script>
 <style id="ot27">
@@ -566,8 +569,15 @@ body.ot-locked .ot-body{display:none}
     else { msg.textContent='비밀번호가 맞지 않습니다. 사무실(051-900-4777)로 문의해 주세요.'; inp.select(); } });
   var toast = document.getElementById('otToast'), tt;
   function say(s){ toast.textContent=s; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ toast.classList.remove('on'); },2600); }
-  document.addEventListener('click', function(e){ var b = e.target.closest('[data-dl]'); if(!b) return; var u = LINKS[b.dataset.dl];
-    if (u) { var a=document.createElement('a'); a.href=u; a.rel='noopener'; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); say('새 창에서 ZIP 다운로드를 시작합니다. 구글 경고 화면이 뜨면 \'무시하고 다운로드\'를 눌러 주세요.'); } else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
+  /* 2026-12-06 다운로드 버튼별 비밀번호 (컨셉 4개 × 유치원·어린이집 = 8개) */
+  var DLH = {"muruk-k":"2a96e337921b59ee1cc7b5bee7834e846136097ad9acb157afbc30fa7070474d","muruk-d":"6f21181fa429e190e1b09bef96bd83207a35bad451a583f6fa0f63de03718930","house-k":"f1e69fe9482b123421e86a3081d90f3c8bd9e22dd503c6b2caefbec720bf6340","house-d":"8761061d6c185a05a29b57b5d8741f65ad5d440ba3168097eb6d5e4186fdd3f1","power-k":"25062297a44c0bca3b220e66541b5b75da8a7b060b7615f5e5cbdfb6f1fa6cf1","power-d":"65ac40530b413ac6abf35545d3ada3a2cf5b6977fba566b2508214cef35458dd","run-k":"348d36f3745ccde48b0e0ca7f9ed6355837d946f1929f10b844ee5881c95c8f2","run-d":"d46b7b73c4ef60de02aa0d63edc9ae3c5f0568dbaa951b667b65c50b393d90dc"};
+  function startDl(b, w){ var u = LINKS[b.dataset.dl]; if (u) { if (w) { w.location.href = u; } else { var a=document.createElement('a'); a.href=u; a.rel='noopener'; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); } say('새 창에서 ZIP 다운로드를 시작합니다. 구글 경고 화면이 뜨면 \'무시하고 다운로드\'를 눌러 주세요.'); } else { if (w) w.close(); say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); } }
+  var dlg = document.createElement('dialog'); dlg.className = 'ot-dlpw'; dlg.innerHTML = '<form method="dialog" class="ot-dlpw-box"><div class="em" aria-hidden="true">🔒</div><b class="ot-dlpw-t"></b><p>이 자료의 비밀번호를 입력해 주세요.</p><input type="password" autocomplete="off" placeholder="비밀번호" aria-label="자료 비밀번호"><small role="alert"></small><div class="row"><button type="button" class="btn btn-line" value="cancel">취소</button><button type="submit" class="btn btn-navy">다운로드</button></div></form>'; document.body.appendChild(dlg);
+  var dInp = dlg.querySelector('input'), dMsg = dlg.querySelector('small'), dT = dlg.querySelector('.ot-dlpw-t'), curB = null;
+  dlg.querySelector('button[value=cancel]').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  dlg.querySelector('form').addEventListener('submit', function(e){ e.preventDefault(); var v = dInp.value.trim(), b = curB; if (!v || !b) { dMsg.textContent = '비밀번호를 입력해 주세요.'; return; } var w = null; if (LINKS[b.dataset.dl]) { try { w = window.open('', '_blank'); } catch(err){} } hash(v).then(function(h){ if (h === DLH[b.dataset.dl]) { try{ sessionStorage.setItem('ot-dl-'+b.dataset.dl,'1'); }catch(err){} dlg.close(); startDl(b, w); } else { if (w) w.close(); dMsg.textContent = '비밀번호가 맞지 않습니다. 사무실(051-900-4777)로 문의해 주세요.'; dInp.select(); } }); });
+  document.addEventListener('click', function(e){ var b = e.target.closest('[data-dl]'); if(!b) return; var k = b.dataset.dl; var done = false; try { done = sessionStorage.getItem('ot-dl-'+k) === '1'; } catch(err){} if (!DLH[k] || done) { startDl(b, null); return; } curB = b; dT.textContent = b.dataset.label || '자료'; dInp.value = ''; dMsg.textContent = ''; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); setTimeout(function(){ try{ dInp.focus(); }catch(err){} }, 50); });
 })();
 </script>
 <script>
