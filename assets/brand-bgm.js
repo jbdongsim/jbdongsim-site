@@ -12,9 +12,18 @@
   var KEY='jb-brandbgm', SRC = WINTER ? '/assets/jbdongsim-brandsong-winter2.mp3?v=1' : '/assets/jbdongsim-brandsong.mp3?v=1', VOL=0.32;
   var off=false; try{ off = localStorage.getItem(KEY)==='off'; }catch(e){}
   var a=new Audio(); a.src=SRC; a.loop=true; a.preload='auto'; a.volume=VOL; a.setAttribute('data-brandbgm','1');
-  try{ var sv=parseFloat(sessionStorage.getItem(TK)); if(sv>0){ a.addEventListener('loadedmetadata', function(){ if(sv < (a.duration||9999)-1) a.currentTime=sv; }, {once:true}); } }catch(e){}
-  function saveT(){ try{ if(!isNaN(a.currentTime)) sessionStorage.setItem(TK, String(a.currentTime)); }catch(e){} }
-  setInterval(function(){ if(!a.paused) saveT(); }, 1500);
+  /* 2026-12-06 대표님 요청: 메뉴를 옮길 때 끊김을 줄임
+     - 떠나는 순간 위치와 시각을 함께 저장 → 새 페이지에서는 흐른 시간만큼 앞으로 이어서 재생(같은 소절 반복 없음)
+     - 떠날 때 짧게 줄이고, 새 페이지에서 부드럽게 키움(페이드) / 페이지가 그려지기 전에 바로 재생 시작 */
+  var resumed=false;
+  try{ var raw=sessionStorage.getItem(TK), sv=0, sat=0, sp=0; if(raw){ if(raw.charAt(0)==='{'){ var o=JSON.parse(raw); sv=+o.t||0; sat=+o.at||0; sp=+o.p||0; } else sv=parseFloat(raw)||0; }
+    if(sv>0){ resumed=true; a.volume=0; a.addEventListener('loadedmetadata', function(){ var d=a.duration||0, el=(sat && Date.now()-sat<60000 && !sp) ? (Date.now()-sat)/1000 : 0, t=sv+el; if(d){ t=t%d; } if(!d || t < d-0.3) a.currentTime=t; }, {once:true}); } }catch(e){}
+  function saveT(){ try{ if(!isNaN(a.currentTime)) sessionStorage.setItem(TK, JSON.stringify({t:a.currentTime, at:Date.now(), p:a.paused?1:0})); }catch(e){} }
+  setInterval(function(){ if(!a.paused) saveT(); }, 500);
+  var fadeT; function fadeTo(v, ms){ clearInterval(fadeT); var s=a.volume, n=Math.max(1, Math.round(ms/40)), i=0; fadeT=setInterval(function(){ i++; a.volume=Math.max(0, Math.min(1, s+(v-s)*i/n)); if(i>=n) clearInterval(fadeT); }, 40); }
+  a.addEventListener('playing', function(){ if(a.volume<VOL*0.9) fadeTo(VOL, resumed ? 700 : 300); });
+  /* 사이트 안 링크를 누르는 순간: 위치 저장 + 짧게 소리 줄이기 (이동은 막지 않음) */
+  addEventListener('click', function(e){ var l=e.target && e.target.closest && e.target.closest('a[href]'); if(!l || e.defaultPrevented || l.target==='_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return; var u; try{ u=new URL(l.href, location.href); }catch(_){ return; } if(u.origin!==location.origin || (u.pathname===location.pathname && u.hash)) return; saveT(); if(!a.paused) fadeTo(0.06, 160); }, true);
   var yielded=false, waiting=false;
   var css='.jb-bbgm{position:fixed;left:14px;z-index:8500;display:flex;align-items:center;gap:8px;border:1.5px solid rgba(3,17,56,.14);background:rgba(255,255,255,.95);backdrop-filter:blur(6px);color:#031138;border-radius:999px;padding:7px 14px 7px 10px;font:800 13px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;box-shadow:0 6px 18px rgba(3,17,56,.16);cursor:pointer;transition:transform .2s}'+
   '.jb-bbgm:hover{transform:translateY(-2px)}.jb-bbgm .eq{display:inline-flex;align-items:flex-end;gap:2px;width:18px;height:14px}'+
@@ -44,6 +53,8 @@
   addEventListener('pagehide', function(){ saveT(); stopAll(); });
   addEventListener('beforeunload', saveT);
   addEventListener('blur', function(){ setTimeout(function(){ if(document.hidden) stopAll(); }, 300); });
-  function start(){ document.body.appendChild(b); place(); ui(); addEventListener('resize', place); setTimeout(place, 1200); if(!off) play(); }
+  function start(){ document.body.appendChild(b); place(); ui(); addEventListener('resize', place); setTimeout(place, 1200); if(!off && a.paused) play(); }
+  /* 버튼은 화면이 준비되면 붙이고, 소리는 기다리지 않고 바로 시작 */
+  if(!off) play();
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
