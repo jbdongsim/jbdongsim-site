@@ -41,3 +41,6 @@
     else if (/contact/.test(h)) window.JBStats.track('contact_open', { from: location.pathname });
   }, true);
 })();
+
+/* 2026-12-07 날씨 효과(비·눈) */
+(function () { try { var W = document.createElement('script'); W.src = '/assets/wx-fx.js?v=1'; W.defer = true; document.head.appendChild(W); } catch (e) {} })();
