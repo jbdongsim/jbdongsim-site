@@ -4,7 +4,8 @@
    - 2027-03-01부터: 원래 파란 배경
    - 2026-12-06 대표님 요청으로 매년 자동 반복(연도 고정 없음):
      12/1~12/25 크리스마스 · 12/26~12/31 송구영신(불꽃놀이) · 1/1~1/5 근하신년(해돋이) · 1/6~2/말 홋카이도 설원 실사 · 3/1부터 원래 파란 배경
-   - 미리보기: 주소 뒤에 ?season=xmas / ?season=yearend / ?season=newyear / ?season=winter / ?season=off */
+   - 2026-12-07: 설원은 1/6~1/31, 2월~11월은 월별 스킨(?season=m02~m11), 맨 아래 연락처 칸도 스킨 사진
+   - 미리보기: 주소 뒤에 ?season=xmas / ?season=yearend / ?season=newyear / ?season=winter / ?season=m02~m11 / ?season=off */
 (function () {
   /* 2026-12-06 대표님 요청: 2027-01-01 0시 ~ 01-05 근하신년 새해 스킨 (부산 해돋이 실사 AI 사진 · 금색 근하신년 · 꽃가루)
      미리보기: ?season=newyear */
@@ -30,7 +31,7 @@
       '.home-hero h1 em,.phero h1 em{color:#F7C948!important}' +
       '.home-hero .eyebrow,.phero .eyebrow{color:#F7C948!important}.home-hero .eyebrow::before,.phero .eyebrow::before{background:#F7C948!important}' +
       '.home-hero .btn-ghost,.phero .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.1)!important}' +
-      'footer{background:radial-gradient(600px 300px at 90% 0%,rgba(247,201,72,.16),rgba(0,0,0,0) 60%),linear-gradient(170deg,#141a46 0%,#1d2358 55%,#12163c 100%)!important}' +
+      'footer{background:linear-gradient(rgba(14,18,52,.80),rgba(10,13,40,.90)),url(' + BG + ') ' + (NY ? '80%' : '75%') + ' center/cover no-repeat,#12163c!important}' /* 2026-12-07 대표님 요청: 맨 아래 연락처 칸도 스킨 사진으로 */ +
       '.ny-badge{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 18px 8px 10px;border:1px solid rgba(247,201,72,.55);border-radius:999px;background:rgba(10,14,45,.45);color:#FBE7A6;font-size:15px;font-weight:700;letter-spacing:.02em;position:relative;z-index:2}' +
       '.ny-badge b{font-family:"Nanum Myeongjo","Batang","Noto Serif KR",serif;font-size:22px;color:#F7C948;letter-spacing:.18em;font-weight:800}' +
       '.ny-seal{position:absolute;right:3.5%;top:7%;z-index:2;writing-mode:vertical-rl;font-family:"Nanum Myeongjo","Batang","Noto Serif KR",serif;font-size:52px;font-weight:800;letter-spacing:.12em;color:#FFE7A8;text-shadow:0 2px 18px rgba(255,170,60,.65),0 0 2px rgba(0,0,0,.4);pointer-events:none}' +
@@ -55,10 +56,36 @@
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   })();
+
+  /* 2026-12-07 대표님 요청: 2월~11월 월별 스킨 (실사 AI 사진, 매년 자동) · 오른쪽 날씨 사진은 숨김 · 맨 아래 연락처 칸도 같은 사진
+     미리보기: ?season=m02 ~ ?season=m11 */
+  (function () {
+    var d1 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 10), q1 = null;
+    try { q1 = new URLSearchParams(location.search).get('season'); } catch (e) {}
+    var C = { m02: ['#C8283C', '#B4283C'], m03: ['#E0569B', '#C9437F'], m04: ['#E0569B', '#C9437F'], m05: ['#E25C3A', '#CD5032'], m06: ['#6254BE', '#5448AC'], m07: ['#0080BE', '#0074B0'], m08: ['#00948A', '#008078'], m09: ['#C83C8C', '#B2327A'], m10: ['#D2541E', '#BC481C'], m11: ['#BA8000', '#A67000'] };
+    var key = q1 ? (C[q1] ? q1 : null) : ((d1 >= '02-01' && d1 <= '11-30') ? 'm' + d1.slice(0, 2) : null);
+    if (!key || !C[key]) return;
+    window.__jbNewYear = true;
+    var IMG = '/images/season/skin-' + key + '.jpg?v=1', EM = C[key][0], EY = C[key][1];
+    var css =
+      '.home-hero,.phero{position:relative;overflow:hidden;background:url(' + IMG + ') right top/auto 760px no-repeat,linear-gradient(#ecf2fa,#ffffff)!important}' +
+      '.home-hero::before,.phero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.58) 36%,rgba(255,255,255,0) 64%);z-index:1;pointer-events:none}' +
+      '.home-hero>*,.phero>*{position:relative;z-index:2}' +
+      '.home-hero .hero-art,.phero .phero-art{visibility:hidden}' +
+      '.home-hero h1,.phero h1,.phero h2{color:#12294A!important}.home-hero h1 em,.phero h1 em{color:' + EM + '!important}' +
+      '.home-hero .eyebrow,.phero .eyebrow,.phero .kicker{color:' + EY + '!important}.home-hero .eyebrow::before,.phero .eyebrow::before{background:' + EY + '!important}' +
+      '.home-hero .sub,.home-hero p,.phero p,.phero .sub,.phero .lead{color:#3E4F69!important}' +
+      '.home-hero .btn-ghost,.phero .btn-ghost{color:#12294A!important;border-color:rgba(18,41,74,.4)!important;background:rgba(255,255,255,.75)!important}' +
+      '.home-hero .who,.home-hero .who *{color:#12294A}.home-hero .who a{background:rgba(255,255,255,.75)!important;border-color:rgba(18,41,74,.18)!important}' +
+      'footer{background:linear-gradient(rgba(16,28,58,.82),rgba(12,22,48,.92)),url(' + IMG + ') 70% center/cover no-repeat,#14304F!important}' +
+      '@media(max-width:1180px){.home-hero,.phero{background-size:auto 560px!important;background-position:70% top!important}}';
+    var st = document.createElement('style'); st.id = 'season-style'; st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  })();
   if (window.__jbNewYear) return;
   var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   var md = day.slice(5);
-  var theme = (md >= '12-01' && md <= '12-25') ? 'xmas' : ((md >= '01-06' && md <= '02-29') ? 'winter' : null);
+  var theme = (md >= '12-01' && md <= '12-25') ? 'xmas' : ((md >= '01-06' && md <= '01-31') ? 'winter' : null);
   try { var q = new URLSearchParams(location.search).get('season'); if (q) theme = (q === 'off' ? null : q); } catch (e) {}
   if (theme !== 'xmas' && theme !== 'winter') return;
 
@@ -111,7 +138,7 @@
       '.home-hero .sub,.phero p,.phero .sub,.phero .lead{color:#4A5D78!important}' +
       '.home-hero .btn-ghost,.phero .btn-ghost{color:#12294A!important;border-color:rgba(18,41,74,.4)!important;background:rgba(255,255,255,.7)!important}' +
       '.home-hero .who,.home-hero .who *{color:#12294A}.home-hero .who a{background:rgba(255,255,255,.75)!important;border-color:rgba(18,41,74,.18)!important}' +
-      'footer{background:linear-gradient(180deg,#1C3F68 0%,#14304F 100%)!important}';
+      'footer{background:linear-gradient(rgba(16,36,64,.80),rgba(12,28,52,.90)),url(/images/season/winter-snowfield.jpg?v=1) 70% center/cover no-repeat,#14304F!important}';
   }
 
   // 배경 색은 첫 화면이 그려지기 전에 바로 적용 (깜박임 방지)
