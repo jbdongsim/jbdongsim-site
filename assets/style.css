@@ -868,3 +868,6 @@ nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-
 .phero .btns:not(:has(.btn-plan)){display:none!important}
 /* 2026-12-03 대표님 요청: 홈 첫 화면 버튼 2개(2027 프로그램 보기·상담 문의) 삭제 */
 .home-hero .cta{display:none!important}
+
+/* 2026-12-06 대표님 요청: 노트북 폭(1081~1180px)에서도 상단 메뉴를 로고와 상담 문의 사이 가운데로 */
+@media (min-width:1081px){.top .wrap>.brand{margin-right:0!important}.top .wrap>nav.main{margin-left:auto!important;margin-right:auto!important}}
