@@ -28,7 +28,8 @@
       '.ny-seal small{display:block;font-size:20px;letter-spacing:.3em;margin-top:14px;color:#fff}' +
       '.ny-spark{position:absolute;top:-20px;z-index:2;border-radius:2px;pointer-events:none;animation:nyFall linear infinite}' +
       '@keyframes nyFall{to{transform:translateY(1300px) rotate(540deg)}}' +
-      '@media(max-width:1180px){.ny-seal{display:none}' + H.split(',').map(function (s) { return s; }).join(',') + '{background-size:auto 560px!important;background-position:72% top!important}}' +
+      '@media(max-width:900px){.ny-seal{display:none}}' +
+      '@media(max-width:1180px){' + H.split(',').map(function (s) { return s; }).join(',') + '{background-size:auto 560px!important;background-position:72% top!important}}' +
       '@media(max-width:680px){.ny-badge{font-size:12.5px;gap:8px;padding:6px 12px 6px 8px}.ny-badge b{font-size:17px}}' +
       '@media(prefers-reduced-motion:reduce){.ny-spark{display:none}}';
     var st = document.createElement('style'); st.id = 'season-style'; st.textContent = css;
