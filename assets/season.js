@@ -2,18 +2,27 @@
    - ~2026-12-31: 크리스마스(빨강 배경·눈·트리 조명·반짝이는 별) - 첫 화면, 각 메뉴 페이지 머리, 맨 아래 연락처(푸터)
    - 2027-01-01 ~ 2027-02-28: 홋카이도 설원(하얀 겨울 하늘·눈·설산·눈 덮인 마을)
    - 2027-03-01부터: 원래 파란 배경
-   - 2027-01-01 ~ 01-05: 근하신년 새해 스킨 (설원보다 우선)
-   - 미리보기: 주소 뒤에 ?season=xmas / ?season=winter / ?season=newyear / ?season=off */
+   - 2026-12-06 대표님 요청으로 매년 자동 반복(연도 고정 없음):
+     12/1~12/25 크리스마스 · 12/26~12/31 송구영신(불꽃놀이) · 1/1~1/5 근하신년(해돋이) · 1/6~2/말 홋카이도 설원 실사 · 3/1부터 원래 파란 배경
+   - 미리보기: 주소 뒤에 ?season=xmas / ?season=yearend / ?season=newyear / ?season=winter / ?season=off */
 (function () {
   /* 2026-12-06 대표님 요청: 2027-01-01 0시 ~ 01-05 근하신년 새해 스킨 (부산 해돋이 실사 AI 사진 · 금색 근하신년 · 꽃가루)
      미리보기: ?season=newyear */
   (function () {
     var d0 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), q0 = null;
     try { q0 = new URLSearchParams(location.search).get('season'); } catch (e) {}
-    if (!(q0 === 'newyear' || (!q0 && d0 >= '2027-01-01' && d0 <= '2027-01-05'))) return;
+    var md0 = d0.slice(5), Y0 = +d0.slice(0, 4);
+    var mode = q0 === 'newyear' || q0 === 'yearend' ? q0 : (q0 ? null : (md0 >= '01-01' && md0 <= '01-05' ? 'newyear' : (md0 >= '12-26' ? 'yearend' : null)));
+    if (!mode) return;
     window.__jbNewYear = true;
+    var NY = mode === 'newyear', yN = NY ? Y0 : Y0 + 1;
+    if (q0 === 'newyear' && md0 >= '12-01') yN = Y0 + 1;
+    var GAN = '갑을병정무기경신임계', JI = '자축인묘진사오미신유술해', gj = GAN.charAt(((yN - 4) % 10 + 10) % 10) + JI.charAt(((yN - 4) % 12 + 12) % 12) + '년';
+    var BG = NY ? '/images/season/ny-sunrise.jpg?v=1' : '/images/season/yearend-fireworks.jpg?v=1', BASE = NY ? 'linear-gradient(#1b1c4b,#15163a)' : 'linear-gradient(#0c1033,#0a0d2a)';
+    var BADGE = NY ? '<b>謹賀新年</b>' + yN + ' ' + gj + ' · 새해 복 많이 받으세요' : '<b>送舊迎新</b>' + (yN - 1) + '년 감사했습니다 · ' + yN + '년에도 함께해요';
+    var SEAL = NY ? '근하신년<small>' + yN + '</small>' : '송구영신<small>' + (yN - 1) + ' → ' + yN + '</small>';
     var H = '.home-hero,.phero,.ot-hero:not(.ot-photo)';
-    var css = H.split(',').map(function (s) { return s + '{position:relative;overflow:hidden;background:url(/images/season/ny-sunrise.jpg?v=1) right top/auto 720px no-repeat,linear-gradient(#1b1c4b,#15163a)!important}'; }).join('') +
+    var css = H.split(',').map(function (s) { return s + '{position:relative;overflow:hidden;background:url(' + BG + ') right top/auto 720px no-repeat,' + BASE + '!important}'; }).join('') +
       H.split(',').map(function (s) { return s + '::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,20,60,.88) 0%,rgba(14,20,60,.62) 38%,rgba(14,20,60,0) 70%);z-index:1;pointer-events:none}'; }).join('') +
       '.home-hero>*,.phero>*,.ot-hero>*{position:relative;z-index:2}' +
       '.home-hero .hero-art,.phero .phero-art{visibility:hidden}' +
@@ -38,8 +47,8 @@
       var small = window.innerWidth < 700;
       document.querySelectorAll(H).forEach(function (h, idx) {
         var ey = h.querySelector('.eyebrow');
-        if (ey && !h.querySelector('.ny-badge')) { var b = document.createElement('div'); b.className = 'ny-badge'; b.innerHTML = '<b>謹賀新年</b>2027 정미년 · 새해 복 많이 받으세요'; ey.parentNode.insertBefore(b, ey); }
-        if (idx === 0) { var s = document.createElement('div'); s.className = 'ny-seal'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = '근하신년<small>2027</small>'; h.appendChild(s); }
+        if (ey && !h.querySelector('.ny-badge')) { var b = document.createElement('div'); b.className = 'ny-badge'; b.innerHTML = BADGE; ey.parentNode.insertBefore(b, ey); }
+        if (idx === 0) { var s = document.createElement('div'); s.className = 'ny-seal'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = SEAL; h.appendChild(s); }
         var cols = ['#F7C948', '#FFE08A', '#E8A33A', '#FFFFFF', '#F28C8C'], n = small ? 16 : 36;
         for (var i = 0; i < n; i++) { var p = document.createElement('i'); p.className = 'ny-spark'; p.setAttribute('aria-hidden', 'true'); var z = 4 + Math.random() * 6; p.style.cssText = 'left:' + (Math.random() * 100) + '%;background:' + cols[i % cols.length] + ';opacity:' + (.55 + Math.random() * .45).toFixed(2) + ';width:' + z.toFixed(1) + 'px;height:' + (z * .6).toFixed(1) + 'px;animation-duration:' + (7 + Math.random() * 8).toFixed(1) + 's;animation-delay:-' + (Math.random() * 12).toFixed(1) + 's'; h.appendChild(p); }
       });
@@ -48,7 +57,8 @@
   })();
   if (window.__jbNewYear) return;
   var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  var theme = day < '2027-01-01' ? 'xmas' : (day <= '2027-02-28' ? 'winter' : null);
+  var md = day.slice(5);
+  var theme = (md >= '12-01' && md <= '12-25') ? 'xmas' : ((md >= '01-06' && md <= '02-29') ? 'winter' : null);
   try { var q = new URLSearchParams(location.search).get('season'); if (q) theme = (q === 'off' ? null : q); } catch (e) {}
   if (theme !== 'xmas' && theme !== 'winter') return;
 
@@ -91,7 +101,11 @@
       '.home-hero .btn-ghost,.phero .btn-ghost{background:rgba(255,255,255,.1)!important}';
   } else {
     css +=
-      '.home-hero,.phero{background:radial-gradient(520px 300px at 84% 8%,rgba(255,255,255,.95),rgba(255,255,255,0) 65%),linear-gradient(180deg,#B9CFE4 0%,#D6E3F0 30%,#EEF4FA 62%,#FFFFFF 100%)!important}' +
+      /* 2026-12-06 대표님 요청: 1~2월 홋카이도 설원 실사 사진(설산·눈 덮인 가옥·눈꽃 결정, AI) */
+      '.home-hero,.phero{background:url(/images/season/winter-snowfield.jpg?v=1) right top/auto 760px no-repeat,linear-gradient(#dbe8f5,#ffffff)!important}' +
+      '.home-hero::before,.phero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.5) 35%,rgba(255,255,255,0) 62%);z-index:1;pointer-events:none}' +
+      '.home-hero .hero-art,.phero .phero-art{visibility:hidden}.home-hero .sn-sun,.phero .sn-sun,.wt-band,.sn-ground.wt{display:none!important}' +
+      '@media(max-width:1180px){.home-hero,.phero{background-size:auto 560px!important;background-position:70% top!important}}' +
       '.home-hero h1,.phero h1,.phero h2{color:#12294A!important}.home-hero h1 em,.phero h1 em{color:#1F6FB8!important}' +
       '.home-hero .eyebrow,.phero .eyebrow,.phero .kicker{color:#2D6CA6!important}.home-hero .eyebrow::before,.phero .eyebrow::before{background:#2D6CA6!important}' +
       '.home-hero .sub,.phero p,.phero .sub,.phero .lead{color:#4A5D78!important}' +

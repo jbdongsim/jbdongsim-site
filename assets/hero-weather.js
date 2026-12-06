@@ -6,6 +6,7 @@
      5도 미만 두꺼운 패딩(눈 없는 바닷가 공원) / 5~10도 가벼운 패딩·조끼, 모자 없음 / 10도 이상 플리스·가디건, 모자·목도리 없음
    - 2026-12-06 대표님 요청: 여름(6~8월) 맑은 낮은 28도 이상 해운대 바다, 28도 미만 여름 숲 물총놀이
      밤은 6~8월이거나 25도 이상(열대야)이면 얇은 여름 잠옷 텐트 사진
+   - 2026-12-06 대표님 요청: 3월 1일~20일 맑은 낮은 벚꽃 피기 전 초봄(매화·산수유, 얇은 점퍼)
    - 2026-12-06 대표님 요청: 5월 10일~31일 맑은 낮은 얇은 옷 늦봄 공원, 9월 1일~15일은 얇은 옷 코스모스 초가을
    - 교육 프로그램 페이지 그림(11개 영역)은 그대로. 휴대폰·태블릿은 홈 그림 자체를 숨김 */
 (function () {
@@ -25,6 +26,7 @@
     'winter-warm': '따뜻한 겨울 오후 부산 바닷가 잔디밭에서 바람개비를 들고 노는 아이들',
     cloudy: '흐린 날 바닷가 언덕에서 연을 날리는 아이들',
     night: '밤에 담요 텐트 안에서 그림책을 읽는 아이들',
+    'spring-early': '벚꽃 피기 전 매화와 산수유가 핀 공원 길을 걷는 아이들',
     'spring-late': '늦봄 초록 공원에서 반팔 차림으로 뛰노는 아이들',
     'autumn-early': '초가을 코스모스 꽃밭에서 얇은 옷차림으로 노는 아이들',
     'summer-forest': '여름 숲 그늘 시냇물에서 물총놀이를 하는 아이들',
@@ -64,6 +66,7 @@
     var s = season(mo);
     if (s === 'sea') return 'summer-forest';
     var dd = kst().getUTCDate();
+    if (s === 'spring' && mo === 3 && dd <= 20) return 'spring-early';
     if (s === 'spring' && mo === 5 && dd >= 10) return 'spring-late';
     if (s === 'autumn' && mo === 9 && dd <= 15) return 'autumn-early';
     if (s === 'winter' && t != null) { if (t >= 10) return 'winter-warm'; if (t >= 5) return 'winter-mild'; }
@@ -85,7 +88,7 @@
     };
     var pre = new Image(); pre.onload = done; pre.onerror = function () {}; pre.src = url;
   };
-  var guess = function () { var k = kst(), h = k.getUTCHours(); var mo = k.getUTCMonth() + 1; return (h >= 19 || h < 6) ? (mo >= 6 && mo <= 8 ? 'night-summer' : 'night') : (season(mo) === 'sea' ? 'summer-forest' : (mo === 5 && k.getUTCDate() >= 10) ? 'spring-late' : (mo === 9 && k.getUTCDate() <= 15) ? 'autumn-early' : season(mo)); };
+  var guess = function () { var k = kst(), h = k.getUTCHours(); var mo = k.getUTCMonth() + 1; return (h >= 19 || h < 6) ? (mo >= 6 && mo <= 8 ? 'night-summer' : 'night') : (season(mo) === 'sea' ? 'summer-forest' : (mo === 3 && k.getUTCDate() <= 20) ? 'spring-early' : (mo === 5 && k.getUTCDate() >= 10) ? 'spring-late' : (mo === 9 && k.getUTCDate() <= 15) ? 'autumn-early' : season(mo)); };
   // 최근 30분 안에 확인한 날씨가 있으면 먼저 보여 줌 (깜빡임 줄이기)
   try { var c = JSON.parse(sessionStorage.getItem('jb-wx') || 'null'); if (c && Date.now() - c.t < 30 * 60e3) show(c.k, c.i); } catch (e) {}
   var load = function () {
