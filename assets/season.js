@@ -397,7 +397,7 @@
     S + ' .tn-hill{position:absolute;left:-5%;right:-5%;background:linear-gradient(' + hill[0] + ',' + hill[1] + ');border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.96}' +
     S + ' .tn-ground .tn-hill{bottom:-8px;height:26px}' +
     S + ' .tn-ground img{position:absolute;bottom:8px;width:auto;filter:drop-shadow(0 5px 5px rgba(0,0,0,.2))}' +
-    S + ' .tn-band{position:relative;height:150px;margin:4px 0 -40px;pointer-events:none;z-index:1}' +
+    S + ' .tn-band{grid-column:1/-1;position:relative;height:150px;margin:4px 0 -40px;pointer-events:none;z-index:1}' +
     S + ' .tn-band-in{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%)}' +
     S + ' .tn-band .tn-hill{bottom:0;height:70px}' +
     S + ' .tn-band img{position:absolute;bottom:28px;width:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}' +
