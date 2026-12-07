@@ -89,7 +89,7 @@
   if (window.__jbNewYear) return;
   var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   var md = day.slice(5);
-  var theme = (md >= '12-01' && md <= '12-20') ? 'xmas' : ((md >= '01-06' && md <= '01-31') ? 'winter' : null);
+  var theme = (md >= '12-01' && md <= '12-13') ? 'xmas' : ((md >= '01-06' && md <= '01-31') ? 'winter' : null);
   try { var q = new URLSearchParams(location.search).get('season'); if (q) theme = (q === 'off' ? null : q); } catch (e) {}
   if (theme !== 'xmas' && theme !== 'winter') return;
 
@@ -305,7 +305,7 @@
 (function () {
   var q = null; try { q = new URLSearchParams(location.search).get('season'); } catch (e) {}
   var mdX = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 10);
-  if (!q && mdX >= '12-21' && mdX <= '12-27') q = 'xmas2'; /* 2026-12-07 대표님 지시: 12/21~12/27 실사 크리스마스(시안 A) 기본 적용, 매년 */
+  if (!q && mdX >= '12-14' && mdX <= '12-27') q = 'xmas2'; /* 2026-12-07 대표님 지시(수정): 12/14~12/27 실사 크리스마스(시안 A) 기본 적용, 매년 */
   if (q !== 'xmas2' && q !== 'xmas3') return;
   var BG = q === 'xmas2' ? '/images/season/xmas-street.jpg?v=1' : '/images/season/xmas-kinder.jpg?v=1';
   var H = '.home-hero,.phero,.ot-hero:not(.ot-photo)';
