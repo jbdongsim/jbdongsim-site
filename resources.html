@@ -238,15 +238,15 @@
     </article>
 
     <!-- Ⅱ 파트너(원) 전용자료 -->
-    <article class="arc-room r2 locked" id="room-partner" data-room="partner">
+    <article class="arc-room r2" id="room-partner" data-room="partner">
       <div class="arc-cover">
         <span class="arc-no">Vol. Ⅱ</span>
         <h3>파트너(원) <br>전용자료</h3>
-        <span class="arc-badge lock">비밀번호 필요</span>
+        <span class="arc-badge open">바로 열람</span>
         <p class="arc-desc">중부산동심과 함께하는 파트너원을 위한 전용 자료방입니다.</p>
       </div>
       <div class="arc-body">
-        <div class="arc-preview"><p class="arc-hint">안내받은 비밀번호를 입력하면 파트너원 전용 자료를 볼 수 있습니다.</p><div class="ot-trio" id="otTrio"><a class="ot-s2 n" href="/ot2027" data-ot="/ot2027"><img src="images/ot27/jini-welcome.png" alt="" width="401" height="598"><span><small>AI가 도와줄지니</small><b>2027년 OT자료</b><em>무럭무럭 마을 · 우리원 집들이 · 꼬마 능력자 · 두근두근 총출동 / 전체음원</em><i>자료 보기 🔒</i></span></a><a class="ot-s2 y" href="/ot-ending" data-ot="/ot-ending"><img src="images/ot27/char-end-cut.png" alt="" loading="lazy"><span><small>제철 콘텐츠</small><b>발표회 / 행사<br>엔딩영상편</b><em>나 많이 큰 것 같아 · 이따만큼 사랑해요</em><i>자료 보기 🔒</i></span></a><a class="ot-s2 g" href="/ot-graduation" data-ot="/ot-graduation"><img src="images/ot27/char-grad-cut.png" alt="" loading="lazy"><span><small>제철 콘텐츠</small><b>졸업식편</b><em>우리들의 굿뉴스 · 추억의 스노우볼</em><i>자료 보기 🔒</i></span></a></div></div>
+        <div class="arc-preview"><p class="arc-hint">2027년 OT자료는 바로 볼 수 있습니다. 엔딩영상편·졸업식편은 OT자료 테마 비밀번호(4자리)로 열립니다.</p><div class="ot-trio" id="otTrio"><a class="ot-s2 n" href="/ot2027" data-ot="/ot2027"><img src="images/ot27/jini-welcome.png" alt="" width="401" height="598"><span><small>AI가 도와줄지니</small><b>2027년 OT자료</b><em>무럭무럭 마을 · 우리원 집들이 · 꼬마 능력자 · 두근두근 총출동 / 전체음원</em><i>자료 보기 →</i></span></a><a class="ot-s2 y" href="/ot-ending" data-ot="/ot-ending"><img src="images/ot27/char-end-cut.png" alt="" loading="lazy"><span><small>제철 콘텐츠</small><b>발표회 / 행사<br>엔딩영상편</b><em>나 많이 큰 것 같아 · 이따만큼 사랑해요</em><i>자료 보기 🔒</i></span></a><a class="ot-s2 g" href="/ot-graduation" data-ot="/ot-graduation"><img src="images/ot27/char-grad-cut.png" alt="" loading="lazy"><span><small>제철 콘텐츠</small><b>졸업식편</b><em>우리들의 굿뉴스 · 추억의 스노우볼</em><i>자료 보기 🔒</i></span></a></div></div>
         <a class="arc-open" href="/ot2027" data-ot="/ot2027" style="text-decoration:none"><span class="arc-lock" aria-hidden="true"></span>파트너원 전용 자료 열기<i>→</i></a>
         <div class="arc-secret" hidden>
           <p class="arc-hint" style="margin:10px 0 0">열람 중입니다. 위 <b>2027년 OT자료</b> 배너를 누르면 자료 페이지로 이동합니다.</p>
@@ -338,17 +338,17 @@
 <script>
 (function(){
   var H = {partner:'93f0d656e63b109c844472c7ccace196529b5414a8d6a98db9728fecbf52951f', staff:'2df21146264b28ed6e912aa6dfae3f248c27804c86d2e2f5abea9e72151e5a0d'};
-  var NAME = {partner:'파트너(원) 전용자료', staff:'동심임직원 · 특별활동강사 전용방'};
+  var NAME = {partner:'파트너(원) 전용자료', staff:'동심임직원 · 특별활동강사 전용방'}; var CHS = ["93dbf6549148f9fca606143667d299432e352899258a7acbc30bbd58977ddb16","a2d45feb3b5a91c77e96a3ee75389498dc5ec2bbb342bd9f6ca64c94a76da553","5b07c8e480fa38206f083020202d31207642895be854f4d043941f5511232a67","1a090adb64be3757b95fd8a767e72e4303d414e7e2d464da39373242149cd72d","fad480c62abb9db0d758d2cc35f872ad60aa59526d70f9c053362ec4619a17a3","a3cfa5b6b516b8ea4df7986145520325045a45f37733b069efc35f329bc55d65","04e56a184d51e5e2d6c305b742de243437c3e2697fa4f5d8ad50b824d0592d1e","38248e4cf2af1275878d5591c5d8f23d1d6c78cdb317be9a2ebe23814f37c0c2"];
   var dlg = document.getElementById('arcPw'), inp = document.getElementById('arcPwIn'), msg = document.getElementById('arcPwMsg'), sub = document.getElementById('arcPwSub'), cur = null;
   function unlock(k){ var r = document.querySelector('[data-room="'+k+'"]'); if(!r) return; r.classList.add('unlocked'); r.querySelector('.arc-secret').hidden = false; r.querySelector('.arc-badge').textContent = '열람 중'; }
-  try { ['partner','staff'].forEach(function(k){ if (sessionStorage.getItem('arc-'+k) === '1') unlock(k); }); } catch(e){}
+  unlock('partner'); try { ['partner','staff'].forEach(function(k){ if (sessionStorage.getItem('arc-'+k) === '1') unlock(k); }); } catch(e){}
   async function hash(s){ var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('jbds-archive:'+s)); return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join(''); }
   var nextUrl = null;
-  document.addEventListener('click', function(e){ var o = e.target.closest('[data-ot]'); if (o) { var ok=false; try{ ok = sessionStorage.getItem('arc-partner')==='1'; }catch(err){} if (ok) return; e.preventDefault(); nextUrl = o.dataset.ot; cur='partner'; sub.textContent = '2027년 OT자료는 파트너원 전용입니다. 비밀번호를 입력해 주세요.'; msg.textContent=''; inp.value=''; dlg.showModal(); setTimeout(function(){ inp.focus(); },50); return; } var b = e.target.closest('[data-open]'); if (b) nextUrl = null; if(!b) return; cur = b.dataset.open; sub.textContent = NAME[cur] + ' 비밀번호를 입력해 주세요.'; msg.textContent = ''; inp.value = ''; dlg.showModal(); setTimeout(function(){ inp.focus(); }, 50); });
+  document.addEventListener('click', function(e){ var o = e.target.closest('[data-ot]'); if (o) { /* 2026-12-07: OT자료는 바로, 엔딩·졸업식은 OT 테마 비밀번호(또는 OT에서 인증한 경우 바로) */ if (!/ending|graduation/.test(o.dataset.ot)) return; var ok=false; try{ ok = sessionStorage.getItem('ot-dl-common')==='1'; }catch(err){} if (ok) return; e.preventDefault(); nextUrl = o.dataset.ot; cur='ot'; sub.textContent = '2027년 OT자료 테마 비밀번호(4자리) 중 하나를 입력해 주세요.'; msg.textContent=''; inp.value=''; dlg.showModal(); setTimeout(function(){ inp.focus(); },50); return; } var b = e.target.closest('[data-open]'); if (b) nextUrl = null; if(!b) return; cur = b.dataset.open; sub.textContent = NAME[cur] + ' 비밀번호를 입력해 주세요.'; msg.textContent = ''; inp.value = ''; dlg.showModal(); setTimeout(function(){ inp.focus(); }, 50); });
   document.addEventListener('keydown', function(e){ if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('li[data-open]')) { e.preventDefault(); e.target.click(); } });
   document.getElementById('arcPwCancel').addEventListener('click', function(){ nextUrl = null; dlg.close(); });
   dlg.querySelector('form').addEventListener('submit', async function(e){ e.preventDefault(); var v = inp.value.trim(); if(!v){ msg.textContent = '비밀번호를 입력해 주세요.'; return; }
-    if ((await hash(v)) === H[cur]) { try{ sessionStorage.setItem('arc-'+cur,'1'); }catch(err){} unlock(cur); dlg.close(); if (nextUrl) { location.href = nextUrl; return; } var r = document.querySelector('[data-room="'+cur+'"]'); if (r) r.scrollIntoView({behavior:'smooth', block:'start'}); }
+    var hv = await hash(v); if (cur === 'ot' ? CHS.indexOf(hv) >= 0 : hv === H[cur]) { try{ sessionStorage.setItem(cur === 'ot' ? 'ot-dl-common' : 'arc-'+cur,'1'); }catch(err){} if (cur === 'ot') { dlg.close(); location.href = nextUrl; return; } unlock(cur); dlg.close(); if (nextUrl) { location.href = nextUrl; return; } var r = document.querySelector('[data-room="'+cur+'"]'); if (r) r.scrollIntoView({behavior:'smooth', block:'start'}); }
     else { msg.textContent = '비밀번호가 맞지 않습니다. 사무실(051-900-4777)로 문의해 주세요.'; inp.select(); } });
 })();
 </script>

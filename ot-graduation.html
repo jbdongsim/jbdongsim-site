@@ -272,7 +272,7 @@ body.ot-locked .ot-body{display:none}
 <section class="ot-gate" aria-labelledby="otGateT"><form class="ot-gbox" id="otGate">
   <div class="em" aria-hidden="true">🔒</div>
   <h1 id="otGateT">파트너원 전용 자료</h1>
-  <p>2027년 OT자료는 중부산동심 파트너원 전용입니다.<br>안내받은 비밀번호를 입력해 주세요.</p>
+  <p>졸업식편은 중부산동심 파트너원 전용입니다.<br>2027년 OT자료 테마 비밀번호(4자리) 중 하나를 입력해 주세요.</p>
   <input type="password" id="otPw" inputmode="numeric" autocomplete="off" placeholder="비밀번호" aria-label="비밀번호">
   <small id="otMsg" role="alert"></small>
   <div class="row"><a class="btn btn-line" href="/resources#room-partner">자료실로</a><button type="submit" class="btn btn-navy">열기</button></div>
@@ -360,19 +360,19 @@ body.ot-locked .ot-body{display:none}
     'grad-media': 'https://github.com/jbdongsim/jbdongsim-site/releases/download/ot2027/2027OT_Graduation_Media.zip',
     'grad-font': 'https://drive.usercontent.google.com/download?id=1EmriuFAmOn0RO8Pokaqv96TCeHctciMZ&export=download&confirm=t'
 };
-  var HP = '93f0d656e63b109c844472c7ccace196529b5414a8d6a98db9728fecbf52951f';
-  var ok = false; try { ok = sessionStorage.getItem('arc-partner') === '1'; } catch(e){}
+  var CHS = ["93dbf6549148f9fca606143667d299432e352899258a7acbc30bbd58977ddb16","a2d45feb3b5a91c77e96a3ee75389498dc5ec2bbb342bd9f6ca64c94a76da553","5b07c8e480fa38206f083020202d31207642895be854f4d043941f5511232a67","1a090adb64be3757b95fd8a767e72e4303d414e7e2d464da39373242149cd72d","fad480c62abb9db0d758d2cc35f872ad60aa59526d70f9c053362ec4619a17a3","a3cfa5b6b516b8ea4df7986145520325045a45f37733b069efc35f329bc55d65","04e56a184d51e5e2d6c305b742de243437c3e2697fa4f5d8ad50b824d0592d1e","38248e4cf2af1275878d5591c5d8f23d1d6c78cdb317be9a2ebe23814f37c0c2"]; /* 2026-12-07 대표님 요청: OT 테마 비밀번호 8개 중 아무거나. OT자료에서 한 번 인증했으면 바로 열림 */
+  var ok = false; try { ok = sessionStorage.getItem('ot-dl-common') === '1'; } catch(e){}
   if (!ok) document.body.classList.add('ot-locked');
   async function hash(s){ var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('jbds-archive:'+s)); return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join(''); }
   var f = document.getElementById('otGate'), inp = document.getElementById('otPw'), msg = document.getElementById('otMsg');
   if (!ok) setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 300);
   f.addEventListener('submit', async function(e){ e.preventDefault(); var v = inp.value.trim(); if(!v){ msg.textContent='비밀번호를 입력해 주세요.'; return; }
-    if ((await hash(v)) === HP) { try{ sessionStorage.setItem('arc-partner','1'); }catch(err){} document.body.classList.remove('ot-locked'); window.scrollTo(0,0); if (location.hash) { var t=document.querySelector(location.hash); if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); },60); } }
+    if (CHS.indexOf(await hash(v)) >= 0) { try{ sessionStorage.setItem('ot-dl-common','1'); }catch(err){} document.body.classList.remove('ot-locked'); window.scrollTo(0,0); if (location.hash) { var t=document.querySelector(location.hash); if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); },60); } }
     else { msg.textContent='비밀번호가 맞지 않습니다. 사무실(051-900-4777)로 문의해 주세요.'; inp.select(); } });
   var toast = document.getElementById('otToast'), tt;
   function say(s){ toast.textContent=s; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ toast.classList.remove('on'); },2600); }
   document.addEventListener('click', function(e){ var b = e.target.closest('[data-dl]'); if(!b) return; var u = LINKS[b.dataset.dl];
-    if (u) { var a=document.createElement('a'); a.href=u; a.rel='noopener'; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); say('새 창에서 ZIP 다운로드를 시작합니다. 구글 경고 화면이 뜨면 \'무시하고 다운로드\'를 눌러 주세요.'); } else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
+    if (u) { var a=document.createElement('a'); a.href=u; a.rel='noopener'; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); say('ZIP 다운로드를 시작합니다.'); } else say((b.dataset.label||'자료')+' 자료를 준비하고 있습니다. 곧 열립니다.'); });
 })();
 </script>
 <script src="/assets/stats.js" defer></script>
