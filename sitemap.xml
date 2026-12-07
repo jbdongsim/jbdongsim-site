@@ -1,17 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jbdongsim.co.kr/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/benefit</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/programs</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/events</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/support</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/parents</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/about</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/contact</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/parent-education</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/desk</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/resources</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://jbdongsim.co.kr/trends</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://jbdongsim.co.kr/</loc></url>
+  <url><loc>https://jbdongsim.co.kr/benefit</loc></url>
+  <url><loc>https://jbdongsim.co.kr/programs</loc></url>
+  <url><loc>https://jbdongsim.co.kr/events</loc></url>
+  <url><loc>https://jbdongsim.co.kr/support</loc></url>
+  <url><loc>https://jbdongsim.co.kr/parents</loc></url>
+  <url><loc>https://jbdongsim.co.kr/about</loc></url>
+  <url><loc>https://jbdongsim.co.kr/contact</loc></url>
+  <url><loc>https://jbdongsim.co.kr/parent-education</loc></url>
   <url><loc>https://jbdongsim.co.kr/book-2026-11-19</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://jbdongsim.co.kr/book-2026-11-20</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://jbdongsim.co.kr/book-2026-11-23</loc><lastmod>2026-11-23</lastmod></url>
@@ -25,5 +22,5 @@
   <url><loc>https://jbdongsim.co.kr/book-2026-12-03</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://jbdongsim.co.kr/book-2026-12-04</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://jbdongsim.co.kr/book-2026-12-07</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://jbdongsim.co.kr/book-2026-12-08</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>
-
