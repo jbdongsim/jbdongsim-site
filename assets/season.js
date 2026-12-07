@@ -269,3 +269,29 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* 2026-12-07 대표님 요청: 스킨 사진이 너무 오른쪽으로 치우치지 않게 주인공(해·불꽃·집·꽃 등)을 글 오른쪽 가운데쯤에 두고,
+   사진이 첫 화면 칸 맨 아래(카드 밑)까지 끊기지 않고 이어지게 (크리스마스 빨간 배경처럼). PC·태블릿·휴대폰 공통, 화면 크기에 맞춰 자동 계산 */
+(function () {
+  var SUBJ = { 'ny-sunrise': [0.833, 0.76], 'yearend-fireworks': [0.75, 0.45], 'winter-snowfield': [0.8, 0.6], 'skin-m02': [0.75, 0.5], 'skin-m03': [0.74, 0.6], 'skin-m04': [0.66, 0.5], 'skin-m05': [0.8, 0.55], 'skin-m06': [0.78, 0.6], 'skin-m07': [0.82, 0.6], 'skin-m08': [0.76, 0.6], 'skin-m09': [0.76, 0.6], 'skin-m10': [0.72, 0.5], 'skin-m11': [0.7, 0.55] };
+  var RATIO = 2000 / 838;
+  function fit() {
+    [].slice.call(document.querySelectorAll('.home-hero,.phero,.ot-hero')).forEach(function (h) {
+      var bi = getComputedStyle(h).backgroundImage || '', m = bi.match(/\/images\/season\/([\w-]+)\.jpg/);
+      if (!m || !SUBJ[m[1]]) return;
+      var s = SUBJ[m[1]], W = h.clientWidth, Hh = h.clientHeight; if (!W || !Hh) return;
+      var Iw, Ih; if (W / Hh > RATIO) { Iw = W; Ih = W / RATIO; } else { Ih = Hh; Iw = Hh * RATIO; }
+      var t = W < 700 ? 0.6 : (W < 1181 ? 0.64 : 0.64);
+      var px = Iw > W ? Math.max(0, Math.min(100, (s[0] * Iw - t * W) / (Iw - W) * 100)) : 50;
+      var py = Ih > Hh ? Math.max(0, Math.min(100, (s[1] * Ih - 0.55 * Hh) / (Ih - Hh) * 100)) : 50;
+      var layers = bi.split(/,(?![^(]*\))/).length;
+      var sz = ['cover'], ps = [px.toFixed(1) + '% ' + py.toFixed(1) + '%'];
+      for (var i = 1; i < layers; i++) { sz.push('auto'); ps.push('0 0'); }
+      h.style.setProperty('background-size', sz.join(','), 'important');
+      h.style.setProperty('background-position', ps.join(','), 'important');
+      h.style.setProperty('background-repeat', 'no-repeat', 'important');
+    });
+  }
+  function go() { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); addEventListener('resize', fit); addEventListener('load', fit); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
