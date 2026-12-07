@@ -23,7 +23,7 @@
   var dayKey = 'day-' + day.replace(/-/g, '');
   var counted = false;
   try { counted = localStorage.getItem('jb-visit-day') === day; } catch (e) {}
-  var bot = navigator.webdriver || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent);
+  var bot = navigator.webdriver || /bot|crawl|spider|slurp|preview|yeti|daum(oa)?|headless|lighthouse|pagespeed|google-|bingpreview|facebookexternalhit|kakaotalk-scrap|scrap|fetch|python|curl|wget|axios|node|phantom|puppeteer|playwright|selenium/i.test(navigator.userAgent) || !navigator.languages || navigator.languages.length === 0; /* 2026-12-08: 네이버(Yeti)·다음 수집기, 화면 없는 자동 브라우저도 방문자에서 제외 */
   // 2026-12-01: 내부 접속 제외(?notrack=1로 설정한 기기·브라우저)는 방문자 수에도 넣지 않음
   var mine = false; try { if (/[?&]notrack=1\b/.test(location.search)) localStorage.setItem('jb-notrack', '1'); if (/[?&]notrack=0\b/.test(location.search)) localStorage.removeItem('jb-notrack'); mine = localStorage.getItem('jb-notrack') === '1'; } catch (e) {}
   bot = bot || mine;
