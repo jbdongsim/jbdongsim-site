@@ -56,7 +56,17 @@
 
   /* 2026-12-07 대표님 요청: 카탈로그·영상·사진 등 팝업이 열리면 브랜드송 버튼을 숨겨 팝업 버튼과 겹치지 않게 (음악은 그대로) */
   function modalOpen(){ var bd=document.body; if(!bd) return false; if (/(^|\s)[\w-]+-lock(\s|$)/.test(bd.className)) return true; if (document.querySelector('dialog[open]')) return true; var vw=innerWidth, vh=innerHeight, ks=bd.children; for (var i=0;i<ks.length;i++){ var e=ks[i]; if (e===b || e.matches('nav.dock,header,script,style,.jb-bbgm')) continue; var s=getComputedStyle(e); if (s.position!=='fixed' || s.display==='none' || s.visibility==='hidden' || +s.opacity===0) continue; var r=e.getBoundingClientRect(); if (r.width*r.height > vw*vh*0.55 && (parseInt(s.zIndex,10)||0) >= 50) return true; } return false; }
-  setInterval(function(){ var m=modalOpen(); var want = m ? 'none' : ''; if (b.style.display !== want) b.style.display = want; }, 400);
+  /* 2026-12-07 대표님 요청: 원내행사 등 팝업 안에서 유튜브·드라이브 영상이 열리면 브랜드송을 멈추고, 팝업을 닫으면 다시 이어서 재생 */
+  function mediaOpen(){ var fs=document.querySelectorAll('iframe'); for (var i=0;i<fs.length;i++){ var f=fs[i], r=f.getBoundingClientRect(); if (r.width>120 && r.height>80 && /youtube|youtu\.be|vimeo|drive\.google|tv\.naver|tiktok|instagram/.test(f.src||'')) return true; } return false; }
+  var mPaused=false;
+  /* 음소거로 시작한 영상의 소리를 켜면(소리 켜기 버튼) 브랜드송 멈춤 */
+  document.addEventListener('volumechange', function(e){ var t=e.target; if (t===a || !t.tagName) return; if (!t.muted && !t.paused && t.volume>0 && !a.paused) { yielded=true; a.pause(); } }, true);
+  setInterval(function(){ var m=modalOpen(); var want = m ? 'none' : ''; if (b.style.display !== want) b.style.display = want;
+    var md = m && (mediaOpen() || others());
+    if (md) { if (!a.paused) { mPaused=true; a.pause(); } }
+    else if (mPaused) { mPaused=false; if (!off && !others()) play(); }
+    else if (!m && yielded && !off && !document.hidden && !others()) { yielded=false; play(); }
+  }, 400);
   function start(){ document.body.appendChild(b); place(); ui(); addEventListener('resize', place); setTimeout(place, 1200); if(!off && a.paused) play(); }
   /* 버튼은 화면이 준비되면 붙이고, 소리는 기다리지 않고 바로 시작 */
   if(!off) play();
