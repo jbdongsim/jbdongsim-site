@@ -342,7 +342,7 @@
 
 /* 2026-12-07 대표님 지시: 각 카테고리(메뉴 페이지 .phero)는 크리스마스 톤을 유지한 월별 "톤 스킨"(진한 그라데이션 바탕 + 별 + 떨어지는 효과 + 하단 언덕과 펠트 미니어처 장식).
    홈은 PC(1181px 이상)만 기존 실사 사진 스킨, 휴대폰·태블릿(1180px 이하)은 홈도 톤 스킨.
-   12/1~13은 기존 빨간 크리스마스(sn) 그대로, 12/14~31 빨간 톤 + 펠트 트리, 1/1~5·설 연휴 새해(복주머니), 1/6~31 겨울(눈사람), 2~11월 월별
+   12/1~27 빨간 톤 + 펠트 트리(12/1~13은 홈 PC 포함), 12/28~31·1/1~5·설 연휴 새해(남색 + 복주머니), 1/6~31 겨울(눈사람), 2~11월 월별
    미리보기: 주소 뒤에 ?tone=m04 (m02~m11, jan-ny, jan-w, dec) */
 (function () {
   var p = location.pathname.replace(/\/+$/, ''), HOME = (p === '' || /^\/index(\.html)?$/.test(p));
@@ -352,8 +352,8 @@
   var SEOL = { 2027: ['02-05', '02-09'] }[Y];
   var key;
   if (q) key = q;
-  else if (qs) key = /^m(0[2-9]|1[01])$/.test(qs) ? qs : (qs === 'newyear' ? 'jan-ny' : (qs === 'winter' ? 'jan-w' : (/^(xmas2|xmas3|yearend)$/.test(qs) ? 'dec' : null)));
-  else if (md >= '12-01') key = md <= '12-13' ? null : 'dec';
+  else if (qs) key = /^m(0[2-9]|1[01])$/.test(qs) ? qs : (qs === 'newyear' || qs === 'yearend' ? 'jan-ny' : (qs === 'winter' ? 'jan-w' : (/^(xmas|xmas2|xmas3)$/.test(qs) ? 'dec' : null)));
+  else if (md >= '12-01') key = md <= '12-27' ? 'dec' : 'jan-ny'; /* 2026-12-07 대표님 지시: 12월 내내 펠트 트리, 12/28~31은 새해 느낌 */
   else if (md <= '01-05') key = 'jan-ny';
   else if (md <= '01-31') key = 'jan-w';
   else if (SEOL && md >= SEOL[0] && md <= SEOL[1]) key = 'jan-ny';
@@ -375,6 +375,8 @@
   };
   if (!key || !PAL[key]) return;
   window.__jbTone = key; if (HOME) window.__jbToneHome = true;
+  /* 12/1~13은 홈 PC에도 사진 스킨이 없으므로(빨간 크리스마스) 홈 PC까지 펠트 트리 톤 */
+  var ALLW = HOME && ((!q && !qs && md >= '12-01' && md <= '12-13') || qs === 'xmas');
   var c = PAL[key], bg = c[0], hill = c[1], S = HOME ? 'html body .home-hero' : 'html body .phero', ART = HOME ? '.hero-art' : '.phero-art';
   var css =
     S + '{position:relative;overflow:hidden;background:radial-gradient(700px 420px at 85% 10%,rgba(255,214,120,.24),rgba(0,0,0,0) 60%),radial-gradient(600px 400px at 5% 95%,rgba(255,255,255,.10),rgba(0,0,0,0) 60%),linear-gradient(160deg,' + bg[0] + ' 0%,' + bg[1] + ' 48%,' + bg[2] + ' 100%)!important}' +
@@ -401,7 +403,7 @@
     S + ' .tn-band img{position:absolute;bottom:28px;width:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}' +
     (HOME ? S + '.tn-host{padding-bottom:40px!important}' : '') +
     '@media(max-width:680px){' + S + ' .tn-ground img.tn-s{display:none}' + S + ' .tn-band{height:120px}' + S + ' .tn-band img{transform-origin:bottom center;scale:.78}}';
-  if (HOME) css = '@media(max-width:1180px){' + css + '}@media(min-width:1181px){html body .home-hero>.tn-layer,html body .home-hero .tn-band{display:none!important}}';
+  if (HOME && !ALLW) css = '@media(max-width:1180px){' + css + '}@media(min-width:1181px){html body .home-hero>.tn-layer,html body .home-hero .tn-band{display:none!important}}';
   css += '@keyframes tnFall{from{transform:translate3d(0,-20px,0)}to{transform:translate3d(0,var(--tn-h,900px),0)}}' +
     '@keyframes tnSway{from{transform:translateX(-12px) rotate(0deg)}to{transform:translateX(12px) rotate(40deg)}}' +
     '@keyframes tnTw{0%,100%{opacity:.25;transform:scale(.55) rotate(0deg)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}' +
