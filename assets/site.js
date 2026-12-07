@@ -24,8 +24,8 @@ const PROGRAMS = [
   {area:'코딩·AI플랫폼', name:'챗키드로', vendor:'블루키즈', target:'유아(3,4,5세)', ages:['유아'], intro:'교사가 안내하는 AI 대화·코딩 로봇 수업입니다.', points:['3단계 코딩 로봇·드론·블록','원에서 1인 1교구 수업','수료 후 가정으로 지급','가정용 앱·디지털 워크북']},
   {area:'누리과정', name:'누리과정 플러스', vendor:'비상교육', target:'유아(3,4,5세)', ages:['유아'], intro:'누리과정 36개 주제를 담은 유아학교 통합 프로그램입니다.', points:['누리과정 36개 주제','실물 재료·EBS 누리샘 연계','영역별 활동 자료·지도서','가정 연계 자료 제공']},
   {area:'생태', name:'초록별 도보미', vendor:'나은교육', target:'영유아(1,2,3,4,5세)', ages:['영아','유아'], intro:'자연놀이와 탄소중립을 배우는 통합 환경 교육입니다.', points:['자연놀이·탄소중립 2영역','돋보기·씨앗 심기 키트','분리배출함·기후 변화 실험','워크북·디지털 콘텐츠·가정 연계 QR']},
-  {area:'코딩·AI플랫폼', name:'테비박스', vendor:'에듀앤플레이', target:'유아(3,4,5세)', ages:['유아'], intro:'놀이 중심 유아기관 통합 디지털 플랫폼입니다.', points:['매월 무료 콘텐츠 업데이트','누리과정·에듀·아트 BOX','AR 동물랜드 카드','테비홈 가정 연계']},
-  {area:'코딩·AI플랫폼', name:'젤리아이', vendor:'키즈엠', target:'유아(3,4,5세)', ages:['유아'], intro:'오프라인과 AI 디지털을 잇는 유아 통합 플랫폼입니다.', points:['온·오프라인 블렌디드 학습','독서·한글·수학·영어·과학','한글·수학 어드벤처와 연동','젤리홈 가정 연계']},
+  {area:'코딩·AI플랫폼', name:'테비박스', icon:'images/support-eboard.png', vendor:'에듀앤플레이', target:'유아(3,4,5세)', ages:['유아'], intro:'놀이 중심 유아기관 통합 디지털 플랫폼입니다.', points:['매월 무료 콘텐츠 업데이트','누리과정·에듀·아트 BOX','AR 동물랜드 카드','테비홈 가정 연계']},
+  {area:'코딩·AI플랫폼', name:'젤리아이', icon:'images/support-eboard.png', vendor:'키즈엠', target:'유아(3,4,5세)', ages:['유아'], intro:'오프라인과 AI 디지털을 잇는 유아 통합 플랫폼입니다.', points:['온·오프라인 블렌디드 학습','독서·한글·수학·영어·과학','한글·수학 어드벤처와 연동','젤리홈 가정 연계']},
   {area:'PBL프로젝트', name:'나은프로젝트', vendor:'나은교육', target:'유아(3,4,5세)', ages:['유아'], intro:'6주 동안 한 주제를 깊이 탐구하는 프로젝트 수업입니다.', points:['6주 단위 프로젝트 수업','전시로 배움 나누기','부모참관 수업으로 마무리']},
   {area:'PBL프로젝트', name:'한국프로젝트', vendor:'한국프로젝트출판사', target:'영유아(2,3,4,5세)', ages:['영아','유아'], intro:'아이가 직접 질문하고 탐구하며 생각을 나누는 프로젝트 수업입니다.', points:['연 5회 주제 프로젝트','기대해·가게놀이·화가·동시·마무리','주제별 4주 수업 분량','온라인 교사 교육과 교사 지원 자료']},
   {area:'한글·수', label:'한글', name:'한글어드벤처', vendor:'키즈엠', target:'유아(3,4,5세)', ages:['유아'], intro:'자음 모음 캐릭터 스토리로 배우는 한글 수업입니다.', points:['매일 10분 데일리 콘텐츠','소리 중심 파닉스 커리큘럼','자음 모음 캐릭터 스토리','TV조선 3년간 전국 방영']},
@@ -95,7 +95,7 @@ if (tiles) {
   }
 }
 const tk = $('#ticker');
-if (tk) { const h = PROGRAMS.map(p => `<span><img src="${icon(p.area)}" alt="">${esc(p.name)}</span>`).join(''); tk.innerHTML = h + h; }
+if (tk) { const h = PROGRAMS.map(p => `<span><img src="${p.icon || icon(p.area)}" alt="">${esc(p.name)}</span>`).join(''); tk.innerHTML = h + h; }
 
 // 프로그램 페이지
 // 프로그램 카드 자료 버튼 (Google Drive 원본 링크)
@@ -115,7 +115,7 @@ if (cards) {
     $('#count').innerHTML = `<b>${list.length}</b>개 프로그램` + (area !== 'all' ? ` · ${area} <a href="#" id="clr" style="text-decoration:underline; margin-left:6px">영역 전체 보기</a>` : '');
     cards.innerHTML = list.map(p => `
       <article class="pcard">
-        <div class="hd"><img src="${icon(p.area)}" alt=""><div><span class="chip">${esc(p.label || p.area)}</span><h3>${esc(p.name)}</h3></div>${(() => { const L = (window.JBMedia && window.JBMedia.lib) || {}; const it = L[p.name]; const EX = {'드아트빌':'artvillage','프레아트빌':'preartvillage','나은프로젝트':'naun','한국프로젝트':'kproject','원어민 영어수업':'native'}; if (it && it.cat) return `<button type="button" class="pthumb" data-mm-prog="${esc(p.name)}" data-mm-kind="cat" aria-label="${esc(p.name)} 카탈로그 보기"><img src="images/cover-${it.cat[0]}.jpg" alt="${esc(p.name)} 카탈로그 표지" loading="lazy"></button>`; const ex = EX[p.name]; return ex ? `<span class="pthumb pthumb-${ex}" aria-hidden="true"><img src="images/cover-${ex}.jpg" alt="" loading="lazy"></span>` : ''; })()}</div>
+        <div class="hd"><img src="${p.icon || icon(p.area)}" alt=""><div><span class="chip">${esc(p.label || p.area)}</span><h3>${esc(p.name)}</h3></div>${(() => { const L = (window.JBMedia && window.JBMedia.lib) || {}; const it = L[p.name]; const EX = {'드아트빌':'artvillage','프레아트빌':'preartvillage','나은프로젝트':'naun','한국프로젝트':'kproject','원어민 영어수업':'native'}; if (it && it.cat) return `<button type="button" class="pthumb" data-mm-prog="${esc(p.name)}" data-mm-kind="cat" aria-label="${esc(p.name)} 카탈로그 보기"><img src="images/cover-${it.cat[0]}.jpg" alt="${esc(p.name)} 카탈로그 표지" loading="lazy"></button>`; const ex = EX[p.name]; return ex ? `<span class="pthumb pthumb-${ex}" aria-hidden="true"><img src="images/cover-${ex}.jpg" alt="" loading="lazy"></span>` : ''; })()}</div>
         <div class="meta"><span class="chip age">${esc(p.target)}</span>${p.vendor ? `<span class="chip ven">${esc(p.vendor)}</span>` : ''}${CARD_LINKS[p.name] ? `<span class="card-links">${CARD_LINKS[p.name].map(([t, id]) => cardLinkHtml(p.name, t, id)).join('')}</span>` : ''}</div>
         ${p.intro ? `<p class="pintro">${esc(p.intro)}</p>` : ''}
         <ul>${p.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
