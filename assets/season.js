@@ -23,7 +23,8 @@
     if (q0 === 'newyear' && md0 >= '12-01') yN = Y0 + 1;
     var GAN = '갑을병정무기경신임계', JI = '자축인묘진사오미신유술해', gj = GAN.charAt(((yN - 4) % 10 + 10) % 10) + JI.charAt(((yN - 4) % 12 + 12) % 12) + '년';
     var BG = NY ? '/images/season/ny-sunrise.jpg?v=1' : '/images/season/yearend-fireworks.jpg?v=1', BASE = NY ? 'linear-gradient(#1b1c4b,#15163a)' : 'linear-gradient(#0c1033,#0a0d2a)';
-    var BADGE = NY ? '<b>謹賀新年</b>' + yN + ' ' + gj + ' · 새해 복 많이 받으세요' : '<b>送舊迎新</b>' + (yN - 1) + '년 감사했습니다 · ' + yN + '년에도 함께해요';
+    /* 2026-12-07 대표님 지시: 1월 근하신년은 '2027 정미년' 없이, 설 연휴(2월) 근하신년에는 그대로 */
+    var BADGE = NY ? (seol ? '<b>謹賀新年</b>' + yN + ' ' + gj + ' · 새해 복 많이 받으세요' : '<b>謹賀新年</b>새해 복 많이 받으세요') : '<b>送舊迎新</b>' + (yN - 1) + '년 감사했습니다 · ' + yN + '년에도 함께해요';
     var SEAL = NY ? '근하신년<small>' + yN + '</small>' : '송구영신<small>' + (yN - 1) + ' → ' + yN + '</small>';
     var H = '.home-hero,.phero,.ot-hero:not(.ot-photo)';
     var css = H.split(',').map(function (s) { return s + '{position:relative;overflow:hidden;background:url(' + BG + ') right top/auto 720px no-repeat,' + BASE + '!important}'; }).join('') +
