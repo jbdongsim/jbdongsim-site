@@ -273,7 +273,7 @@
 /* 2026-12-07 대표님 요청: 스킨 사진이 너무 오른쪽으로 치우치지 않게 주인공(해·불꽃·집·꽃 등)을 글 오른쪽 가운데쯤에 두고,
    사진이 첫 화면 칸 맨 아래(카드 밑)까지 끊기지 않고 이어지게 (크리스마스 빨간 배경처럼). PC·태블릿·휴대폰 공통, 화면 크기에 맞춰 자동 계산 */
 (function () {
-  var SUBJ = { 'ny-sunrise': [0.833, 0.76], 'yearend-fireworks': [0.75, 0.45], 'winter-snowfield': [0.8, 0.6], 'skin-m02': [0.75, 0.5], 'skin-m03': [0.74, 0.6], 'skin-m04': [0.66, 0.5], 'skin-m05': [0.8, 0.55], 'skin-m06': [0.78, 0.6], 'skin-m07': [0.82, 0.6], 'skin-m08': [0.76, 0.6], 'skin-m09': [0.76, 0.6], 'skin-m10': [0.72, 0.5], 'skin-m11': [0.7, 0.55] };
+  var SUBJ = { 'xmas-street': [0.73, 0.5], 'xmas-kinder': [0.78, 0.55], 'ny-sunrise': [0.833, 0.76], 'yearend-fireworks': [0.75, 0.45], 'winter-snowfield': [0.8, 0.6], 'skin-m02': [0.75, 0.5], 'skin-m03': [0.74, 0.6], 'skin-m04': [0.66, 0.5], 'skin-m05': [0.8, 0.55], 'skin-m06': [0.78, 0.6], 'skin-m07': [0.82, 0.6], 'skin-m08': [0.76, 0.6], 'skin-m09': [0.76, 0.6], 'skin-m10': [0.72, 0.5], 'skin-m11': [0.7, 0.55] };
   var RATIO = 2000 / 838;
   function fit() {
     [].slice.call(document.querySelectorAll('.home-hero,.phero,.ot-hero')).forEach(function (h) {
@@ -293,5 +293,42 @@
     });
   }
   function go() { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); addEventListener('resize', fit); addEventListener('load', fit); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* 2026-12-07 대표님 요청: 12월 크리스마스 실사 스킨 시안 (미리보기 전용, 실제 적용 전)
+   ?season=xmas2 (부산 크리스마스트리 거리) / ?season=xmas3 (눈 내린 유치원 앞 트리) · 주소 뒤에 붙일 때만 보임 */
+(function () {
+  var q = null; try { q = new URLSearchParams(location.search).get('season'); } catch (e) {}
+  if (q !== 'xmas2' && q !== 'xmas3') return;
+  var BG = q === 'xmas2' ? '/images/season/xmas-street.jpg?v=1' : '/images/season/xmas-kinder.jpg?v=1';
+  var H = '.home-hero,.phero,.ot-hero:not(.ot-photo)';
+  var css = H.split(',').map(function (s) { return s + '{position:relative;overflow:hidden;background:url(' + BG + ') 70% center/cover no-repeat,#0b1230!important}'; }).join('') +
+    H.split(',').map(function (s) { return s + '::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,40,.86) 0%,rgba(8,12,40,.55) 38%,rgba(8,12,40,0) 68%);z-index:1;pointer-events:none}'; }).join('') +
+    '.home-hero>*,.phero>*,.ot-hero>*{position:relative;z-index:2}' +
+    '.home-hero .hero-art,.phero .phero-art{visibility:hidden}' +
+    '.home-hero h1,.phero h1,.phero h2,.home-hero .lead,.home-hero p,.phero p,.phero .lead,.home-hero .sub,.phero .sub{color:#fff!important}' +
+    '.home-hero h1 em,.phero h1 em{color:#F7C948!important}' +
+    '.home-hero .eyebrow,.phero .eyebrow{color:#F7C948!important}.home-hero .eyebrow::before,.phero .eyebrow::before{background:#F7C948!important}' +
+    '.home-hero .btn-ghost,.phero .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.1)!important}' +
+    'footer{background:linear-gradient(rgba(10,14,44,.80),rgba(8,10,34,.90)),url(' + BG + ') 72% center/cover no-repeat,#0b1230!important}' +
+    '.xm-badge{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 18px 8px 10px;border:1px solid rgba(247,201,72,.55);border-radius:999px;background:rgba(10,14,45,.45);color:#FBE7A6;font-size:15px;font-weight:700;position:relative;z-index:2}' +
+    '.xm-badge b{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:21px;color:#F7C948;letter-spacing:.04em}' +
+    '.xm-snow{position:absolute;top:-12px;z-index:2;border-radius:50%;background:#fff;pointer-events:none;animation:xmFall linear infinite}' +
+    '@keyframes xmFall{to{transform:translate3d(40px,1300px,0)}}' +
+    '@media(max-width:680px){.xm-badge{font-size:12.5px;gap:8px;padding:6px 12px 6px 8px}.xm-badge b{font-size:16px}}' +
+    '@media(prefers-reduced-motion:reduce){.xm-snow{display:none}}';
+  var st = document.createElement('style'); st.id = 'season-style-xmas-preview'; st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+  var go = function () {
+    document.querySelectorAll('.sn-layer,.sn-ground,.sn-band,.sn-tree').forEach(function (e) { e.remove(); });
+    var small = window.innerWidth < 700;
+    document.querySelectorAll(H).forEach(function (h) {
+      var ey = h.querySelector('.eyebrow');
+      if (ey && !h.querySelector('.xm-badge')) { var b = document.createElement('div'); b.className = 'xm-badge'; b.innerHTML = '<b>Merry Christmas</b>따뜻하고 행복한 성탄 보내세요'; ey.parentNode.insertBefore(b, ey); }
+      var n = small ? 22 : 50;
+      for (var i = 0; i < n; i++) { var p = document.createElement('i'); p.className = 'xm-snow'; p.setAttribute('aria-hidden', 'true'); var z = 2 + Math.random() * 4; p.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + z.toFixed(1) + 'px;height:' + z.toFixed(1) + 'px;opacity:' + (.45 + Math.random() * .5).toFixed(2) + ';animation-duration:' + (9 + Math.random() * 10).toFixed(1) + 's;animation-delay:-' + (Math.random() * 15).toFixed(1) + 's'; h.appendChild(p); }
+    });
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
