@@ -408,6 +408,8 @@
     'footer>.tn-layer{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden}' +
     'footer.tn-foot>.wrap,footer.tn-foot>.container,footer.tn-foot>.inner,footer.tn-foot>.fwrap{position:relative;z-index:2}' +
     '@media(max-width:680px){' + S + ' .tn-ground img.tn-s{display:none}' + S + ' .tn-band{height:120px}' + S + ' .tn-band img{transform-origin:bottom center;scale:.78}}';
+  /* 2026-12-08 대표님 지시: 홈 공지 상자(밝은 바탕) 안 설명 글이 하얗게 보여 안 읽힘 → 원래 회색 글씨로 */
+  css += 'html body .home-hero .notice p,html body .home-hero .notice p span{color:var(--muted,#5B6B82)!important}';
   if (HOME && !ALLW) css = '@media(max-width:1180px){' + css + '}@media(min-width:1181px){html body .home-hero>.tn-layer,html body .home-hero .tn-band,html body footer>.tn-layer{display:none!important}}';
   css += '@keyframes tnFall{from{transform:translate3d(0,-20px,0)}to{transform:translate3d(0,var(--tn-h,900px),0)}}' +
     '@keyframes tnSway{from{transform:translateX(-12px) rotate(0deg)}to{transform:translateX(12px) rotate(40deg)}}' +
