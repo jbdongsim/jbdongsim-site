@@ -247,7 +247,7 @@
       }
     }
     var ph = document.querySelector('.phero');
-    if (ph) {
+    if (ph && !window.__jbTone) { /* 2026-12-07: 카테고리는 월별 톤 스킨이 맡음 */
       decorate(ph, { flakes: small ? 40 : 70, stars: small ? 10 : 20, starTop: 40, sun: true });
       if (!ph.querySelector(':scope > .sn-ground')) {
         var G = document.createElement('div');
@@ -270,7 +270,7 @@
       }
     }
     var ft = document.querySelector('footer');
-    if (ft) decorate(ft, { flakes: small ? 35 : 60, stars: small ? 10 : 18, starTop: 60, dark: true });
+    if (ft && !(window.__jbTone && document.querySelector('.phero'))) decorate(ft, { flakes: small ? 35 : 60, stars: small ? 10 : 18, starTop: 60, dark: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
@@ -336,6 +336,88 @@
       var n = small ? 22 : 50;
       for (var i = 0; i < n; i++) { var p = document.createElement('i'); p.className = 'xm-snow'; p.setAttribute('aria-hidden', 'true'); var z = 2 + Math.random() * 4; p.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + z.toFixed(1) + 'px;height:' + z.toFixed(1) + 'px;opacity:' + (.45 + Math.random() * .5).toFixed(2) + ';animation-duration:' + (9 + Math.random() * 10).toFixed(1) + 's;animation-delay:-' + (Math.random() * 15).toFixed(1) + 's'; h.appendChild(p); }
     });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* 2026-12-07 대표님 지시: 홈은 기존 실사 사진 스킨, 각 카테고리(메뉴 페이지 .phero)는 크리스마스 톤을 유지한 월별 "톤 스킨"
+   (진한 그라데이션 바탕 + 별 + 떨어지는 효과 + 하단 언덕과 펠트 미니어처 장식, 첫 화면 미니어처 사진 표시)
+   12/1~13은 기존 빨간 크리스마스(sn) 그대로, 12/14~31 빨간 톤 + 펠트 트리, 1/1~5·설 연휴 새해(복주머니), 1/6~31 겨울(눈사람), 2~11월 월별
+   미리보기: 카테고리 주소 뒤에 ?tone=m04 (m02~m11, jan-ny, jan-w, dec) */
+(function () {
+  var p = location.pathname.replace(/\/+$/, '');
+  if (p === '' || /^\/index(\.html)?$/.test(p)) return;
+  var now = new Date(Date.now() + 9 * 3600e3).toISOString(), md = now.slice(5, 10), Y = +now.slice(0, 4);
+  var q = null, qs = null;
+  try { var sp = new URLSearchParams(location.search); q = sp.get('tone'); qs = sp.get('season'); } catch (e) {}
+  var SEOL = { 2027: ['02-05', '02-09'] }[Y];
+  var key;
+  if (q) key = q;
+  else if (qs) key = /^m(0[2-9]|1[01])$/.test(qs) ? qs : (qs === 'newyear' ? 'jan-ny' : (qs === 'winter' ? 'jan-w' : (/^(xmas|xmas2|xmas3|yearend)$/.test(qs) ? (qs === 'xmas' ? null : 'dec') : null)));
+  else if (md >= '12-01') key = md <= '12-13' ? null : 'dec';
+  else if (md <= '01-05') key = 'jan-ny';
+  else if (md <= '01-31') key = 'jan-w';
+  else if (SEOL && md >= SEOL[0] && md <= SEOL[1]) key = 'jan-ny';
+  else key = 'm' + md.slice(0, 2);
+  var PAL = {
+    'm02': [['#0E2A47', '#1C4A6E', '#12304F'], ['#F7F3EE', '#EDE6DC'], 'background:#fff;border-radius:50%'],
+    'm03': [['#1E5B3A', '#2F8A55', '#205E3C'], ['#EEF7E0', '#D9EDC2'], 'background:#FFE27A;border-radius:50%;box-shadow:0 0 6px rgba(255,226,122,.9)'],
+    'm04': [['#8E2A5A', '#C9578A', '#9A3264'], ['#FFEDF3', '#F9D6E2'], 'background:#FFC6DA;border-radius:70% 0 70% 0'],
+    'm05': [['#8F2F1E', '#D2603E', '#9C3622'], ['#FFF3E9', '#FBE2CF'], 'background:#FFB3A8;border-radius:50% 50% 0 50%'],
+    'm06': [['#2E2A75', '#5548B0', '#332E80'], ['#EEEDFC', '#DAD8F6'], 'background:rgba(220,235,255,.85);border-radius:3px;width:2px!important;height:12px!important'],
+    'm07': [['#024E7A', '#0A84C2', '#035B8C'], ['#FFF6E2', '#F4E2BC'], 'background:transparent;border:1.5px solid rgba(255,255,255,.85);border-radius:50%'],
+    'm08': [['#035E57', '#0A9688', '#046A62'], ['#EEF8E8', '#D5EECB'], 'background:#FFF3B0;border-radius:50%;box-shadow:0 0 8px rgba(255,240,160,.95)'],
+    'm09': [['#6E1F55', '#A8397E', '#762259'], ['#FCEEF6', '#F3D7E7'], 'background:#FFD3EA;border-radius:70% 0 70% 0'],
+    'm10': [['#5E2410', '#9A4318', '#6A2A12'], ['#FFF2E2', '#F5DDBF'], 'background:#FF9B4A;border-radius:0 70% 0 70%'],
+    'm11': [['#5A3E06', '#8F6A0C', '#634507'], ['#FFF7DD', '#F3E5B3'], 'background:#FFD54A;border-radius:0 70% 0 70%'],
+    'jan-ny': [['#14153F', '#2B2C78', '#17184A'], ['#FFF6E3', '#F3E3C0'], 'background:#F7C948;border-radius:2px;box-shadow:0 0 6px rgba(247,201,72,.9)'],
+    'jan-w': [['#0F3C64', '#2F78B0', '#123F6B'], ['#FFFFFF', '#EEF3FA'], 'background:#fff;border-radius:50%'],
+    'dec': [['#6E0B18', '#A8142A', '#7C0E1E'], ['#FFFFFF', '#F3F6FB'], 'background:#fff;border-radius:50%;box-shadow:0 0 6px rgba(255,255,255,.8)']
+  };
+  if (!key || !PAL[key]) return;
+  window.__jbTone = key;
+  var c = PAL[key], bg = c[0], hill = c[1], S = 'html body .phero';
+  var css =
+    S + '{position:relative;overflow:hidden;background:radial-gradient(700px 420px at 85% 10%,rgba(255,214,120,.24),rgba(0,0,0,0) 60%),radial-gradient(600px 400px at 5% 95%,rgba(255,255,255,.10),rgba(0,0,0,0) 60%),linear-gradient(160deg,' + bg[0] + ' 0%,' + bg[1] + ' 48%,' + bg[2] + ' 100%)!important}' +
+    S + '::before{display:none!important}' +
+    S + ' .phero-art{visibility:visible!important}' +
+    S + '>*{position:relative;z-index:2}' +
+    S + ' h1,' + S + ' h2{color:#fff!important}' + S + ' h1 em{color:#F5B841!important}' +
+    S + ' .eyebrow,' + S + ' .kicker{color:#F5B841!important}' + S + ' .eyebrow::before{background:#F5B841!important}' +
+    S + ' p,' + S + ' .sub,' + S + ' .lead{color:#D5DFEE!important}' +
+    S + ' .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.55)!important;background:rgba(255,255,255,.1)!important}' +
+    S + ' .xm-snow,' + S + ' .ny-spark,' + S + ' .ny-seal{display:none!important}' +
+    'html body:has(.phero) footer{background:radial-gradient(600px 300px at 90% 0%,rgba(255,214,120,.16),rgba(0,0,0,0) 60%),linear-gradient(170deg,' + bg[0] + ' 0%,' + bg[2] + ' 100%)!important}' +
+    S + '>.tn-layer{position:absolute!important;inset:0;z-index:1!important;pointer-events:none;overflow:hidden}' +
+    '.tn-fall i{position:absolute;top:-14px;display:block;animation:tnFall linear infinite}' +
+    '.tn-fall i b{display:block;width:100%;height:100%;animation:tnSway ease-in-out infinite alternate;' + c[2] + '}' +
+    '@keyframes tnFall{from{transform:translate3d(0,-20px,0)}to{transform:translate3d(0,var(--tn-h,900px),0)}}' +
+    '@keyframes tnSway{from{transform:translateX(-12px) rotate(0deg)}to{transform:translateX(12px) rotate(40deg)}}' +
+    '.tn-star{position:absolute;animation:tnTw ease-in-out infinite}.tn-star svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 4px rgba(255,230,150,.9))}' +
+    '@keyframes tnTw{0%,100%{opacity:.25;transform:scale(.55) rotate(0deg)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}' +
+    S + '>.tn-ground{position:absolute!important;left:0;right:0;bottom:0;height:70px;z-index:1!important;pointer-events:none}' +
+    '.tn-ground .tn-hill{position:absolute;left:-5%;right:-5%;bottom:-8px;height:26px;background:linear-gradient(' + hill[0] + ',' + hill[1] + ');border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.96}' +
+    '.tn-ground img{position:absolute;bottom:8px;width:auto;filter:drop-shadow(0 5px 5px rgba(0,0,0,.2))}' +
+    '@media(max-width:680px){.tn-ground img.tn-s{display:none}}' +
+    '@media(prefers-reduced-motion:reduce){.tn-fall{display:none}}';
+  var st = document.createElement('style'); st.id = 'season-tone'; st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+  var IMG = '/images/season/tone-' + key + '.png?v=1';
+  var star = '<svg viewBox="0 0 20 20"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z" fill="#FFE9A8"/></svg>';
+  var go = function () {
+    var ph = document.querySelector('.phero'); if (!ph || ph.querySelector(':scope>.tn-layer')) return;
+    ph.querySelectorAll(':scope>.sn-layer,:scope>.sn-ground').forEach(function (e) { e.remove(); });
+    var small = window.innerWidth < 700, L = document.createElement('div'); L.className = 'tn-layer'; L.setAttribute('aria-hidden', 'true');
+    var s = '<div class="tn-fall">', n = small ? 34 : 60;
+    for (var i = 0; i < n; i++) { var z = 3 + Math.random() * 5, d = 8 + Math.random() * 9; s += '<i style="left:' + (Math.random() * 100).toFixed(2) + '%;width:' + z.toFixed(1) + 'px;height:' + z.toFixed(1) + 'px;opacity:' + (0.5 + Math.random() * 0.5).toFixed(2) + ';animation-duration:' + d.toFixed(1) + 's;animation-delay:-' + (Math.random() * d).toFixed(1) + 's"><b style="animation-duration:' + (2 + Math.random() * 2.5).toFixed(1) + 's"></b></i>'; }
+    s += '</div>';
+    for (var j = 0; j < (small ? 10 : 20); j++) { var sz = 8 + Math.random() * 10; s += '<span class="tn-star" style="left:' + (Math.random() * 98).toFixed(1) + '%;top:' + (2 + Math.random() * 40).toFixed(1) + '%;width:' + sz.toFixed(0) + 'px;height:' + sz.toFixed(0) + 'px;animation-duration:' + (1.8 + Math.random() * 2.4).toFixed(1) + 's;animation-delay:-' + (Math.random() * 3).toFixed(1) + 's">' + star + '</span>'; }
+    L.innerHTML = s; ph.insertBefore(L, ph.firstChild);
+    var setH = function () { L.style.setProperty('--tn-h', (ph.offsetHeight + 40) + 'px'); }; setH(); window.addEventListener('resize', setH); window.addEventListener('load', setH);
+    var G = document.createElement('div'); G.className = 'tn-ground'; G.setAttribute('aria-hidden', 'true');
+    var im = function (x, h, cls, flip) { return '<img class="' + cls + '" src="' + IMG + '" alt="" style="left:' + x + ';height:' + h + 'px;' + (flip ? 'transform:scaleX(-1);' : '') + '">'; };
+    G.innerHTML = '<div class="tn-hill"></div>' + im('1%', 48, 'tn-b', 0) + im('6%', 36, 'tn-s', 1) + im('89%', 36, 'tn-s', 0) + im('94%', 48, 'tn-b', 1);
+    ph.appendChild(G);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
