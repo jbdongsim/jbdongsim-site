@@ -53,6 +53,10 @@
   addEventListener('pagehide', function(){ saveT(); stopAll(); });
   addEventListener('beforeunload', saveT);
   addEventListener('blur', function(){ setTimeout(function(){ if(document.hidden) stopAll(); }, 300); });
+
+  /* 2026-12-07 대표님 요청: 카탈로그·영상·사진 등 팝업이 열리면 브랜드송 버튼을 숨겨 팝업 버튼과 겹치지 않게 (음악은 그대로) */
+  function modalOpen(){ var bd=document.body; if(!bd) return false; if (/(^|\s)[\w-]+-lock(\s|$)/.test(bd.className)) return true; if (document.querySelector('dialog[open]')) return true; var vw=innerWidth, vh=innerHeight, ks=bd.children; for (var i=0;i<ks.length;i++){ var e=ks[i]; if (e===b || e.matches('nav.dock,header,script,style,.jb-bbgm')) continue; var s=getComputedStyle(e); if (s.position!=='fixed' || s.display==='none' || s.visibility==='hidden' || +s.opacity===0) continue; var r=e.getBoundingClientRect(); if (r.width*r.height > vw*vh*0.55 && (parseInt(s.zIndex,10)||0) >= 50) return true; } return false; }
+  setInterval(function(){ var m=modalOpen(); var want = m ? 'none' : ''; if (b.style.display !== want) b.style.display = want; }, 400);
   function start(){ document.body.appendChild(b); place(); ui(); addEventListener('resize', place); setTimeout(place, 1200); if(!off && a.paused) play(); }
   /* 버튼은 화면이 준비되면 붙이고, 소리는 기다리지 않고 바로 시작 */
   if(!off) play();
