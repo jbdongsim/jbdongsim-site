@@ -13,9 +13,12 @@
     var d0 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), q0 = null;
     try { q0 = new URLSearchParams(location.search).get('season'); } catch (e) {}
     var md0 = d0.slice(5), Y0 = +d0.slice(0, 4);
-    var mode = q0 === 'newyear' || q0 === 'yearend' ? q0 : (q0 ? null : (md0 >= '01-01' && md0 <= '01-05' ? 'newyear' : (md0 >= '12-26' ? 'yearend' : null)));
+    /* 2026-12-07 대표님 지시: 송구영신 12/28~12/31, 근하신년 1/1~1/5, 설 연휴(2027-02-05~02-09)에도 근하신년 */
+    var SEOL = { 2027: ['02-05', '02-09'] }[Y0], seol = !!(SEOL && md0 >= SEOL[0] && md0 <= SEOL[1]);
+    var mode = q0 === 'newyear' || q0 === 'yearend' ? q0 : (q0 ? null : ((md0 >= '01-01' && md0 <= '01-05') || seol ? 'newyear' : (md0 >= '12-28' ? 'yearend' : null)));
     if (!mode) return;
     window.__jbNewYear = true;
+    if (seol && !q0) window.__jbSeollal = true;
     var NY = mode === 'newyear', yN = NY ? Y0 : Y0 + 1;
     if (q0 === 'newyear' && md0 >= '12-01') yN = Y0 + 1;
     var GAN = '갑을병정무기경신임계', JI = '자축인묘진사오미신유술해', gj = GAN.charAt(((yN - 4) % 10 + 10) % 10) + JI.charAt(((yN - 4) % 12 + 12) % 12) + '년';
@@ -65,6 +68,7 @@
     var C = { m02: ['#C8283C', '#B4283C'], m03: ['#E0569B', '#C9437F'], m04: ['#E0569B', '#C9437F'], m05: ['#E25C3A', '#CD5032'], m06: ['#6254BE', '#5448AC'], m07: ['#0080BE', '#0074B0'], m08: ['#00948A', '#008078'], m09: ['#C83C8C', '#B2327A'], m10: ['#D2541E', '#BC481C'], m11: ['#BA8000', '#A67000'] };
     var key = q1 ? (C[q1] ? q1 : null) : ((d1 >= '02-01' && d1 <= '11-30') ? 'm' + d1.slice(0, 2) : null);
     if (!key || !C[key]) return;
+    if (!q1 && window.__jbSeollal) return; /* 설 연휴에는 근하신년 */
     window.__jbNewYear = true;
     var IMG = '/images/season/skin-' + key + '.jpg?v=1', EM = C[key][0], EY = C[key][1];
     var css =
@@ -85,7 +89,7 @@
   if (window.__jbNewYear) return;
   var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   var md = day.slice(5);
-  var theme = (md >= '12-01' && md <= '12-25') ? 'xmas' : ((md >= '01-06' && md <= '01-31') ? 'winter' : null);
+  var theme = (md >= '12-01' && md <= '12-20') ? 'xmas' : ((md >= '01-06' && md <= '01-31') ? 'winter' : null);
   try { var q = new URLSearchParams(location.search).get('season'); if (q) theme = (q === 'off' ? null : q); } catch (e) {}
   if (theme !== 'xmas' && theme !== 'winter') return;
 
@@ -300,6 +304,8 @@
    ?season=xmas2 (부산 크리스마스트리 거리) / ?season=xmas3 (눈 내린 유치원 앞 트리) · 주소 뒤에 붙일 때만 보임 */
 (function () {
   var q = null; try { q = new URLSearchParams(location.search).get('season'); } catch (e) {}
+  var mdX = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 10);
+  if (!q && mdX >= '12-21' && mdX <= '12-27') q = 'xmas2'; /* 2026-12-07 대표님 지시: 12/21~12/27 실사 크리스마스(시안 A) 기본 적용, 매년 */
   if (q !== 'xmas2' && q !== 'xmas3') return;
   var BG = q === 'xmas2' ? '/images/season/xmas-street.jpg?v=1' : '/images/season/xmas-kinder.jpg?v=1';
   var H = '.home-hero,.phero,.ot-hero:not(.ot-photo)';
