@@ -11,7 +11,7 @@
   var MON = new Date(Date.now()+9*3600e3).getUTCMonth()+1, WINTER = (MON===12 || MON<=2);
   var KEY='jb-brandbgm', SRC = WINTER ? '/assets/jbdongsim-brandsong-winter2.mp3?v=1' : '/assets/jbdongsim-brandsong.mp3?v=1', VOL=0.32;
   var off=false; try{ off = localStorage.getItem(KEY)==='off'; }catch(e){}
-  var a=new Audio(); a.src=SRC; a.loop=true; a.preload='auto'; a.volume=VOL; a.setAttribute('data-brandbgm','1');
+  var a=new Audio(); a.src=SRC; a.loop=true; a.preload='none'; /* 2026-12-08 점검: 재생할 때만 노래 파일을 받음(첫 화면 데이터 1.6MB 절약) */ a.volume=VOL; a.setAttribute('data-brandbgm','1');
   /* 2026-12-06 대표님 요청: 메뉴를 옮길 때 끊김을 줄임
      - 떠나는 순간 위치와 시각을 함께 저장 → 새 페이지에서는 흐른 시간만큼 앞으로 이어서 재생(같은 소절 반복 없음)
      - 떠날 때 짧게 줄이고, 새 페이지에서 부드럽게 키움(페이드) / 페이지가 그려지기 전에 바로 재생 시작 */

@@ -1,7 +1,7 @@
 
-@font-face{font-family:"GmarketSans"; src:url("fonts/GmarketSansLight.woff") format("woff"); font-weight:300; font-style:normal; font-display:swap}
-@font-face{font-family:"GmarketSans"; src:url("fonts/GmarketSansMedium.woff") format("woff"); font-weight:500; font-style:normal; font-display:swap}
-@font-face{font-family:"GmarketSans"; src:url("fonts/GmarketSansBold.woff") format("woff"); font-weight:700; font-style:normal; font-display:swap}
+@font-face{font-family:"GmarketSans"; src:url("fonts/GmarketSansLight.woff2") format("woff2"),url("fonts/GmarketSansLight.woff") format("woff"); font-weight:300; font-style:normal; font-display:swap}
+@font-face{font-family:"GmarketSans"; src:url("fonts/GmarketSansMedium.woff2") format("woff2"),url("fonts/GmarketSansMedium.woff") format("woff"); font-weight:500; font-style:normal; font-display:swap}
+@font-face{font-family:"GmarketSans"; src:url("fonts/GmarketSansBold.woff2") format("woff2"),url("fonts/GmarketSansBold.woff") format("woff"); font-weight:700; font-style:normal; font-display:swap}
 :root{
   --navy:#12294A; --navy2:#1C3D68; --navy3:#0C1D38; --ink:#14233B; --muted:#5B6B82; --line:#E3E8F0; --soft:#F4F7FB;
   --coral:#F26B4E; --mustard:#F5B841; --teal:#1F8A70; --sky:#3B82C4; --purple:#7A5AC8; --ivory:#FEF4E8;
@@ -562,12 +562,12 @@ footer{padding:56px 0 150px}
 .mb-quote{margin:0 0 16px;border-left:5px solid var(--mustard);background:#FFF6DF;border-radius:0 14px 14px 0;padding:14px 18px;font-size:17px;font-weight:700;line-height:1.55;word-break:keep-all}
 .mb-points{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mb-points div{background:#F5F8FC;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;word-break:keep-all}
-.mb-points b{display:block;color:var(--teal);font-size:13px;margin-bottom:4px}
+.mb-points b{display:block;color:#156B57;font-size:13px;margin-bottom:4px}
 .mb-use{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .mb-use div{border:1px dashed #C9D6E6;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;word-break:keep-all}
-.mb-use b{color:var(--coral);margin-right:4px}
+.mb-use b{color:#C2452B;margin-right:4px}
 .mb-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.mb-tags span{background:#E3F4EE;color:var(--teal);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.mb-tags span{background:#E3F4EE;color:#156B57;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
 .mb-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .mb-btns .btn{cursor:pointer;border:0;font:inherit;font-weight:800}
 .mb-btns .btn-line{border:1px solid #C9D6E6;background:#fff;color:var(--navy)}
