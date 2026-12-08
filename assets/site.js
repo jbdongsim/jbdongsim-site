@@ -191,7 +191,8 @@ if (form) {
 const rvSel = '.stat,.menu a,.atile,.bcard,.pcard,.box,.card,.split > *,.proc div,.learn > div,.faq details,.steps3 > div,.quote,.info,.contact,.help,.flow,.panel > h2,.notice .box';
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  const mark = () => $$(rvSel).forEach((el, i) => { if (el.classList.contains('rv')) return; el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+  /* 2026-12-09 대표님 요청: 휴대폰·태블릿에서 메뉴 이동·영역 바꿀 때 깜박임 → 처음부터 화면에 보이는 칸은 숨기지 않고 바로 보여 줌, 아래쪽 칸만 등장 효과 */
+  const mark = () => { const vh = window.innerHeight || document.documentElement.clientHeight; $$(rvSel).forEach((el, i) => { if (el.dataset.rvd) return; el.dataset.rvd = '1'; const r = el.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) return; el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); }); };
   mark();
   if (cards) new MutationObserver(mark).observe(cards, { childList: true });
 }

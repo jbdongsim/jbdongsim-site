@@ -903,3 +903,8 @@ nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-
 @media (min-width:1240px) and (max-width:1449px){.top nav.main>a.support-nav-link{padding-right:12px!important}.top nav.main>a.support-nav-link small{left:43px!important;right:12px!important}}
 @media (min-width:1450px){.top nav.main>a.support-nav-link{padding-right:13px!important}.top nav.main>a.support-nav-link small{left:46px!important;right:13px!important}}
 @media (min-width:1081px) and (max-width:1239px){.top nav.main>a.support-nav-link small{font-size:9px!important}}
+
+/* 2026-12-09 대표님 요청: 휴대폰·태블릿에서 메뉴(카테고리) 이동할 때 하얗게 깜박이는 현상 줄이기 - 페이지 사이를 부드럽게 이어 줌 (지원 브라우저: 크롬·삼성인터넷·사파리 최신) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
