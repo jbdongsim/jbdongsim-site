@@ -111,27 +111,30 @@ if (cards) {
   const areaBtns = $('#areaBtns');
   areaBtns.innerHTML = AREAS.map(([n, img]) => `<button type="button" data-area="${n}"><img src="${img}" alt="">${n}</button>`).join('');
   const render = () => {
-    const list = PROGRAMS.filter(p => (age === 'all' || p.ages.includes(age)) && (area === 'all' || p.area === area));
-    $('#count').innerHTML = `<b>${list.length}</b>개 프로그램` + (area !== 'all' ? ` · ${area} <a href="#" id="clr" style="text-decoration:underline; margin-left:6px">영역 전체 보기</a>` : '');
+    const qq = (($('#pQ') || {}).value || '').trim().toLowerCase().replace(/\s+/g, ''); const list = PROGRAMS.filter(p => (age === 'all' || p.ages.includes(age)) && (area === 'all' || p.area === area) && (!qq || [p.name, p.vendor, p.area, p.label, p.target, p.intro].concat(p.points || []).join(' ').toLowerCase().replace(/\s+/g, '').indexOf(qq) > -1));
+    $('#count').innerHTML = `<b>${list.length}</b>개 프로그램` + (area !== 'all' ? ` · ${area} <a href="#" id="clr" style="text-decoration:underline; margin-left:6px">영역 전체 보기</a>` : '') + (qq ? ` · '${esc(($('#pQ') || {}).value.trim())}' 검색 <a href="#" id="qclr" style="text-decoration:underline; margin-left:6px">검색 지우기</a>` : '');
     cards.innerHTML = list.map(p => `
       <article class="pcard">
         <div class="hd"><img src="${p.icon || icon(p.area)}" alt=""><div><span class="chip">${esc(p.label || p.area)}</span><h3>${esc(p.name)}</h3></div>${(() => { const L = (window.JBMedia && window.JBMedia.lib) || {}; const it = L[p.name]; const EX = {'드아트빌':'artvillage','프레아트빌':'preartvillage','나은프로젝트':'naun','한국프로젝트':'kproject','원어민 영어수업':'native'}; if (it && it.cat) return `<button type="button" class="pthumb" data-mm-prog="${esc(p.name)}" data-mm-kind="cat" aria-label="${esc(p.name)} 카탈로그 보기"><img src="images/cover-${it.cat[0]}.jpg" alt="${esc(p.name)} 카탈로그 표지" loading="lazy"></button>`; const ex = EX[p.name]; return ex ? `<span class="pthumb pthumb-${ex}" aria-hidden="true"><img src="images/cover-${ex}.jpg" alt="" loading="lazy"></span>` : ''; })()}</div>
         <div class="meta"><span class="chip age">${esc(p.target)}</span>${p.vendor ? `<span class="chip ven">${esc(p.vendor)}</span>` : ''}${CARD_LINKS[p.name] ? `<span class="card-links">${CARD_LINKS[p.name].map(([t, id]) => cardLinkHtml(p.name, t, id)).join('')}</span>` : ''}</div>
         ${p.intro ? `<p class="pintro">${esc(p.intro)}</p>` : ''}
         <ul>${p.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      </article>`).join('') || (() => { const other = age === '유아' ? '영아' : '유아'; const lb = a => a === '유아' ? '유아반' : '영아반'; return age !== 'all' && area !== 'all' ? `<div class="empty-res" style="padding:22px;border:1px dashed #D5DCE7;border-radius:16px;text-align:center;color:var(--muted)"><p style="margin:0 0 12px">${lb(age)}에는 ${esc(area)} 프로그램이 없어요.</p><button type="button" class="btn btn-line btn-sm" data-age-go="${other}">${lb(other)}으로 보기</button> <button type="button" class="btn btn-navy btn-sm" data-age-go="all">전체 보기</button></div>` : '<p style="color:var(--muted)">해당하는 프로그램이 없습니다.</p>'; })();
+      </article>`).join('') || (() => { const other = age === '유아' ? '영아' : '유아'; const lb = a => a === '유아' ? '유아반' : '영아반'; return qq ? '<p style="color:var(--muted)">찾는 프로그램이 없습니다. 이름을 다시 확인하거나 검색을 지워 주세요.</p>' : age !== 'all' && area !== 'all' ? `<div class="empty-res" style="padding:22px;border:1px dashed #D5DCE7;border-radius:16px;text-align:center;color:var(--muted)"><p style="margin:0 0 12px">${lb(age)}에는 ${esc(area)} 프로그램이 없어요.</p><button type="button" class="btn btn-line btn-sm" data-age-go="${other}">${lb(other)}으로 보기</button> <button type="button" class="btn btn-navy btn-sm" data-age-go="all">전체 보기</button></div>` : '<p style="color:var(--muted)">해당하는 프로그램이 없습니다.</p>'; })();
     $$('#ageSeg button').forEach(b => b.classList.toggle('on', b.dataset.age === age));
     $$('button', areaBtns).forEach(b => b.classList.toggle('on', b.dataset.area === area));
   };
-  $('#ageSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { age = b.dataset.age; if (age === 'all') area = 'all'; render(); } });
-  areaBtns.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { area = area === b.dataset.area ? 'all' : b.dataset.area; render(); /* 2026-12-04 대표님 요청: 영역을 누르면 그 과목 프로그램 목록으로 바로 이동 (PC·태블릿·휴대폰) */ if (area !== 'all') { const t = $('#count') || cards; const hd = document.querySelector('header.top, header'); const off = (hd && getComputedStyle(hd).position !== 'static' ? hd.getBoundingClientRect().height : 0) + 14; requestAnimationFrame(() => window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - off), behavior: 'smooth' })); } } });
+  /* 2026-12-08 대표님 요청: 연령·영역을 누르거나 검색해도 화면은 제자리, 아래 목록만 바뀜 */
+  const keep = (el, fn) => { const y0 = el.getBoundingClientRect().top; cards.style.minHeight = ''; fn(); const dy = el.getBoundingClientRect().top - y0; if (dy) { const tgt = window.scrollY + dy, need = tgt + window.innerHeight - document.documentElement.scrollHeight; if (need > 0) cards.style.minHeight = (cards.offsetHeight + need) + 'px'; window.scrollTo({ top: tgt, behavior: 'instant' }); } };
+  $('#ageSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) keep(b, () => { age = b.dataset.age; if (age === 'all') area = 'all'; render(); }); });
+  areaBtns.addEventListener('click', e => { const b = e.target.closest('button'); if (b) keep(b, () => { area = area === b.dataset.area ? 'all' : b.dataset.area; render(); }); });
+  const pQ = $('#pQ'); if (pQ) { pQ.addEventListener('input', () => keep(pQ, render)); pQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pQ.blur(); } }); }
   // 2026-11-29 교육 프로그램 첫 화면 그림(영역 이름·그림)을 누르면 그 영역 프로그램만 보이게 연동
   const pArt = $('.phero-art');
   if (pArt) {
     pArt.insertAdjacentHTML('beforeend', HERO_HOTS.map(([n, l, t, w, h]) => `<a class="hero-hotspot" href="programs.html?area=${encodeURIComponent(n)}#list" data-area="${n}" aria-label="${n} 프로그램 보기" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></a>`).join(''));
     pArt.addEventListener('click', e => { const a = e.target.closest('[data-area]'); if (!a) return; e.preventDefault(); area = areaOf(a.dataset.area); render(); const L = $('#list'); if (L) L.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
-  document.addEventListener('click', e => { if (e.target.id === 'clr') { e.preventDefault(); area = 'all'; render(); } const g = e.target.closest && e.target.closest('[data-age-go]'); if (g) { e.preventDefault(); age = g.dataset.ageGo; if (age === 'all') area = 'all'; render(); } });
+  document.addEventListener('click', e => { if (e.target.id === 'clr') { e.preventDefault(); keep(areaBtns, () => { area = 'all'; render(); }); } if (e.target.id === 'qclr') { e.preventDefault(); keep(areaBtns, () => { $('#pQ').value = ''; render(); }); } const g = e.target.closest && e.target.closest('[data-age-go]'); if (g) { e.preventDefault(); keep(areaBtns, () => { age = g.dataset.ageGo; if (age === 'all') area = 'all'; render(); }); } });
   const guide = document.createElement('dialog');
   guide.className = 'program-guide';
   guide.id = 'selup-guide';
