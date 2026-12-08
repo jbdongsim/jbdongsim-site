@@ -153,9 +153,9 @@
       if (mm) { var x = mm.querySelector('.mm-x'); if (x) x.click(); }
     });
 
-    /* 3) 교육 프로그램: 휴대폰에서 영역을 누르면 결과로 이동 */
+    /* 3) 2026-12-08 대표님 요청으로 해제: 영역을 눌러도 화면은 제자리 (site.js keep 처리) */
     var areaBtns = document.getElementById('areaBtns');
-    if (areaBtns) areaBtns.addEventListener('click', function (e) {
+    if (false && areaBtns) areaBtns.addEventListener('click', function (e) {
       if (!e.target.closest('button') || window.innerWidth > 760) return;
       setTimeout(function () { var c = document.getElementById('count'); if (!c) return; var y = c.getBoundingClientRect().top + window.scrollY - 86; window.scrollTo({ top: y, behavior: 'smooth' }); }, 60);
     });

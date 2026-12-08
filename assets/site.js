@@ -126,7 +126,7 @@ if (cards) {
   /* 2026-12-08 대표님 요청: 연령·영역을 누르거나 검색해도 화면은 제자리, 아래 목록만 바뀜 */
   const keep = (el, fn) => { const y0 = el.getBoundingClientRect().top; cards.style.minHeight = ''; fn(); const dy = el.getBoundingClientRect().top - y0; if (dy) { const tgt = window.scrollY + dy, need = tgt + window.innerHeight - document.documentElement.scrollHeight; if (need > 0) cards.style.minHeight = (cards.offsetHeight + need) + 'px'; window.scrollTo({ top: tgt, behavior: 'instant' }); } };
   $('#ageSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) keep(b, () => { age = b.dataset.age; if (age === 'all') area = 'all'; render(); }); });
-  areaBtns.addEventListener('click', e => { const b = e.target.closest('button'); if (b) keep(b, () => { area = area === b.dataset.area ? 'all' : b.dataset.area; render(); }); });
+  areaBtns.addEventListener('click', e => { const b = e.target.closest('button'); if (b) e.stopImmediatePropagation(); if (b) keep(b, () => { area = area === b.dataset.area ? 'all' : b.dataset.area; render(); }); });
   const pQ = $('#pQ'); if (pQ) { pQ.addEventListener('input', () => keep(pQ, render)); pQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pQ.blur(); } }); }
   // 2026-11-29 교육 프로그램 첫 화면 그림(영역 이름·그림)을 누르면 그 영역 프로그램만 보이게 연동
   const pArt = $('.phero-art');

@@ -8,7 +8,7 @@
 (function () { try { var B = document.createElement('script'); B.src = '/assets/brand-bgm.js?v=12'; B.defer = true; document.head.appendChild(B); } catch (e) {} })();
 /* 홈 화면에 추가(앱처럼 바로 열기) 안내 2026-12-02 */
 (function () { try { var A = document.createElement('script'); A.src = '/assets/a2hs.js?v=2'; A.defer = true; document.head.appendChild(A); } catch (e) {} })();
-(function () { try { var U = document.createElement('script'); U.src = '/assets/ui.js?v=15'; document.head.appendChild(U); } catch (e) {} })();
+(function () { try { var U = document.createElement('script'); U.src = '/assets/ui.js?v=16'; document.head.appendChild(U); } catch (e) {} })();
 (function () { try { var L = document.createElement('script'); L.src = '/assets/logo.js?v=6'; L.async = true; document.head.appendChild(L); } catch (e) {} })();
 (function () {
   var NAVER_WA = '8c47d739786a28';
