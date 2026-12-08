@@ -886,21 +886,11 @@ nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-
 .top nav.main>a[data-p="about"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M10%2013.2a3.2%203.2%200%200%201%203.2-3.2h17.6a3.2%203.2%200%200%201%203.2%203.2v11.6a3.2%203.2%200%200%201-3.2%203.2H19.6l-5.4%205.2V28h-1a3.2%203.2%200%200%201-3.2-3.2z%22%20fill%3D%22%231B2B4B%22%2F%3E%3Cpath%20d%3D%22M22%2023.8l-4.3-4.2a2.6%202.6%200%200%201%203.7-3.6l.6.6.6-.6a2.6%202.6%200%200%201%203.7%203.6z%22%20fill%3D%22%23FF6B4A%22%2F%3E%3C%2Fsvg%3E")}
 .top nav.main>a[data-p="parents"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M22%209.5L36%2021h-3.5v11.8a1.7%201.7%200%200%201-1.7%201.7H13.2a1.7%201.7%200%200%201-1.7-1.7V21H8z%22%20fill%3D%22%23FF6B4A%22%2F%3E%3Cpath%20d%3D%22M22%209.5L36%2021h-3.6L22%2012.6%2011.6%2021H8z%22%20fill%3D%22%231B2B4B%22%2F%3E%3Cpath%20d%3D%22M22%2030.2l-4-3.9a2.4%202.4%200%200%201%203.4-3.4l.6.6.6-.6a2.4%202.4%200%200%201%203.4%203.4z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E")}
 }
-/* 2026-12-08 대표님 요청: 메뉴 글자 크기·진하기·아이콘을 동심키즈와 같게 (17px·600·#1F2022·아이콘 44px). 메뉴는 동심키즈처럼 로고 아래 줄 가운데 */
-@media (min-width:1081px){
-html{scroll-padding-top:170px}#morning-books{scroll-margin-top:170px}
-header.top .wrap{flex-wrap:wrap;height:auto;row-gap:0;padding-top:18px;padding-bottom:5px} /* 12-08 방문자 숫자가 위에서 잘려 살짝 내림 */
-header.top .wrap>.brand{order:1;height:70px}
-header.top .wrap>.btn{order:2;margin-left:auto}
-.top .wrap>nav.main{order:3;flex:0 0 100%;justify-content:center;margin:0!important;padding:0 0 3px;gap:14px!important}
-.top nav.main>a{color:#1F2022;font-size:17px!important;font-weight:600;gap:8px!important;height:56px!important;min-height:56px!important;padding-left:12px!important;padding-right:14px!important}
-.top nav.main>a.on{color:#fff}
-.top nav.main>a::before{width:44px!important;height:44px!important;border-radius:15px!important}
-.top nav.main>a.support-nav-link small{left:64px!important;right:14px!important;top:calc(50% + 12px)!important;font-size:10.5px}
-}
-@media (min-width:1081px) and (max-width:1239px){
-.top .wrap>nav.main{gap:4px!important}
-.top nav.main>a{font-size:16px!important;padding-left:7px!important;padding-right:9px!important;gap:7px!important}
-.top nav.main>a::before{width:40px!important;height:40px!important;border-radius:14px!important}
-.top nav.main>a.support-nav-link small{left:54px!important;right:9px!important}
-}
+/* 2026-12-08 대표님 요청: 메뉴는 로고와 한 줄(2줄 배치 취소). 글자는 동심키즈처럼 진하게(#1F2022·600), 크기는 화면 폭에 맞춰 최대한 크게(넓은 화면은 동심키즈와 같은 17px·아이콘 44px) */
+@media (min-width:1081px){.top nav.main>a{color:#1F2022;font-weight:600}.top nav.main>a.on{color:#fff}header.top .wrap{gap:14px}}
+@media (min-width:1081px) and (max-width:1129px){.top .wrap>nav.main{gap:0px!important}.top nav.main>a{font-size:13.5px!important;gap:5px!important;padding-left:4px!important;padding-right:4px!important}.top nav.main>a::before{width:28px!important;height:28px!important;border-radius:10px!important}.top nav.main>a.support-nav-link small{left:37px!important;right:4px!important}}
+@media (min-width:1130px) and (max-width:1239px){.top .wrap>nav.main{gap:0px!important}.top nav.main>a{font-size:14.5px!important;gap:6px!important;padding-left:5px!important;padding-right:5px!important}.top nav.main>a::before{width:32px!important;height:32px!important;border-radius:11px!important}.top nav.main>a.support-nav-link small{left:43px!important;right:5px!important}}
+@media (min-width:1240px) and (max-width:1449px){.top .wrap>nav.main{gap:0px!important}.top nav.main>a{font-size:15.5px!important;gap:7px!important;padding-left:6px!important;padding-right:6px!important}.top nav.main>a::before{width:36px!important;height:36px!important;border-radius:12px!important}.top nav.main>a.support-nav-link small{left:49px!important;right:6px!important}}
+@media (min-width:1450px) and (max-width:1679px){.top .wrap>nav.main{gap:2px!important}.top nav.main>a{font-size:16px!important;gap:8px!important;padding-left:6px!important;padding-right:6px!important}.top nav.main>a::before{width:40px!important;height:40px!important;border-radius:14px!important}.top nav.main>a.support-nav-link small{left:54px!important;right:6px!important}}
+@media (min-width:1680px){.top .wrap>nav.main{gap:6px!important}.top nav.main>a{font-size:17px!important;gap:8px!important;padding-left:8px!important;padding-right:8px!important}.top nav.main>a::before{width:44px!important;height:44px!important;border-radius:15px!important}.top nav.main>a.support-nav-link small{left:60px!important;right:8px!important}}
+@media (min-width:1081px){header.top .wrap{height:92px;padding-top:8px;box-sizing:border-box}} /* 12-08 방문자 숫자가 위에서 잘리지 않게 살짝 내림 */
