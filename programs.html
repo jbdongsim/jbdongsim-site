@@ -122,6 +122,7 @@
 }
 </style>
 <style>/* 2026-12-07 대표님 요청: 첫 화면 사진 위 영역 이름표 글씨 숨김 (누르면 해당 영역으로 이동하는 기능은 그대로) */.phero-art .pin{color:transparent!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important;text-shadow:none!important;min-width:96px;min-height:86px}</style>
+<style>/* 2026-12-08 프로그램 검색 */.p-searchbox{display:flex;justify-content:center;margin-top:16px}.p-search{width:min(100%,520px);box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:999px;padding:12px 20px 12px 44px;font:inherit;font-size:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 16px center no-repeat;outline:none}.p-search:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,35,75,.12)}</style>
 </head>
 <body data-page="programs">
 <a class="sr" href="#main">본문 바로가기</a>
@@ -163,6 +164,7 @@
 <section class="first" id="list" style="padding-bottom:88px"><div class="wrap">
   <div class="center"><div class="eyebrow" style="color:var(--coral)">PROGRAM 2027</div><h2 style="margin-top:8px">연령과 영역으로 골라 보세요</h2><p class="lead">누르면 해당 프로그램만 모아 보여 드립니다. 영역을 한 번 더 누르면 해제됩니다.</p></div>
   <div class="filters"><div class="seg" id="ageSeg"><button class="on" data-age="all">전체</button><button data-age="영아">영아반</button><button data-age="유아">유아반</button></div></div>
+  <div class="p-searchbox"><input type="search" class="p-search" id="pQ" placeholder="프로그램 이름 검색 (예: 셀업, 점핑, 과학)" aria-label="프로그램 이름 검색" autocomplete="off"></div>
   <div class="areas" id="areaBtns"></div>
   <div class="count" id="count"></div>
   <div class="cards" id="cards"></div>
@@ -217,7 +219,7 @@
   <a data-p='parents' href='/parents'><i><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg></i>학부모</a>
 </nav>
 <script src="assets/media-modal.js?v=40"></script>
-<script src="assets/site.js?v=area34"></script>
+<script src="assets/site.js?v=area35"></script>
 <script src="assets/plans.js?v=30" defer></script>
 <script src="assets/visits.js" defer></script>
 <script src="/assets/stats.js" defer></script>
