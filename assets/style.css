@@ -889,10 +889,10 @@ nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-
 /* 2026-12-08 대표님 요청: 메뉴 글자 크기·진하기·아이콘을 동심키즈와 같게 (17px·600·#1F2022·아이콘 44px). 메뉴는 동심키즈처럼 로고 아래 줄 가운데 */
 @media (min-width:1081px){
 html{scroll-padding-top:170px}#morning-books{scroll-margin-top:170px}
-header.top .wrap{flex-wrap:wrap;height:auto;row-gap:0;padding-top:6px;padding-bottom:6px}
+header.top .wrap{flex-wrap:wrap;height:auto;row-gap:0;padding-top:18px;padding-bottom:5px} /* 12-08 방문자 숫자가 위에서 잘려 살짝 내림 */
 header.top .wrap>.brand{order:1;height:70px}
 header.top .wrap>.btn{order:2;margin-left:auto}
-.top .wrap>nav.main{order:3;flex:0 0 100%;justify-content:center;margin:0!important;padding:2px 0 4px;gap:14px!important}
+.top .wrap>nav.main{order:3;flex:0 0 100%;justify-content:center;margin:0!important;padding:0 0 3px;gap:14px!important}
 .top nav.main>a{color:#1F2022;font-size:17px!important;font-weight:600;gap:8px!important;height:56px!important;min-height:56px!important;padding-left:12px!important;padding-right:14px!important}
 .top nav.main>a.on{color:#fff}
 .top nav.main>a::before{width:44px!important;height:44px!important;border-radius:15px!important}
