@@ -893,3 +893,5 @@ nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-
 @media (min-width:1240px) and (max-width:1449px){.top .wrap>nav.main{gap:1px!important}.top nav.main>a{font-size:13.5px!important;gap:6px!important;padding-left:5px!important;padding-right:5px!important}.top nav.main>a::before{width:32px!important;height:32px!important;border-radius:11px!important}.top nav.main>a.support-nav-link small{left:43px!important;right:5px!important}}
 @media (min-width:1450px){.top .wrap>nav.main{gap:4px!important}.top nav.main>a{font-size:14px!important;gap:6px!important;padding-left:6px!important;padding-right:6px!important}.top nav.main>a::before{width:34px!important;height:34px!important;border-radius:12px!important}.top nav.main>a.support-nav-link small{left:46px!important;right:6px!important}}
 @media (min-width:1081px){header.top .wrap{height:92px;padding-top:8px;box-sizing:border-box}} /* 12-08 방문자 숫자가 위에서 잘리지 않게 살짝 내림 */
+/* 2026-12-08 대표님 요청: 태블릿에서 첫 화면(모든 스킨) 글이 왼쪽에 붙어 보여 안쪽으로 살짝 이동 */
+@media (min-width:601px) and (max-width:1180px){.hero .wrap,.phero .wrap{padding-left:56px;padding-right:56px}}
