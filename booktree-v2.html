@@ -223,6 +223,12 @@ nav.bottom button[aria-current=page]::after{content:"";position:absolute;bottom:
  .rp-hd,.bar .tr i,.quote,.cv,.tag,.play,.pcard::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .obs{border:0}
 }
+.fbbtn{border:0;background:var(--gold);color:#fff;font-weight:800;font-size:13px;border-radius:12px;padding:0 13px;height:40px;margin-right:6px}
+.wm{max-width:860px;margin:26px auto 0;padding:14px 16px 0;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fq{margin-bottom:18px}.fq>b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
+.fq textarea{width:100%;border:1px solid var(--line2);border-radius:12px;padding:11px 13px;min-height:84px;resize:vertical}
+.fq input{width:100%;border:1px solid var(--line2);border-radius:12px;padding:11px 13px;min-height:46px}
+@media print{.wm{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -231,6 +237,7 @@ nav.bottom button[aria-current=page]::after{content:"";position:absolute;bottom:
  <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#16223F"/><path d="M17 27V15" stroke="#E9D7AE" stroke-width="2.2" stroke-linecap="round"/><path d="M17 17c-5 0-7.5-3-7.5-7 4.6 0 7.5 2.6 7.5 7z" fill="#5FA57B"/><path d="M17 19.5c4.4 0 7-2.6 7-6.4-4.2 0-7 2.3-7 6.4z" fill="#E9D7AE"/></svg>
  <div><h1>영근 책나무<span class="pill">시연판</span></h1><small id="orgName">우리 원</small></div>
  <div class="sp"></div>
+ <button class="fbbtn" data-act="openFb">의견 보내기</button>
  <button class="iconbtn" id="btnSettings" aria-label="설정 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -309,6 +316,7 @@ nav.bottom button[aria-current=page]::after{content:"";position:absolute;bottom:
   <div id="homeList"></div>
  </section>
 </main>
+<p class="wm">ⓒ 중부산동심 · 영근 책나무 시연판입니다. 무단 복제·배포를 금합니다.<br>예시 데이터로만 둘러봐 주세요. 실제 원아 이름·사진은 넣지 마세요.</p>
 
 <nav class="bottom" aria-label="메뉴">
  <button data-tab="lend" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 9v6M11 9v6M14 9v6M17 9v6"/></svg>대여·반납</button>
@@ -380,6 +388,22 @@ nav.bottom button[aria-current=page]::after{content:"";position:absolute;bottom:
    <div class="grid2"><button class="btn ghost sm" data-act="sample">예시 데이터 넣기</button><button class="btn ghost sm" data-act="export">기록 내려받기</button></div>
    <button class="btn danger sm block" style="margin-top:8px" data-act="wipe">모든 기록 지우기</button>
   </div>
+ </div>
+</div>
+
+<div class="sheet" id="fbSheet" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+ <div class="box"><div class="grab"></div>
+  <div class="hd"><h3 id="fbTitle">의견 보내기</h3><button class="x" data-act="closeFb" aria-label="닫기">×</button></div>
+  <p class="lead" style="margin-bottom:16px">1분이면 됩니다. 고른 내용은 노영근 대표 휴대폰으로 문자가 갑니다.</p>
+  <div class="fq"><b>1. 선생님이 바로 쓸 수 있을까요?</b><div class="chips" data-fq="쉬움"><button class="chip" aria-pressed="false">바로 가능</button><button class="chip" aria-pressed="false">설명 조금 필요</button><button class="chip" aria-pressed="false">어려움</button></div></div>
+  <div class="fq"><b>2. 학부모가 성장 리포트를 받으면?</b><div class="chips" data-fq="리포트"><button class="chip" aria-pressed="false">아주 좋아할 것</button><button class="chip" aria-pressed="false">보통</button><button class="chip" aria-pressed="false">관심 적을 것</button></div></div>
+  <div class="fq"><b>3. 한 달에 얼마면 쓰시겠어요? (원 전체 기준)</b><div class="chips" data-fq="월 비용"><button class="chip" aria-pressed="false">무료여야</button><button class="chip" aria-pressed="false">1만원 이하</button><button class="chip" aria-pressed="false">1~3만원</button><button class="chip" aria-pressed="false">3~5만원</button><button class="chip" aria-pressed="false">5만원 이상</button></div></div>
+  <div class="fq"><b>4. 가장 마음에 든 기능 (여러 개 가능)</b><div class="chips" data-fq="좋은 기능" data-multi="1"><button class="chip" aria-pressed="false">대여·반납</button><button class="chip" aria-pressed="false">바코드 책 등록</button><button class="chip" aria-pressed="false">성장 리포트</button><button class="chip" aria-pressed="false">가정 연계</button><button class="chip" aria-pressed="false">도서 카드</button></div></div>
+  <div class="fq"><b>5. 4주 무료 체험(한 반) 해 보실 생각이 있나요?</b><div class="chips" data-fq="체험 의향"><button class="chip" aria-pressed="false">해 보고 싶다</button><button class="chip" aria-pressed="false">고민해 보겠다</button><button class="chip" aria-pressed="false">아니다</button></div></div>
+  <div class="fq"><b>6. 불편하거나 빠진 점, 바라는 점</b><textarea id="fbText" placeholder="예: 전집은 바코드가 없어요 / 반별 통계가 있으면 좋겠어요"></textarea></div>
+  <div class="fq"><b>성함 · 원 이름 (선택)</b><input id="fbWho" placeholder="예: 김OO / 해님유치원" autocomplete="off"></div>
+  <a class="btn gold block" id="fbSms" href="#">문자로 보내기</a>
+  <button class="btn ghost block" style="margin-top:8px" data-act="fbCopy">내용 복사 (카톡에 붙여넣기)</button>
  </div>
 </div>
 
@@ -692,6 +716,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  const a=t.dataset.act;
  if(t.dataset.tab){showTab(t.dataset.tab);return}
+ const fq=t.closest('[data-fq]');if(fq){if(fq.dataset.multi)t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');else fq.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===t));return}
  if(t.dataset.ret){openReturn(t.dataset.ret);return}
  if(t.dataset.rf){retFace=t.dataset.rf;$$('#retFaces .face').forEach(f=>f.setAttribute('aria-pressed',f===t));return}
  if(t.dataset.tp){bf.topic=t.dataset.tp;bfTopics();setBfCover();$('#bfTopicErr').hidden=true;$('#bfTopic').classList.remove('need');return}
@@ -717,6 +742,9 @@ document.addEventListener('click',e=>{
   case 'manualLend':{const k=$('#mKid').value,bid=$('#mBook').value;if(!k||!bid){toast('아이와 책을 골라 주세요.');break}S.loans.push({id:uid('L'),bookId:bid,kidId:k,out:Date.now(),in:null,talk:'',face:'',home:null});save();toast(`『${bookById(bid).title}』 대여 완료`);render();break}
   case 'addKid':{const n=$('#kName').value.trim(),c=$('#kCls').value;if(!n){toast('이름을 적어 주세요.');$('#kName').focus();break}let code;do{code='DSK:'+Math.random().toString(36).slice(2,7).toUpperCase()}while(S.kids.some(k=>k.code===code));S.kids.push({id:uid('K'),name:n,cls:c,code});save();$('#kName').value='';toast(`${n} 원아를 추가했어요`);render();break}
   case 'printCards':printCards();break;
+  case 'openFb':openSheet('#fbSheet');break;
+  case 'closeFb':closeSheet('#fbSheet');break;
+  case 'fbCopy':{const t=fbText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사했어요. 카톡 창에 붙여 넣어 주세요.')).catch(()=>{prompt('아래 내용을 길게 눌러 복사해 주세요.',t)});break}
   case 'printReport':printReport();break;
   case 'closeSet':closeSheet('#setSheet');break;
   case 'saveSet':S.org=$('#sOrg').value.trim()||'우리 원';S.classes=$('#sCls').value.split(',').map(s=>s.trim()).filter(Boolean);if(!S.classes.length)S.classes=['햇살반'];S.settings.nl=$('#sNl').value.trim();S.settings.kakao=$('#sKakao').value.trim();save();closeSheet('#setSheet');toast('저장했어요');render();break;
@@ -733,7 +761,9 @@ $('#bfPhoto').addEventListener('change',async e=>{const f=e.target.files[0];if(!
 $('#manualCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('[data-act="manualCode"]').click()}});
 $$('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s){if(s.id==='scanSheet')closeScanner();else closeSheet('#'+s.id)}}));
 window.addEventListener('afterprint',()=>{$('#printArea').innerHTML=''});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scanSheet').classList.contains('on'))closeScanner();['#bookSheet','#retSheet','#setSheet'].forEach(closeSheet)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scanSheet').classList.contains('on'))closeScanner();['#bookSheet','#retSheet','#setSheet','#fbSheet'].forEach(closeSheet)}});
+function fbText(){const L=['[영근 책나무 시연판 의견]'];$('#fbSheet [data-fq]').forEach(g=>{const v=[...g.querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent).join(', ');L.push(g.dataset.fq+': '+(v||'-'))});const tx=$('#fbText').value.trim(),w=$('#fbWho').value.trim();if(tx)L.push('의견: '+tx);if(w)L.push('보낸 분: '+w);return L.join('\n')}
+$('#fbSms').addEventListener('click',e=>{e.preventDefault();location.href='sms:01037522699'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(fbText())});
 render();
 </script>
 </body>
