@@ -167,6 +167,17 @@ img.cv{object-fit:cover;background:#eee}
 .scanmsg.warn{background:var(--butter);color:var(--warn)}
 .sess{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .faces{display:flex;gap:8px}
+.talkrow{display:flex;gap:8px;align-items:stretch}.talkrow input{flex:1;min-width:0}
+.mic{flex:none;border:1.5px solid var(--green);background:var(--card);color:var(--green);border-radius:14px;padding:0 12px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:4px;white-space:nowrap;font-family:var(--sans)}
+.mic.on{background:#F4DCE0;border-color:#C76B7E;color:#94435A;animation:micp 1s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 6px rgba(199,107,126,.18)}}
+.artrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.artprev img{width:84px;height:63px;object-fit:cover;border-radius:8px;display:block;box-shadow:0 3px 8px rgba(47,58,74,.15)}
+.arts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.arts figure{margin:0;background:#fff;border-radius:12px;padding:8px;box-shadow:0 2px 10px rgba(47,58,74,.08)}
+.arts img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+.arts figcaption{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.quote .qart{display:block;width:120px;border-radius:8px;margin-top:8px}
 .face{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;font-weight:600}
 .face svg{width:42px;height:42px}
 .face[aria-pressed=true]{border-color:var(--green);background:var(--sage)}
@@ -391,7 +402,8 @@ nav.bottom button[aria-current=page]::after{content:"";position:absolute;bottom:
  <div class="box"><div class="grab"></div>
   <div class="hd"><h3 id="retTitle">반납</h3><button class="x" data-act="closeRet" aria-label="닫기">×</button></div>
   <div class="row" style="gap:16px;align-items:center;flex-wrap:nowrap" id="retInfo"></div>
-  <label class="field" style="margin-top:18px"><span>아이가 한 말 (선택, 한 줄)</span><input id="retTalk" placeholder="예: 나도 구름빵 먹고 날고 싶어!" autocomplete="off"></label>
+  <div class="field" style="margin-top:18px"><span>아이가 한 말 (선택, 한 줄)</span><div class="talkrow"><input id="retTalk" placeholder="예: 나도 구름빵 먹고 날고 싶어!" autocomplete="off" aria-label="아이가 한 말"><button type="button" class="mic" data-mic="retTalk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>말로 적기</button></div></div>
+  <div class="field"><span>아이 그림 (선택)</span><div class="artrow"><div class="artprev" id="retArtPrev"></div><label class="btn ghost sm" style="cursor:pointer">그림 사진 찍기<input type="file" accept="image/*" capture="environment" id="retArt" hidden></label></div><p class="hint">얼굴이 나오지 않게 그림만 찍어 주세요.</p></div>
   <div class="field"><span>책이 어땠니? (아이가 고르기)</span><div class="faces" id="retFaces"></div></div>
   <button class="btn block" data-act="doReturn">반납하기</button>
  </div>
@@ -544,7 +556,8 @@ function reportData(k,per){
  const talks=[];loans.forEach(l=>{const bk=bookById(l.bookId)||{title:''};if(l.talk)talks.push({text:l.talk,book:bk.title,at:l.in||l.out,who:'원에서'});if(l.home&&l.home.note)talks.push({text:l.home.note,book:bk.title,at:l.home.at,who:'집에서'})});
  const homeN=loans.filter(l=>l.home).length;
  const liked=[...new Map(loans.filter(l=>l.face==='good'||(l.home&&l.home.face==='good')).map(l=>bookById(l.bookId)).filter(Boolean).map(b=>[b.title,b])).values()];
- return {loans,tc,tops,talks,homeN,liked};
+ const arts=[];loans.forEach(l=>{const bk=bookById(l.bookId)||{title:''};if(l.art)arts.push({src:l.art,book:bk.title,at:l.in||l.out,who:'원에서'});if(l.home&&l.home.art)arts.push({src:l.home.art,book:bk.title,at:l.home.at,who:'집에서'})});
+ return {loans,tc,tops,talks,homeN,liked,arts};
 }
 function autoObs(k,d){
  const nm=nick(k.name);
@@ -554,6 +567,7 @@ function autoObs(k,d){
  s+=d.tops.length>=3?` ${d.tops.length}가지 분야의 책을 고루 만나며 관심의 폭을 넓혀 가고 있습니다.`:` 다음에는 다른 분야의 책도 함께 권하면 관심을 더 넓힐 수 있겠습니다.`;
  const own=d.talks.filter(t=>t.who==='원에서');
  if(own.length)s+=` 책을 읽은 뒤 "${own[own.length-1].text}"처럼 자기 생각을 말로 표현하여 의사소통 영역의 '듣기와 말하기' 경험이 잘 나타났습니다.`;
+ if(d.arts&&d.arts.length)s+=` 읽은 책의 장면을 그림으로 ${d.arts.length}번 표현하여 예술경험 영역의 '창의적으로 표현하기'와도 이어졌습니다.`;
  if(d.homeN)s+=` 가정에서도 ${d.homeN}번 함께 읽은 기록을 남겨 주셔서 원과 가정의 책 읽기가 자연스럽게 이어지고 있습니다.`;
  return s;
 }
@@ -587,6 +601,7 @@ function renderReport(){
   <div class="rp-kpi"><div><b>${d.loans.length}</b><span>읽은 책</span></div><div><b>${d.tops.length}</b><span>만난 분야</span></div><div><b>${d.talks.filter(t=>t.who==='원에서').length}</b><span>아이의 말</span></div><div><b>${d.homeN}</b><span>가정 기록</span></div></div>
   <div class="rp-sec"><h4>책나무가 자랐어요</h4><div class="rp-two"><div>${treeSvg(d.loans)}</div><div>${bars}</div></div></div>
   <div class="rp-sec"><h4>책을 읽고 이렇게 말했어요</h4>${talks.length?`<div class="quotes">${talks.map(t=>`<div class="quote ${t.who==='집에서'?'home':''}">${esc(t.text)}<small>『${esc(t.book)}』 · ${md(t.at)} · ${t.who==='집에서'?'집에서, 부모님 기록':'원에서'}</small></div>`).join('')}</div>`:'<p class="small muted">반납할 때 아이가 한 말을 한 줄 남기면 여기에 모입니다.</p>'}</div>
+  ${d.arts.length?`<div class="rp-sec"><h4>책을 읽고 그렸어요</h4><div class="arts">${d.arts.slice(-4).reverse().map(a=>`<figure><img src="${a.src}" alt="『${esc(a.book)}』을 읽고 그린 그림"><figcaption>『${esc(a.book)}』 · ${md(a.at)} · ${a.who}</figcaption></figure>`).join('')}</div></div>`:`<p class="hint noprint">반납할 때 아이 그림을 찍으면 여기에 "책을 읽고 그렸어요"로 모입니다.</p>`}
   ${d.liked.length?`<div class="rp-sec"><h4>"좋아요"를 고른 책</h4><div class="liked">${d.liked.map(b=>cover(b)).join('')}</div></div>`:''}
   <div class="rp-sec"><h4>선생님 관찰 · 누리과정 연계</h4><div class="obs" contenteditable="true" id="obsText" aria-label="선생님 관찰 글, 눌러서 고칠 수 있음">${esc(obs)}</div><p class="hint noprint">시연판은 기록을 바탕으로 정해진 문장틀로 씁니다. 실제 서비스에서는 AI가 아이 말과 기록을 읽고 더 자연스럽게 써 드립니다. 글을 눌러 고치면 저장됩니다.</p></div>
   <div class="rp-sec"><h4>다음에 만나 볼 책 · 우리 원 책장에서</h4>${recs.length?`<div class="recs">${recs.map(r=>`<div class="rc">${cover(r.b)}${esc(r.b.title)}<span class="why">${r.why}</span></div>`).join('')}</div>`:'<p class="small muted">원에 있는 책을 거의 다 읽었어요. 새 책을 들여 주세요.</p>'}</div>
@@ -606,7 +621,7 @@ function renderHome(){
  if(!ls.length){$('#homeList').innerHTML=`<div class="card empty">${esc(josa(nick(k.name),'은는'))} 아직 빌린 책이 없습니다.</div>`;return}
  $('#homeList').innerHTML=ls.map(l=>{const bk=bookById(l.bookId)||{title:'',topic:''},T=TOPICS[bk.topic]||TOPICS.words;return `<div class="card"><div class="row" style="gap:14px;align-items:flex-start;flex-wrap:nowrap">${cover(bk)}<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:16px">${esc(bk.title)}</div><div class="small muted" style="margin:3px 0 6px">${md(l.out)} 빌림 · ${l.in?'원에 반납했어요':'지금 집에 있어요'}</div>${tag(bk.topic)}</div></div>
  <div class="qbox"><b>함께 이야기해 보세요</b>${T.q.map(esc).join('<br>')}</div>
- ${l.home?`<div class="quote home">${esc(l.home.note)}<small>${md(l.home.at)} 보낸 기록 · ${FACES[l.home.face]||''}</small></div>`:`<label class="field"><span>아이가 한 말이나 함께 한 일 (한 줄)</span><input data-hnote="${l.id}" placeholder="예: 구름 모양 찾기 놀이를 했어요" autocomplete="off"></label><div class="faces" data-hface="${l.id}">${Object.entries(FACES).map(([f,n])=>`<button class="face" aria-pressed="false" data-f="${f}">${faceSvg(f)}${n}</button>`).join('')}</div><button class="btn block" style="margin-top:12px" data-hsave="${l.id}">선생님께 보내기</button>`}</div>`}).join('');
+ ${l.home?`<div class="quote home">${esc(l.home.note)}${l.home.art?`<img class="qart" src="${l.home.art}" alt="아이 그림">`:''}<small>${md(l.home.at)} 보낸 기록 · ${FACES[l.home.face]||''}</small></div>`:`<div class="field"><span>아이가 한 말이나 함께 한 일 (한 줄)</span><div class="talkrow"><input data-hnote="${l.id}" placeholder="예: 구름 모양 찾기 놀이를 했어요" autocomplete="off" aria-label="아이가 한 말이나 함께 한 일"><button type="button" class="mic" data-mic="hnote:${l.id}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>말로 적기</button></div></div><div class="artrow" style="margin-bottom:12px"><div class="artprev" data-hartprev="${l.id}"></div><label class="btn ghost sm" style="cursor:pointer">아이 그림 사진 보내기<input type="file" accept="image/*" data-hart="${l.id}" hidden></label></div><div class="faces" data-hface="${l.id}">${Object.entries(FACES).map(([f,n])=>`<button class="face" aria-pressed="false" data-f="${f}">${faceSvg(f)}${n}</button>`).join('')}</div><button class="btn block" style="margin-top:12px" data-hsave="${l.id}">선생님께 보내기</button>`}</div>`}).join('');
 }
 
 /* 스캐너 */
@@ -652,10 +667,10 @@ function handleCode(raw){
 
 /* 반납 */
 let retId=null,retFace='';
-function openReturn(id){const l=S.loans.find(x=>x.id===id);if(!l)return;retId=id;retFace='';const bk=bookById(l.bookId)||{title:''},k=kidById(l.kidId)||{name:''};
+function openReturn(id){const l=S.loans.find(x=>x.id===id);if(!l)return;retId=id;retFace='';retArt='';$('#retArtPrev').innerHTML='';const bk=bookById(l.bookId)||{title:''},k=kidById(l.kidId)||{name:''};
  $('#retInfo').innerHTML=`${cover(bk,'lg')}<div style="min-width:0"><div style="font-weight:800;font-size:18px;line-height:1.35">${esc(bk.title)}</div><div class="muted small" style="margin:5px 0 8px">${esc(k.cls||'')} ${esc(k.name)} · ${md(l.out)} 대여</div>${tag(bk.topic)}</div>`;
  $('#retTalk').value='';$('#retFaces').innerHTML=Object.entries(FACES).map(([f,n])=>`<button class="face" aria-pressed="false" data-rf="${f}">${faceSvg(f)}${n}</button>`).join('');openSheet('#retSheet')}
-function doReturn(){const l=S.loans.find(x=>x.id===retId);if(!l)return;l.in=Date.now();l.talk=$('#retTalk').value.trim();l.face=retFace;save();closeSheet('#retSheet');toast(`『${(bookById(l.bookId)||{}).title}』 반납 완료`);render()}
+function doReturn(){const l=S.loans.find(x=>x.id===retId);if(!l)return;l.in=Date.now();l.talk=$('#retTalk').value.trim();l.face=retFace;if(retArt)l.art=retArt;stopMic();save();closeSheet('#retSheet');toast(`『${(bookById(l.bookId)||{}).title}』 반납 완료`);render()}
 
 /* 책 등록 */
 let bf={id:null,isbn:'',cover:'',topic:'',fromScan:false};
@@ -716,6 +731,56 @@ function saveBook(next){
  save();closeSheet('#bookSheet');toast(`『${title}』 책장에 꽂았어요`);render();
  if(next)openScanner('reg');
 }
+let retArt='';const homeArt={};
+function shrinkArt(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const w=480,h=Math.round(img.height*w/img.width);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',.7))};img.onerror=()=>res('');img.src=URL.createObjectURL(file)})}
+document.addEventListener('change',async e=>{const t=e.target;if(!t.files||!t.files[0])return;
+ if(t.id==='retArt'){retArt=await shrinkArt(t.files[0]);$('#retArtPrev').innerHTML=retArt?'<img src="'+retArt+'" alt="아이 그림">':'';t.value='';if(retArt)toast('그림을 담았어요. 반납하기를 누르면 저장됩니다.')}
+ else if(t.dataset.hart){const id=t.dataset.hart;homeArt[id]=await shrinkArt(t.files[0]);const p=$('[data-hartprev="'+id+'"]');if(p)p.innerHTML=homeArt[id]?'<img src="'+homeArt[id]+'" alt="아이 그림">':'';t.value=''}
+});
+let micRec=null,micBtn=null;
+function stopMic(){try{micRec&&micRec.stop()}catch(e){}micRec=null;if(micBtn){micBtn.classList.remove('on');micBtn.lastChild.textContent='말로 적기'}micBtn=null}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mic]');if(!b)return;e.preventDefault();
+ const v=b.dataset.mic,inp=v.indexOf('hnote:')===0?$('[data-hnote="'+v.slice(6)+'"]'):$('#'+v);if(!inp)return;
+ if(micBtn===b){stopMic();return}stopMic();
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){inp.focus();toast('이 기기에서는 키보드의 마이크 버튼을 눌러 말해 주세요.');return}
+ const r=new SR();r.lang='ko-KR';r.interimResults=true;r.continuous=false;const base=inp.value?inp.value.trim()+' ':'';
+ r.onresult=ev=>{let s='';for(let i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript;inp.value=base+s.trim()};
+ r.onerror=ev=>{const m=ev.error==='not-allowed'||ev.error==='service-not-allowed'?'마이크 사용을 허용해 주세요. 안 되면 키보드의 마이크 버튼을 눌러 주세요.':(ev.error==='no-speech'?'목소리가 들리지 않았어요. 다시 눌러 말해 주세요.':'');if(m)toast(m)};
+ r.onend=()=>{if(micRec===r)stopMic()};
+ micRec=r;micBtn=b;b.classList.add('on');b.lastChild.textContent='듣는 중… 다시 누르면 멈춤';
+ try{r.start()}catch(err){stopMic();inp.focus();toast('키보드의 마이크 버튼을 눌러 말해 주세요.')}
+});
+function sampleArt(kind){
+ const c=document.createElement('canvas');c.width=480;c.height=360;const x=c.getContext('2d');let sd=kind==='cloud'?7:13;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+ x.fillStyle='#FFFDF7';x.fillRect(0,0,480,360);
+ const cr=(pts,col,w)=>{x.strokeStyle=col;x.lineCap='round';x.lineJoin='round';for(let p=0;p<3;p++){x.globalAlpha=.5;x.lineWidth=w*(0.7+rnd()*.5);x.beginPath();pts.forEach(([a,b],i)=>{const X=a+(rnd()-.5)*3,Y=b+(rnd()-.5)*3;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()}x.globalAlpha=1};
+ const fillScr=(x0,y0,x1,y1,col,step)=>{const p=[];for(let y=y0;y<y1;y+=step){p.push([x0+rnd()*8,y]);p.push([x1-rnd()*8,y+step/2])}cr(p,col,step*1.1)};
+ const circ=(cx,cy,r,n)=>{const p=[];for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;p.push([cx+Math.cos(a)*r*(0.93+rnd()*.12),cy+Math.sin(a)*r*(0.93+rnd()*.12)])}return p};
+ if(kind==='cloud'){
+  fillScr(10,10,470,230,'#9CC9EE',14);
+  [[110,80,1],[320,60,1.2],[390,170,.8]].forEach(([cx,cy,s])=>{[[0,0,34],[34,-12,30],[64,4,28],[30,14,30]].forEach(([dx,dy,r])=>cr(circ(cx+dx*s,cy+dy*s,r*s,18),'#FFFFFF',10));});
+  cr(circ(420,48,26,16),'#F5C542',8);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;cr([[420+Math.cos(a)*34,48+Math.sin(a)*34],[420+Math.cos(a)*48,48+Math.sin(a)*48]],'#F5C542',5)}
+  // kid flying
+  cr(circ(220,170,22,16),'#E8A87C',6);cr([[220,192],[222,250]],'#E86F5A',9);cr([[221,205],[180,180]],'#E8A87C',5);cr([[221,205],[262,186]],'#E8A87C',5);cr([[222,250],[200,285]],'#4A6FA5',6);cr([[222,250],[246,282]],'#4A6FA5',6);
+  cr([[212,166],[213,168]],'#333',5);cr([[228,166],[229,168]],'#333',5);cr([[212,178],[220,183],[229,178]],'#C0392B',3);
+  cr(circ(282,180,18,14),'#C68A4B',10);cr(circ(282,180,8,10),'#E3B57A',6);
+  fillScr(10,300,470,350,'#8DC891',12);
+ }else{
+  fillScr(10,10,470,170,'#A8D4F2',14);cr(circ(70,55,26,16),'#F5C542',8);
+  // watermelon half
+  const p=[];for(let i=0;i<=24;i++){const a=Math.PI*i/24;p.push([240-Math.cos(a)*200,200+Math.sin(a)*120])}
+  cr(p,'#3F9E58',16);const q=[];for(let i=0;i<=24;i++){const a=Math.PI*i/24;q.push([240-Math.cos(a)*184,206+Math.sin(a)*104])}cr(q,'#B7E3A0',8);
+  for(let y=214;y<300;y+=11){const half=Math.sqrt(Math.max(0,1-((y-206)/100)**2))*176;cr([[240-half,y],[240+half,y+5]],'#EE5D6C',12)}
+  cr([[40,206],[440,206]],'#EE5D6C',10);
+  [[170,236],[230,252],[300,238],[260,280],[200,276],[330,268]].forEach(([a,b])=>cr([[a,b],[a+3,b+7]],'#2B2B2B',6));
+  // kids swimming
+  [[150,192,'#F2B59B'],[250,186,'#E8A87C'],[340,194,'#F2B59B']].forEach(([a,b,col])=>{cr(circ(a,b,15,12),col,6);cr([[a-28,b+12],[a-12,b+6]],col,5);cr([[a+12,b+6],[a+28,b+12]],col,5);cr([[a-5,b-2],[a-4,b-1]],'#333',4);cr([[a+5,b-2],[a+6,b-1]],'#333',4)});
+  cr([[120,215],[150,222],[180,215],[210,222]],'#6FB8E8',4);cr([[280,216],[310,223],[340,216],[370,223]],'#6FB8E8',4);
+ }
+ return c.toDataURL('image/jpeg',.72);
+}
+function addSampleArt(){const a=S.loans.find(l=>l.kidId==='K0'&&l.bookId==='B0');const b=S.loans.find(l=>l.kidId==='K0'&&l.bookId==='B7');let ch=0;if(a&&!a.art){a.art=sampleArt('cloud');ch=1}if(b&&b.home&&!b.home.art){b.home.art=sampleArt('melon');ch=1}return ch}
 function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const w=240,h=Math.round(img.height*w/img.width);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',.72))};img.onerror=()=>res('');img.src=URL.createObjectURL(file)})}
 
 /* 인쇄 */
@@ -764,7 +829,7 @@ function loadSample(){
  L(3,4,28,23,'호랑이 무서워. 근데 할머니가 이겼어!','good',['할머니께 옛날이야기를 하나 더 들었어요.','good']);
  L(3,11,15,12,'','hard');
  L(3,7,4,null);
- save();closeSheet('#setSheet');toast('예시 데이터를 넣었어요. [리포트]도 열어 보세요.');showTab(curTab);
+ addSampleArt();save();closeSheet('#setSheet');toast('예시 데이터를 넣었어요. [리포트]도 열어 보세요.');showTab(curTab);
 }
 
 /* 이벤트 */
@@ -781,7 +846,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.delkid){const k=kidById(t.dataset.delkid);if(k&&confirm(`${k.name} 원아와 독서 기록을 지울까요?`)){S.kids=S.kids.filter(x=>x.id!==k.id);S.loans=S.loans.filter(l=>l.kidId!==k.id);save();render()}return}
  if(t.dataset.rep){$('#rKid').innerHTML=kidOptions(t.dataset.rep);showTab('report');return}
  if(t.dataset.f&&t.closest('[data-hface]')){const w=t.closest('[data-hface]');w.querySelectorAll('.face').forEach(f=>f.setAttribute('aria-pressed',f===t));homeFace[w.dataset.hface]=t.dataset.f;return}
- if(t.dataset.hsave){const id=t.dataset.hsave,l=S.loans.find(x=>x.id===id),note=($(`[data-hnote="${id}"]`)||{}).value||'';if(!note.trim()){toast('한 줄만 적어 주세요.');return}l.home={note:note.trim(),face:homeFace[id]||'',at:Date.now()};save();toast('선생님께 보냈어요. 리포트에 담깁니다.');renderHome();return}
+ if(t.dataset.hsave){const id=t.dataset.hsave,l=S.loans.find(x=>x.id===id),note=($(`[data-hnote="${id}"]`)||{}).value||'';if(!note.trim()){toast('한 줄만 적어 주세요.');return}l.home={note:note.trim(),face:homeFace[id]||'',at:Date.now(),art:homeArt[id]||''};stopMic();save();toast('선생님께 보냈어요. 리포트에 담깁니다.');renderHome();return}
  switch(a){
   case 'sample':loadSample();break;
   case 'scanLend':if(!S.kids.length||!S.books.length){toast('먼저 책과 원아를 등록하거나 예시 데이터를 넣어 주세요.');break}openScanner('lend');break;
@@ -822,7 +887,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scanSheet').
 function fbText(){const L=['[영근 책나무 시연판 의견]'];$$('#fbSheet [data-fq]').forEach(g=>{const v=[...g.querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent).join(', ');L.push(g.dataset.fq+': '+(v||'-'))});const tx=$('#fbText').value.trim(),w=$('#fbWho').value.trim();if(tx)L.push('의견: '+tx);if(w)L.push('보낸 분: '+w);return L.join('\n')}
 $('#fbSms').addEventListener('click',e=>{e.preventDefault();location.href='sms:01037522699'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(fbText())});
 var firstVisit=false;try{firstVisit=!localStorage.getItem(KEY)}catch(e){}
-if(/\(예시\)/.test(S.org||'')){let ch=0;S.books.forEach(b=>{const x=SAMPLE_CV[b.title];if(x&&!b.cover&&/^B\d+$/.test(b.id)){b.cover=x.c;if(!b.publisher)b.publisher=x.p;ch=1}});if(ch)save()}
+if(/\(예시\)/.test(S.org||'')){let ch=addSampleArt();S.books.forEach(b=>{const x=SAMPLE_CV[b.title];if(x&&!b.cover&&/^B\d+$/.test(b.id)){b.cover=x.c;if(!b.publisher)b.publisher=x.p;ch=1}});if(ch)save()}
 render();
 if(firstVisit&&!S.books.length&&!S.kids.length){loadSample()}
 window.__ok=1;
