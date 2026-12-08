@@ -763,7 +763,7 @@ $('#manualCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDef
 $$('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s){if(s.id==='scanSheet')closeScanner();else closeSheet('#'+s.id)}}));
 window.addEventListener('afterprint',()=>{$('#printArea').innerHTML=''});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scanSheet').classList.contains('on'))closeScanner();['#bookSheet','#retSheet','#setSheet','#fbSheet'].forEach(closeSheet)}});
-function fbText(){const L=['[영근 책나무 시연판 의견]'];$('#fbSheet [data-fq]').forEach(g=>{const v=[...g.querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent).join(', ');L.push(g.dataset.fq+': '+(v||'-'))});const tx=$('#fbText').value.trim(),w=$('#fbWho').value.trim();if(tx)L.push('의견: '+tx);if(w)L.push('보낸 분: '+w);return L.join('\n')}
+function fbText(){const L=['[영근 책나무 시연판 의견]'];$$('#fbSheet [data-fq]').forEach(g=>{const v=[...g.querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent).join(', ');L.push(g.dataset.fq+': '+(v||'-'))});const tx=$('#fbText').value.trim(),w=$('#fbWho').value.trim();if(tx)L.push('의견: '+tx);if(w)L.push('보낸 분: '+w);return L.join('\n')}
 $('#fbSms').addEventListener('click',e=>{e.preventDefault();location.href='sms:01037522699'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(fbText())});
 render();
 </script>
