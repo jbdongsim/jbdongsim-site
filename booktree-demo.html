@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noai,noimageai">
+<meta name="theme-color" content="#1F2F5C">
+<title>동심 책나무 시연판 | 중부산동심</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#1F2F5C;--navy2:#2C4380;--yellow:#FFC93C;--paper:#F5F3ED;--ink:#1E2230;--muted:#5F6878;--line:#E2DED3;--leaf:#3E8E5A;--warn:#B45309}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;word-break:keep-all}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top .mark{width:30px;height:30px}
+.top h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.02em}
+.top small{display:block;font-size:11px;opacity:.75;font-weight:500}
+.badge{font-size:11px;background:var(--yellow);color:var(--navy);border-radius:999px;padding:2px 8px;font-weight:800}
+.sp{flex:1}
+.iconbtn{background:rgba(255,255,255,.1);border:0;color:#fff;width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
+.iconbtn svg{width:22px;height:22px}
+main{max-width:760px;margin:0 auto;padding:16px 14px}
+.tab{display:none}.tab.on{display:block}
+h2{font-size:22px;margin:6px 0 4px;letter-spacing:-.03em}
+h3{font-size:16px;margin:0 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.55}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.panel.note{background:#FFF8E1;border-color:#F3DFA2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:var(--navy);color:#fff;min-height:46px;text-decoration:none}
+.btn.y{background:var(--yellow);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.danger{background:#fff;color:#B42318;border:1.5px solid #E7B4AE}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+.btn.block{width:100%}
+.btn.big{min-height:68px;font-size:19px;border-radius:16px}
+.btn svg{width:22px;height:22px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field{display:block;margin-bottom:12px}
+.field>span{display:block;font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;min-height:46px}
+.field textarea{min-height:80px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--c,var(--navy));background:var(--c,var(--navy));color:#fff}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.stat{display:flex;gap:8px}
+.stat div{flex:1;background:var(--paper);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .grow{flex:1;min-width:0}
+.list .t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .s{font-size:13px;color:var(--muted);margin-top:2px}
+.cv{flex:none;width:46px;height:62px;border-radius:3px 7px 7px 3px;background:var(--c,#999);color:#fff;font-size:10px;padding:5px 5px 5px 8px;font-weight:700;line-height:1.25;overflow:hidden;box-shadow:inset 4px 0 0 rgba(0,0,0,.2);object-fit:cover}
+img.cv{padding:0;background:#ddd}
+.cv.lg{width:84px;height:112px;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.state{font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;background:#EEF2FF;color:var(--navy2);white-space:nowrap}
+.state.out{background:#FFF1E0;color:var(--warn)}
+.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:14px;line-height:1.6}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:30}
+nav.bottom button{flex:1;max-width:140px;border:0;background:none;padding:8px 0 9px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600}
+nav.bottom button[aria-current=page]{color:var(--navy);font-weight:800}
+nav.bottom button[aria-current=page] svg{background:var(--yellow);border-radius:10px}
+nav.bottom svg{width:30px;height:26px;padding:2px 4px}
+.sheet{position:fixed;inset:0;background:rgba(15,20,35,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .box{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheet{align-items:center}.sheet .box{border-radius:18px}}
+.sheet .hd{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sheet .hd h3{margin:0;flex:1;font-size:18px}
+.x{border:0;background:var(--paper);width:38px;height:38px;border-radius:10px;font-size:20px}
+#reader{width:100%;border-radius:12px;overflow:hidden;background:#111;min-height:220px}
+#reader video{border-radius:12px}
+.scanmsg{margin:12px 0;padding:12px;border-radius:12px;background:var(--paper);font-weight:700;line-height:1.45;min-height:48px}
+.scanmsg.ok{background:#E7F5EC;color:#1D6B3A}
+.scanmsg.warn{background:#FFF1E0;color:var(--warn)}
+.sess{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.faces{display:flex;gap:8px}
+.face{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700}
+.face svg{width:40px;height:40px}
+.face[aria-pressed=true]{border-color:var(--navy);background:#EEF2FF}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;z-index:80;max-width:90vw;display:none;font-size:14px}
+.toast.on{display:block}
+.kidcard{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--line);border-radius:12px;padding:10px}
+.qr canvas,.qr img{display:block}
+.qbox{background:var(--paper);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.5}
+.qbox b{color:var(--navy)}
+/* report */
+.report{background:#fff;border:1px solid var(--line);border-radius:4px;max-width:720px;margin:0 auto;box-shadow:0 1px 0 var(--line)}
+.rp-hd{background:var(--navy);color:#fff;padding:20px 22px 18px;position:relative}
+.rp-hd .org{font-size:13px;opacity:.8}
+.rp-hd h2{color:#fff;font-size:24px;margin:4px 0 2px}
+.rp-hd .per{font-size:13px;opacity:.85}
+.rp-hd::after{content:"";position:absolute;left:22px;bottom:0;width:64px;height:4px;background:var(--yellow)}
+.rp-bd{padding:18px 22px 22px}
+.rp-sec{margin-top:20px}
+.rp-sec h4{margin:0 0 8px;font-size:15px;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px}
+.rp-two{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}
+@media(max-width:560px){.rp-two{grid-template-columns:1fr}}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.bar .nm{width:72px;font-weight:700}
+.bar .tr{flex:1;height:12px;background:var(--paper);border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--c)}
+.bar .n{width:34px;text-align:right;font-weight:700}
+.bar .ar{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.quote{border-left:4px solid var(--yellow);background:#FFFBEF;padding:9px 12px;margin:8px 0;border-radius:0 10px 10px 0;font-size:15px;line-height:1.5}
+.quote small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.obs{font-size:15px;line-height:1.75;border:1.5px dashed transparent;border-radius:8px;padding:2px 4px;margin:0 -4px}
+.obs:focus{border-color:var(--yellow);outline:none;background:#FFFDF5}
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.recs .rc{text-align:center;font-size:13px;font-weight:700;line-height:1.35}
+.recs .rc .cv{margin:0 auto 6px;width:70px;height:94px;font-size:11px}
+.recs .why{display:block;font-weight:500;color:var(--muted);font-size:11px;margin-top:2px}
+.rp-ft{margin-top:22px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.printonly{display:none}
+#printArea{display:none}
+.cards{display:grid;grid-template-columns:85mm 85mm;gap:5mm 8mm;justify-content:center}
+.pcard{width:85mm;height:50mm;border:1px solid #bbb;border-radius:4mm;display:flex;align-items:center;gap:4mm;padding:4mm 5mm;break-inside:avoid;page-break-inside:avoid;background:#fff}
+.pcard .qr{width:34mm;height:34mm;flex:none}
+.pcard .qr img,.pcard .qr canvas{width:34mm!important;height:34mm!important}
+.pcard .org{font-size:9pt;color:#555}
+.pcard .nm{font-size:22pt;font-weight:800;color:#1F2F5C;line-height:1.15;margin:1mm 0}
+.pcard .cl{font-size:11pt;font-weight:700}
+.pcard .hint{font-size:8pt;color:#777;margin-top:2mm}
+@media print{
+ @page{size:A4;margin:10mm}
+ html,body{background:#fff!important;padding:0!important}
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block!important}
+ .report{border:0;box-shadow:none;max-width:none}
+ .rp-hd,.bar .tr i,.quote,.cv,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .obs{border:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="10" fill="#FFC93C"/><circle cx="10" cy="10" r="4" fill="#3E8E5A"/><circle cx="20" cy="8" r="4" fill="#3E8E5A"/><circle cx="17" cy="15" r="3.5" fill="#E08A1E"/><rect x="14.5" y="16" width="3" height="13" rx="1.5" fill="#fff"/></svg>
+ <div><h1>동심 책나무 <span class="badge">시연판</span></h1><small id="orgName">우리 원</small></div>
+ <div class="sp"></div>
+ <button class="iconbtn" id="btnSettings" aria-label="설정 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+
+<main>
+ <!-- 대여 -->
+ <section class="tab on" id="tab-lend" aria-label="대여와 반납">
+  <h2>대여·반납</h2>
+  <p class="lead">아이 카드를 찍고 책 바코드를 찍으면 대여, 책 바코드만 찍으면 반납입니다.</p>
+  <div class="panel note" id="welcome" hidden>
+   <h3>처음이신가요?</h3>
+   <p class="small" style="margin:0 0 10px;line-height:1.6">예시 원아 4명, 그림책 12권, 두 달 치 기록을 넣어 바로 둘러볼 수 있습니다. 직접 해 보시려면 [책]에서 책을, [아이]에서 원아를 먼저 등록하세요.</p>
+   <button class="btn y block" data-act="sample">예시 데이터로 둘러보기</button>
+  </div>
+  <button class="btn big block" data-act="scanLend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>카드·책 찍기</button>
+  <div class="panel" style="margin-top:12px">
+   <div class="stat" id="lendStat"></div>
+  </div>
+  <div class="panel">
+   <h3>지금 빌려 간 책</h3>
+   <ul class="list" id="openLoans"></ul>
+  </div>
+  <div class="panel">
+   <h3>카메라 없이 대여하기</h3>
+   <div class="field"><span>아이</span><select id="mKid"></select></div>
+   <div class="field"><span>책</span><select id="mBook"></select></div>
+   <button class="btn ghost block" data-act="manualLend">대여하기</button>
+  </div>
+ </section>
+
+ <!-- 책 -->
+ <section class="tab" id="tab-books" aria-label="우리 원 책">
+  <h2>우리 원 책</h2>
+  <p class="lead">책 뒤 ISBN 바코드를 찍으면 등록됩니다. 바코드가 없는 전집은 직접 등록하면 됩니다.</p>
+  <div class="grid2" style="margin-bottom:12px">
+   <button class="btn" data-act="scanReg">바코드로 등록</button>
+   <button class="btn ghost" data-act="newBook">직접 등록</button>
+  </div>
+  <div class="panel">
+   <div class="field" style="margin-bottom:8px"><input id="bookQ" type="search" placeholder="제목·지은이로 찾기" aria-label="책 찾기"></div>
+   <div class="chips" id="bookFilter"></div>
+  </div>
+  <div class="panel"><ul class="list" id="bookList"></ul></div>
+ </section>
+
+ <!-- 아이 -->
+ <section class="tab" id="tab-kids" aria-label="원아와 도서 카드">
+  <h2>원아·도서 카드</h2>
+  <p class="lead">반과 이름만 넣으면 QR 도서 카드가 생깁니다. A4에 10장씩 인쇄해 코팅하면 오래 씁니다.</p>
+  <div class="panel">
+   <div class="grid2">
+    <label class="field"><span>반</span><select id="kCls"></select></label>
+    <label class="field"><span>이름</span><input id="kName" placeholder="예: 하윤" autocomplete="off"></label>
+   </div>
+   <button class="btn block" data-act="addKid">원아 추가</button>
+  </div>
+  <div class="row" style="margin-bottom:12px"><button class="btn y" data-act="printCards">도서 카드 인쇄</button><span class="small muted">반 선택은 인쇄 화면 전에 고릅니다</span></div>
+  <div id="kidList"></div>
+ </section>
+
+ <!-- 리포트 -->
+ <section class="tab" id="tab-report" aria-label="독서 성장 리포트">
+  <h2>독서 성장 리포트</h2>
+  <p class="lead">대여·반납·가정 기록이 모여 아이별 리포트가 자동으로 만들어집니다. 선생님 관찰 글은 눌러서 고칠 수 있습니다.</p>
+  <div class="panel">
+   <div class="grid2">
+    <label class="field"><span>아이</span><select id="rKid"></select></label>
+    <label class="field"><span>기간</span><select id="rPer"><option value="0">전체 기간</option><option value="30">최근 30일</option><option value="60">최근 60일</option></select></label>
+   </div>
+   <button class="btn y block" data-act="printReport">인쇄·PDF로 저장</button>
+  </div>
+  <div id="report"></div>
+ </section>
+
+ <!-- 가정 -->
+ <section class="tab" id="tab-home" aria-label="가정 연계">
+  <h2>가정에서</h2>
+  <p class="lead">부모님 휴대폰에서 보이는 화면입니다. 시연판에서는 같은 기기에서 미리 봅니다. 실제 서비스에서는 아이별 링크로 반 단톡이나 키즈노트에 보냅니다.</p>
+  <div class="panel"><label class="field" style="margin:0"><span>우리 아이</span><select id="hKid"></select></label></div>
+  <div id="homeList"></div>
+ </section>
+</main>
+
+<nav class="bottom" aria-label="메뉴">
+ <button data-tab="lend" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5h3M17 5h3v2M20 17v2h-3M7 19H4v-2M8 9v6M11 9v6M14 9v6M17 9v6"/></svg>대여·반납</button>
+ <button data-tab="books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg>책</button>
+ <button data-tab="kids"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>아이</button>
+ <button data-tab="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12M12 12c-4 0-7-3-7-7 4 0 7 3 7 7zM12 14c3 0 6-2 6-6-3 0-6 2-6 6z"/></svg>리포트</button>
+ <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>가정</button>
+</nav>
+
+<!-- 스캐너 -->
+<div class="sheet" id="scanSheet" role="dialog" aria-modal="true" aria-labelledby="scanTitle">
+ <div class="box">
+  <div class="hd"><h3 id="scanTitle">찍기</h3><button class="x" data-act="closeScan" aria-label="닫기">×</button></div>
+  <div id="reader"></div>
+  <div class="scanmsg" id="scanMsg" aria-live="polite">카메라를 바코드에 맞춰 주세요.</div>
+  <div id="scanSess"></div>
+  <details style="margin-top:6px"><summary class="small muted">카메라가 안 되면 번호로 입력</summary>
+   <div class="row" style="margin-top:8px"><input id="manualCode" inputmode="numeric" placeholder="ISBN 13자리 또는 카드 번호" style="flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px" aria-label="번호 입력"><button class="btn sm" data-act="manualCode">입력</button></div>
+  </details>
+  <button class="btn ghost block" style="margin-top:12px" data-act="closeScan" id="scanDone">닫기</button>
+ </div>
+</div>
+
+<!-- 책 등록 -->
+<div class="sheet" id="bookSheet" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+ <div class="box">
+  <div class="hd"><h3 id="bookTitle">책 등록</h3><button class="x" data-act="closeBook" aria-label="닫기">×</button></div>
+  <div class="row" style="align-items:flex-start;gap:14px;margin-bottom:10px">
+   <div id="bfCover"></div>
+   <div style="flex:1">
+    <div class="small muted" id="bfIsbn"></div>
+    <div class="scanmsg" id="bfMsg" style="margin:6px 0;font-size:14px"></div>
+    <label class="btn ghost sm" style="cursor:pointer">표지 사진 찍기<input type="file" accept="image/*" capture="environment" id="bfPhoto" hidden></label>
+   </div>
+  </div>
+  <label class="field"><span>제목</span><input id="bfTitle" autocomplete="off"></label>
+  <div class="grid2">
+   <label class="field"><span>지은이</span><input id="bfAuthor" autocomplete="off"></label>
+   <label class="field"><span>출판사</span><input id="bfPub" autocomplete="off"></label>
+  </div>
+  <div class="field"><span>분야 (누리과정 연계)</span><div class="chips" id="bfTopic"></div></div>
+  <label class="field"><span>있는 곳</span><select id="bfCls"></select></label>
+  <div class="grid2">
+   <button class="btn danger" data-act="delBook" id="bfDel">삭제</button>
+   <button class="btn" data-act="saveBook">저장</button>
+  </div>
+  <button class="btn y block" style="margin-top:8px" data-act="saveBookNext" id="bfNext">저장하고 다음 책 찍기</button>
+ </div>
+</div>
+
+<!-- 반납 -->
+<div class="sheet" id="retSheet" role="dialog" aria-modal="true" aria-labelledby="retTitle">
+ <div class="box">
+  <div class="hd"><h3 id="retTitle">반납</h3><button class="x" data-act="closeRet" aria-label="닫기">×</button></div>
+  <div class="row" style="gap:14px;align-items:center" id="retInfo"></div>
+  <label class="field" style="margin-top:14px"><span>아이가 한 말 (선택, 한 줄)</span><input id="retTalk" placeholder="예: 나도 구름빵 먹고 날고 싶어!" autocomplete="off"></label>
+  <div class="field"><span>책이 어땠니? (아이가 고르기)</span><div class="faces" id="retFaces"></div></div>
+  <button class="btn block" data-act="doReturn">반납하기</button>
+ </div>
+</div>
+
+<!-- 설정 -->
+<div class="sheet" id="setSheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+ <div class="box">
+  <div class="hd"><h3 id="setTitle">설정</h3><button class="x" data-act="closeSet" aria-label="닫기">×</button></div>
+  <label class="field"><span>원 이름</span><input id="sOrg"></label>
+  <label class="field"><span>반 목록 (쉼표로 구분)</span><input id="sCls" placeholder="햇살반, 달빛반"></label>
+  <label class="field"><span>국립중앙도서관 ISBN 인증키 (무료, 넣으면 제목·표지 자동 입력)</span><input id="sNl" autocomplete="off"></label>
+  <label class="field"><span>카카오 REST API 키 (선택)</span><input id="sKakao" autocomplete="off"></label>
+  <button class="btn block" data-act="saveSet">저장</button>
+  <div class="panel" style="margin-top:14px">
+   <p class="small muted" style="margin-top:0;line-height:1.6">시연판은 모든 기록을 이 기기 브라우저에만 저장합니다. 서버로 보내지 않습니다.</p>
+   <div class="grid2"><button class="btn ghost sm" data-act="sample">예시 데이터 넣기</button><button class="btn ghost sm" data-act="export">기록 내려받기</button></div>
+   <button class="btn danger sm block" style="margin-top:8px" data-act="wipe">모든 기록 지우기</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='dsbooktree_demo_v1', DAY=864e5;
+const TOPICS={
+ nature:{name:'자연·과학',color:'#3E8E5A',area:'자연탐구',content:'자연과 더불어 살기',q:['책에 나온 동물이나 식물을 집 근처에서 찾아볼까?','"왜 그렇게 됐을까?" 하고 물어보고 아이 생각을 끝까지 들어 주세요.'],play:'산책하며 책에 나온 자연물 세 가지 찾아 사진 찍기'},
+ life:{name:'생활·습관',color:'#E08A1E',area:'신체운동·건강',content:'건강하게 생활하기',q:['책 속 친구처럼 우리도 해 볼 수 있는 습관이 있을까?','잘하고 있는 습관 하나를 찾아 칭찬해 주세요.'],play:'책 속 습관 하나 골라 일주일 스티커판 만들기'},
+ heart:{name:'마음·관계',color:'#D9566B',area:'사회관계',content:'더불어 생활하기',q:['주인공은 어떤 마음이었을까? 너라면 어떻게 했을까?','오늘 네 마음은 무슨 색이야?'],play:'오늘 기분을 색깔 하나로 골라 그림 그리기'},
+ imagine:{name:'상상·모험',color:'#7B5CC4',area:'예술경험',content:'창의적으로 표현하기',q:['이야기 다음에는 무슨 일이 생겼을까?','네가 주인공이라면 어디로 가고 싶어?'],play:'뒷이야기를 지어 함께 그림 한 장 그리기'},
+ words:{name:'말·글 놀이',color:'#2F7FC1',area:'의사소통',content:'책과 이야기 즐기기',q:['책에서 제일 재미있는 소리나 낱말은 뭐였어?','반복되는 말을 함께 소리 내어 읽어 보세요.'],play:'책 속 재미있는 낱말로 흉내말 놀이하기'},
+ folk:{name:'옛이야기',color:'#8A6A3B',area:'사회관계',content:'사회에 관심 가지기',q:['옛날 사람들은 어떻게 살았을까?','할머니·할아버지께 이 이야기를 들려드려 볼까?'],play:'가족에게 옛날이야기 하나 듣고 그림으로 남기기'}
+};
+const TK=Object.keys(TOPICS);
+const FACES={good:'좋아요',soso:'그냥요',hard:'어려워요'};
+function faceSvg(t){const m=t==='good'?'<path d="M13 25q7 7 14 0" stroke="#1E2230" stroke-width="2.5" fill="none" stroke-linecap="round"/>':t==='soso'?'<path d="M13 27h14" stroke="#1E2230" stroke-width="2.5" stroke-linecap="round"/>':'<path d="M13 29q3.5-4 7 0t7 0" stroke="#1E2230" stroke-width="2.5" fill="none" stroke-linecap="round"/>';const c=t==='good'?'#FFC93C':t==='soso'?'#BFD7F2':'#F6C1C8';return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${c}"/><circle cx="14" cy="16" r="2.2" fill="#1E2230"/><circle cx="26" cy="16" r="2.2" fill="#1E2230"/>${m}</svg>`;}
+
+let S=load();
+function blank(){return {org:'우리 원',classes:['햇살반','달빛반'],books:[],kids:[],loans:[],notes:{},settings:{nl:'',kakao:''}}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.books)){s.notes=s.notes||{};s.settings=s.settings||{};return s}}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('저장 공간이 부족합니다. 표지 사진을 줄여 주세요.')}}
+const uid=p=>p+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hasB=w=>{const c=String(w).trim().slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28>0};
+const josa=(w,p)=>w+(hasB(w)?p[0]:p[1]);
+const nick=n=>hasB(n)?n+'이':n;
+const md=t=>{const d=new Date(t);return (d.getMonth()+1)+'월 '+d.getDate()+'일'};
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'};
+const kidById=id=>S.kids.find(k=>k.id===id), bookById=id=>S.books.find(b=>b.id===id);
+const openLoanOf=bid=>S.loans.find(l=>l.bookId===bid&&!l.in);
+function cover(b,cls=''){if(b.cover)return `<img class="cv ${cls}" src="${esc(b.cover)}" alt="">`;const t=TOPICS[b.topic]||{color:'#7A8194'};return `<div class="cv ${cls}" style="--c:${t.color}" aria-hidden="true">${esc(b.title)}</div>`}
+function tag(k){const t=TOPICS[k];return t?`<span class="tag" style="--c:${t.color}">${t.name}</span>`:''}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+function beep(){try{navigator.vibrate&&navigator.vibrate(60);const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.frequency.value=1046;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.09)}catch(e){}}
+function openSheet(id){$(id).classList.add('on')}
+function closeSheet(id){$(id).classList.remove('on')}
+
+/* ---------- 탭 ---------- */
+let curTab='lend';
+function showTab(t){curTab=t;$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+t));$$('nav.bottom button').forEach(n=>{if(n.dataset.tab===t)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});render();window.scrollTo(0,0)}
+
+/* ---------- 렌더 ---------- */
+function clsOptions(sel,withAll){return (withAll?'<option value="">전체 반</option>':'')+S.classes.map(c=>`<option ${c===sel?'selected':''}>${esc(c)}</option>`).join('')}
+function kidOptions(sel){return S.kids.length?S.kids.map(k=>`<option value="${k.id}" ${k.id===sel?'selected':''}>${esc(k.cls)} ${esc(k.name)}</option>`).join(''):'<option value="">원아를 먼저 등록하세요</option>'}
+function render(){
+ $('#orgName').textContent=S.org||'우리 원';
+ $('#welcome').hidden=!!(S.books.length||S.kids.length);
+ if(curTab==='lend')renderLend();if(curTab==='books')renderBooks();if(curTab==='kids')renderKids();if(curTab==='report')renderReport();if(curTab==='home')renderHome();
+}
+function renderLend(){
+ const open=S.loans.filter(l=>!l.in), today=S.loans.filter(l=>Date.now()-l.out<DAY);
+ $('#lendStat').innerHTML=`<div><b>${S.books.length}</b><span>등록한 책</span></div><div><b>${open.length}</b><span>빌려 간 책</span></div><div><b>${S.loans.length}</b><span>누적 대여</span></div>`;
+ $('#openLoans').innerHTML=open.length?open.sort((a,b)=>b.out-a.out).map(l=>{const bk=bookById(l.bookId)||{title:'(삭제된 책)'},k=kidById(l.kidId)||{name:'?',cls:''};return `<li>${cover(bk)}<div class="grow"><div class="t">${esc(bk.title)}</div><div class="s">${esc(k.cls)} ${esc(k.name)} · ${md(l.out)} 대여</div></div><button class="btn ghost sm" data-ret="${l.id}">반납</button></li>`}).join(''):'<li class="empty" style="display:block">빌려 간 책이 없습니다.</li>';
+ $('#mKid').innerHTML=kidOptions($('#mKid').value);
+ const av=S.books.filter(b=>!openLoanOf(b.id));
+ $('#mBook').innerHTML=av.length?av.map(b=>`<option value="${b.id}">${esc(b.title)}</option>`).join(''):'<option value="">빌릴 수 있는 책이 없습니다</option>';
+}
+let bookFilter='';
+function renderBooks(){
+ $('#bookFilter').innerHTML=`<button class="chip" aria-pressed="${!bookFilter}" data-bf="">전체 ${S.books.length}</button>`+TK.map(k=>{const n=S.books.filter(b=>b.topic===k).length;return `<button class="chip" style="--c:${TOPICS[k].color}" aria-pressed="${bookFilter===k}" data-bf="${k}">${TOPICS[k].name} ${n}</button>`}).join('');
+ const q=$('#bookQ').value.trim();
+ const list=S.books.filter(b=>(!bookFilter||b.topic===bookFilter)&&(!q||(b.title+b.author).includes(q)));
+ $('#bookList').innerHTML=list.length?list.map(b=>{const l=openLoanOf(b.id),k=l&&kidById(l.kidId),n=S.loans.filter(x=>x.bookId===b.id).length;return `<li data-book="${b.id}" style="cursor:pointer">${cover(b)}<div class="grow"><div class="t">${esc(b.title)}</div><div class="s">${esc(b.author||'')} ${b.author?'· ':''}${esc(b.cls||'')} · ${n}번 읽힘</div><div style="margin-top:4px">${tag(b.topic)}</div></div>${l?`<span class="state out">${esc(k?k.name:'')} 대여 중</span>`:'<span class="state">있음</span>'}</li>`}).join(''):`<li class="empty" style="display:block">${S.books.length?'찾는 책이 없습니다.':'아직 등록한 책이 없습니다.<br>[바코드로 등록]을 눌러 책 뒤 바코드를 찍어 보세요.'}</li>`;
+}
+function renderKids(){
+ $('#kCls').innerHTML=clsOptions($('#kCls').value);
+ if(!S.kids.length){$('#kidList').innerHTML='<div class="panel empty">아직 등록한 원아가 없습니다.</div>';return}
+ $('#kidList').innerHTML=S.classes.concat([...new Set(S.kids.map(k=>k.cls))].filter(c=>!S.classes.includes(c))).map(c=>{const ks=S.kids.filter(k=>k.cls===c);if(!ks.length)return '';return `<div class="panel"><h3>${esc(c)} <span class="muted small">${ks.length}명</span></h3><div style="display:grid;gap:8px">${ks.map(k=>{const n=S.loans.filter(l=>l.kidId===k.id).length;return `<div class="kidcard"><div class="qr" data-qr="${esc(k.code)}" style="width:64px;height:64px"></div><div class="grow" style="flex:1"><div style="font-weight:800;font-size:17px">${esc(k.name)}</div><div class="small muted" style="white-space:nowrap">${n}권 읽음</div><div class="small muted" style="white-space:nowrap">카드 ${esc(k.code.replace('DSK:',''))}</div></div><button class="btn ghost sm" data-rep="${k.id}">리포트</button><button class="btn danger sm" data-delkid="${k.id}" aria-label="${esc(k.name)} 삭제">삭제</button></div>`}).join('')}</div></div>`}).join('');
+ $$('#kidList [data-qr]').forEach(el=>{try{new QRCode(el,{text:el.dataset.qr,width:64,height:64,correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR'}});
+}
+
+/* ---------- 리포트 ---------- */
+function treeSvg(loans){
+ const leaves=loans.map((l,i)=>{const bk=bookById(l.bookId)||{};const c=(TOPICS[bk.topic]||{color:'#9AA3AF'}).color;const n=loans.length,sz=n>40?9:n>20?12:16;const a=i*137.508*Math.PI/180,r=Math.min((n>20?13:20)*Math.sqrt(i+.5),96);const x=160+r*Math.cos(a),y=98+r*.7*Math.sin(a);const rot=(i*47)%180;return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${sz}" ry="${Math.round(sz*.62)}" transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${c}" stroke="#fff" stroke-width="1.5"/>`}).join('');
+ return `<svg viewBox="0 0 320 262" role="img" aria-label="읽은 책 ${loans.length}권이 나뭇잎으로 자란 책나무" style="width:100%;max-width:340px;display:block;margin:0 auto">
+ <ellipse cx="160" cy="236" rx="120" ry="10" fill="#EAE6DA"/>
+ <ellipse cx="160" cy="104" rx="118" ry="86" fill="#F3F7EF"/>
+ <path d="M150 236 C152 200 150 170 156 138 L164 138 C170 170 168 200 172 236 Z" fill="#8A6A3B"/>
+ <path d="M158 170 C140 150 128 140 112 128 M162 160 C178 140 192 132 210 124 M160 145 C160 125 158 112 160 96" stroke="#8A6A3B" stroke-width="5" fill="none" stroke-linecap="round"/>
+ ${leaves}
+ <text x="160" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#5F6878">책 ${loans.length}권이 나뭇잎이 되었어요</text></svg>`;
+}
+function reportData(k,per){
+ const now=Date.now();
+ const loans=S.loans.filter(l=>l.kidId===k.id&&(!per||l.out>=now-per*DAY)).sort((a,b)=>a.out-b.out);
+ const tc={};loans.forEach(l=>{const t=(bookById(l.bookId)||{}).topic;if(t)tc[t]=(tc[t]||0)+1});
+ const tops=Object.entries(tc).sort((a,b)=>b[1]-a[1]);
+ const talks=[];loans.forEach(l=>{const bk=bookById(l.bookId)||{title:''};if(l.talk)talks.push({text:l.talk,book:bk.title,at:l.in||l.out,who:'원에서'});if(l.home&&l.home.note)talks.push({text:l.home.note,book:bk.title,at:l.home.at,who:'집에서 (부모님 기록)'})});
+ const homeN=loans.filter(l=>l.home).length;
+ const liked=loans.filter(l=>l.face==='good'||(l.home&&l.home.face==='good')).map(l=>bookById(l.bookId)).filter(Boolean);
+ return {loans,tc,tops,talks,homeN,liked};
+}
+function autoObs(k,d){
+ const nm=nick(k.name);
+ if(!d.loans.length)return `${josa(nm,'은는')} 이 기간에 빌린 책이 아직 없습니다. 좋아하는 그림책을 함께 골라 보며 첫 대여를 시작해 보세요.`;
+ const T=TOPICS[d.tops[0][0]];
+ let s=`${josa(nm,'은는')} 이 기간 동안 그림책 ${d.loans.length}권을 스스로 골라 빌려 읽었습니다. 특히 '${T.name}' 책을 즐겨 골랐는데, 누리과정 ${T.area} 영역의 '${T.content}'${hasB(T.content)?'과':'와'} 이어지는 관심입니다.`;
+ s+=d.tops.length>=3?` ${d.tops.length}가지 분야의 책을 고루 만나며 관심의 폭을 넓혀 가고 있습니다.`:` 다음에는 다른 분야의 책도 함께 권하면 관심을 더 넓힐 수 있겠습니다.`;
+ const own=d.talks.filter(t=>t.who==='원에서');
+ if(own.length)s+=` 책을 읽은 뒤 "${own[own.length-1].text}"처럼 자기 생각을 말로 표현하여 의사소통 영역의 '듣기와 말하기' 경험이 잘 나타났습니다.`;
+ if(d.homeN)s+=` 가정에서도 ${d.homeN}번 함께 읽은 기록을 남겨 주셔서 원과 가정의 책 읽기가 자연스럽게 이어지고 있습니다.`;
+ return s;
+}
+function recommend(k,d){
+ const readIds=new Set(S.loans.filter(l=>l.kidId===k.id).map(l=>l.bookId));
+ const readTitles=new Set([...readIds].map(id=>(bookById(id)||{}).title));
+ const pool=S.books.filter(b=>!readTitles.has(b.title)&&!openLoanOf(b.id));
+ const pool2=S.books.filter(b=>!readTitles.has(b.title));
+ const out=[],used=new Set();
+ const pick=(arr,why)=>{const b=arr.find(x=>!used.has(x.title));if(b){used.add(b.title);out.push({b,why})}};
+ const fav=d.tops[0]&&d.tops[0][0];
+ if(fav)pick(pool.filter(b=>b.topic===fav).concat(pool2.filter(b=>b.topic===fav)),'좋아하는 분야');
+ const least=TK.slice().sort((a,b)=>(d.tc[a]||0)-(d.tc[b]||0));
+ for(const t of least){if(out.length>=3)break;pick(pool.filter(b=>b.topic===t).concat(pool2.filter(b=>b.topic===t)),'새 분야 넓히기')}
+ for(const b of pool2){if(out.length>=3)break;pick([b],'원에 있는 책')}
+ return out;
+}
+function renderReport(){
+ $('#rKid').innerHTML=kidOptions($('#rKid').value||(S.kids[0]||{}).id);
+ const k=kidById($('#rKid').value);
+ if(!k){$('#report').innerHTML='<div class="panel empty">원아를 등록하면 리포트가 만들어집니다.</div>';return}
+ const per=+$('#rPer').value, d=reportData(k,per);
+ const perTxt=per?`최근 ${per}일 (${ymd(Date.now()-per*DAY)} ~ ${ymd(Date.now())})`:(d.loans.length?`${ymd(d.loans[0].out)} ~ ${ymd(Date.now())}`:'전체 기간');
+ const max=Math.max(1,...Object.values(d.tc));
+ const bars=TK.map(t=>{const n=d.tc[t]||0;return `<div class="bar"><span class="nm">${TOPICS[t].name}<span class="ar">${TOPICS[t].area}</span></span><span class="tr"><i style="--c:${TOPICS[t].color};width:${n/max*100}%"></i></span><span class="n">${n}권</span></div>`}).join('');
+ const obs=(S.notes[k.id]&&S.notes[k.id][per])||autoObs(k,d);
+ const T=d.tops[0]?TOPICS[d.tops[0][0]]:TOPICS.words;
+ const recs=recommend(k,d);
+ const talks=d.talks.slice(-4).reverse();
+ $('#report').innerHTML=`<article class="report" id="reportDoc">
+ <div class="rp-hd"><div class="org">${esc(S.org)} · ${esc(k.cls)}</div><h2>${esc(nick(k.name))}의 독서 성장 리포트</h2><div class="per">${perTxt}</div></div>
+ <div class="rp-bd">
+  <div class="stat"><div><b>${d.loans.length}</b><span>빌려 읽은 책</span></div><div><b>${d.tops.length}</b><span>만난 분야</span></div><div><b>${d.talks.filter(t=>t.who==='원에서').length}</b><span>책 읽고 한 말</span></div><div><b>${d.homeN}</b><span>가정 기록</span></div></div>
+  <div class="rp-sec"><h4>책나무가 자랐어요</h4><div class="rp-two"><div>${treeSvg(d.loans)}</div><div>${bars}</div></div></div>
+  <div class="rp-sec"><h4>책을 읽고 이렇게 말했어요</h4>${talks.length?talks.map(t=>`<div class="quote">"${esc(t.text)}"<small>『${esc(t.book)}』 · ${md(t.at)} · ${t.who}</small></div>`).join(''):'<p class="small muted">반납할 때 아이가 한 말을 한 줄 남기면 여기에 모입니다.</p>'}</div>
+  ${d.liked.length?`<div class="rp-sec"><h4>"좋아요"를 고른 책</h4><p style="margin:0;font-size:14px;line-height:1.7">${[...new Set(d.liked.map(b=>'『'+b.title+'』'))].map(esc).join(' ')}</p></div>`:''}
+  <div class="rp-sec"><h4>선생님 관찰 (누리과정 연계)</h4><div class="obs" contenteditable="true" id="obsText" aria-label="선생님 관찰 글, 눌러서 고칠 수 있음">${esc(obs)}</div><p class="small muted noprint" style="margin:6px 0 0">시연판은 기록을 바탕으로 정해진 문장틀로 씁니다. 실제 서비스에서는 AI가 아이 말과 기록을 읽고 더 자연스럽게 써 드립니다. 글을 눌러 고치면 저장됩니다.</p></div>
+  <div class="rp-sec"><h4>다음에 읽어 볼 책 (우리 원에 있어요)</h4>${recs.length?`<div class="recs">${recs.map(r=>`<div class="rc">${cover(r.b)}${esc(r.b.title)}<span class="why">${r.why} · ${TOPICS[r.b.topic]?TOPICS[r.b.topic].name:''}</span></div>`).join('')}</div>`:'<p class="small muted">원에 있는 책을 거의 다 읽었어요. 새 책을 들여 주세요.</p>'}</div>
+  <div class="rp-sec"><h4>가정에서 해 보세요</h4><p style="margin:0;font-size:15px;line-height:1.6"><b>${esc(T.play)}</b><br><span class="small muted">${esc(T.name)} 책을 좋아하는 ${esc(nick(k.name))}에게 맞춘 놀이입니다. 10분이면 충분해요.</span></p></div>
+  <div class="rp-ft"><span>동심 책나무 시연판 · 중부산동심</span><span>${ymd(Date.now())} 작성</span></div>
+ </div></article>`;
+ $('#obsText').addEventListener('input',e=>{S.notes[k.id]=S.notes[k.id]||{};S.notes[k.id][per]=e.target.innerText;save()});
+}
+
+/* ---------- 가정 ---------- */
+let homeFace={};
+function renderHome(){
+ $('#hKid').innerHTML=kidOptions($('#hKid').value||(S.kids[0]||{}).id);
+ const k=kidById($('#hKid').value);
+ if(!k){$('#homeList').innerHTML='<div class="panel empty">원아를 등록하면 가정 화면을 미리 볼 수 있습니다.</div>';return}
+ const ls=S.loans.filter(l=>l.kidId===k.id).sort((a,b)=>b.out-a.out).slice(0,6);
+ if(!ls.length){$('#homeList').innerHTML=`<div class="panel empty">${esc(nick(k.name))}가 아직 빌린 책이 없습니다.</div>`;return}
+ $('#homeList').innerHTML=ls.map(l=>{const bk=bookById(l.bookId)||{title:'',topic:''},T=TOPICS[bk.topic]||TOPICS.words;return `<div class="panel"><div class="row" style="gap:12px;align-items:flex-start">${cover(bk)}<div style="flex:1"><div style="font-weight:800">${esc(bk.title)}</div><div class="small muted">${md(l.out)} 빌림 · ${l.in?'원에 반납했어요':'지금 집에 있어요'}</div><div style="margin-top:4px">${tag(bk.topic)}</div></div></div>
+ <div class="qbox"><b>함께 이야기해 보세요</b><br>${T.q.map(esc).join('<br>')}</div>
+ ${l.home?`<div class="quote">"${esc(l.home.note)}"<small>${md(l.home.at)} 부모님 기록 · ${FACES[l.home.face]||''}</small></div>`:`<label class="field"><span>아이가 한 말이나 함께 한 일 (한 줄)</span><input data-hnote="${l.id}" placeholder="예: 구름 모양 찾기 놀이를 했어요" autocomplete="off"></label><div class="faces" data-hface="${l.id}">${Object.entries(FACES).map(([f,n])=>`<button class="face" aria-pressed="false" data-f="${f}">${faceSvg(f)}${n}</button>`).join('')}</div><button class="btn block" style="margin-top:10px" data-hsave="${l.id}">선생님께 보내기</button>`}</div>`}).join('');
+}
+
+/* ---------- 스캐너 ---------- */
+let scanner=null,scanMode='',scanBusy=false,sess={kid:null,books:[]};
+function scanMsg(m,c){const e=$('#scanMsg');e.textContent=m;e.className='scanmsg'+(c?' '+c:'')}
+function renderSess(){
+ if(scanMode!=='lend'||!sess.kid){$('#scanSess').innerHTML='';$('#scanDone').textContent='닫기';return}
+ $('#scanDone').textContent='다 빌렸어요';
+ $('#scanSess').innerHTML=`<div class="small muted">${esc(sess.kid.name)}가 빌린 책</div><div class="sess">${sess.books.map(id=>tag((bookById(id)||{}).topic).replace('</span>',' '+esc((bookById(id)||{}).title)+'</span>')).join('')||'<span class="small muted">아직 없음</span>'}</div>`;
+}
+async function openScanner(mode){
+ scanMode=mode;sess={kid:null,books:[]};
+ $('#scanTitle').textContent=mode==='lend'?'카드·책 찍기':'책 바코드 찍기';
+ scanMsg(mode==='lend'?'아이 도서 카드(QR)를 먼저 찍어 주세요. 반납은 책 바코드만 찍으면 됩니다.':'책 뒤 ISBN 바코드(978로 시작)를 화면 가운데에 맞춰 주세요.');
+ renderSess();openSheet('#scanSheet');$('#reader').style.display='';
+ const noCam=m=>{scanMsg(m,'warn');$('#reader').style.display='none';$('#scanSheet details').open=true};
+ if(typeof Html5Qrcode==='undefined'){noCam('카메라 기능을 불러오지 못했습니다. 아래에 번호를 입력해 주세요.');return}
+ try{
+  const F=Html5QrcodeSupportedFormats;
+  scanner=new Html5Qrcode('reader',{formatsToSupport:[F.EAN_13,F.QR_CODE,F.EAN_8,F.CODE_128],verbose:false,experimentalFeatures:{useBarCodeDetectorIfSupported:true}});
+  let last='',lastAt=0;
+  await scanner.start({facingMode:'environment'},{fps:12,qrbox:(w,h)=>({width:Math.floor(Math.min(w*.86,340)),height:Math.floor(Math.min(h*.6,200))})},code=>{if(scanBusy)return;if(code===last&&Date.now()-lastAt<2500)return;last=code;lastAt=Date.now();beep();handleCode(code)},()=>{});
+ }catch(e){noCam('카메라를 열 수 없습니다. 브라우저 주소창의 카메라 권한을 허용한 뒤 다시 열거나, 아래에 번호를 입력해 주세요.')}
+}
+async function closeScanner(){scanBusy=false;closeSheet('#scanSheet');if(scanner){try{await scanner.stop()}catch(e){}try{scanner.clear()}catch(e){}scanner=null}if(sess.kid&&sess.books.length)toast(`${sess.kid.name}: ${sess.books.length}권 대여 완료`);sess={kid:null,books:[]};render()}
+function norm(c){c=String(c).trim().toUpperCase().replace(/[\s-]/g,'');if(/^\d{18}$/.test(c))c=c.slice(0,13);return c}
+function findBookForCode(code){const c=S.books.filter(b=>b.isbn===code||b.code===code);return c.find(b=>!openLoanOf(b.id))||c[0]}
+function handleCode(raw){
+ const code=norm(raw);
+ if(scanMode==='reg'){scanBusy=true;closeScanner();openBookForm(null,code);return}
+ if(code.startsWith('DSK:')){const k=S.kids.find(k=>k.code===code);if(!k){scanMsg('등록되지 않은 카드입니다. [아이]에서 확인해 주세요.','warn');return}sess={kid:k,books:[]};scanMsg(`${nick(k.name)} 안녕! 빌릴 책 바코드를 찍어 주세요.`,'ok');renderSess();return}
+ const all=S.books.filter(b=>b.isbn===code||b.code===code);
+ if(!all.length){scanMsg(`등록되지 않은 책입니다 (${code}). [책] 탭에서 먼저 등록해 주세요.`,'warn');return}
+ if(sess.kid){const av=all.find(b=>!openLoanOf(b.id));
+  if(av){S.loans.push({id:uid('L'),bookId:av.id,kidId:sess.kid.id,out:Date.now(),in:null,talk:'',face:'',home:null});save();sess.books.push(av.id);scanMsg(`『${av.title}』 대여 완료! 더 빌릴 책이 있으면 계속 찍어 주세요.`,'ok');renderSess();return}
+  const mine=all.map(b=>openLoanOf(b.id)).find(l=>l&&l.kidId===sess.kid.id);
+  if(mine&&sess.books.includes(mine.bookId)){scanMsg('방금 빌린 책이에요.','warn');return}
+  if(mine){scanBusy=true;const l=mine;closeScanner().then(()=>openReturn(l.id));return}
+  scanMsg('이 책은 다른 친구가 빌려 갔어요.','warn');return}
+ const l=all.map(b=>openLoanOf(b.id)).find(Boolean);
+ if(l){scanBusy=true;closeScanner().then(()=>openReturn(l.id));return}
+ scanMsg('이미 원에 있는 책입니다. 빌리려면 아이 카드를 먼저 찍어 주세요.','warn');
+}
+
+/* ---------- 반납 ---------- */
+let retId=null,retFace='';
+function openReturn(id){const l=S.loans.find(x=>x.id===id);if(!l)return;retId=id;retFace='';const bk=bookById(l.bookId)||{title:''},k=kidById(l.kidId)||{name:''};
+ $('#retInfo').innerHTML=`${cover(bk,'lg')}<div><div style="font-weight:800;font-size:18px">${esc(bk.title)}</div><div class="muted small" style="margin-top:4px">${esc(k.cls||'')} ${esc(k.name)} · ${md(l.out)} 대여</div><div style="margin-top:6px">${tag(bk.topic)}</div></div>`;
+ $('#retTalk').value='';$('#retFaces').innerHTML=Object.entries(FACES).map(([f,n])=>`<button class="face" aria-pressed="false" data-rf="${f}">${faceSvg(f)}${n}</button>`).join('');openSheet('#retSheet')}
+function doReturn(){const l=S.loans.find(x=>x.id===retId);if(!l)return;l.in=Date.now();l.talk=$('#retTalk').value.trim();l.face=retFace;save();closeSheet('#retSheet');toast(`『${(bookById(l.bookId)||{}).title}』 반납 완료`);render()}
+
+/* ---------- 책 등록 ---------- */
+let bf={id:null,isbn:'',cover:'',topic:'',fromScan:false};
+function setBfCover(){$('#bfCover').innerHTML=cover({title:$('#bfTitle').value||'표지',topic:bf.topic,cover:bf.cover},'lg')}
+function bfTopics(){$('#bfTopic').innerHTML=TK.map(k=>`<button class="chip" style="--c:${TOPICS[k].color}" aria-pressed="${bf.topic===k}" data-tp="${k}">${TOPICS[k].name}<span class="small" style="opacity:.75"> ${TOPICS[k].area}</span></button>`).join('')}
+async function openBookForm(id,isbn){
+ const b=id?bookById(id):null;
+ bf={id:b?b.id:null,isbn:b?b.isbn:(isbn||''),cover:b?b.cover:'',topic:b?b.topic:'',fromScan:!!isbn};
+ $('#bookTitle').textContent=b?'책 정보':'책 등록';
+ $('#bfTitle').value=b?b.title:'';$('#bfAuthor').value=b?b.author:'';$('#bfPub').value=b?b.publisher:'';
+ $('#bfCls').innerHTML=clsOptions(b?b.cls:'')+'<option>공용 책장</option>';if(b&&b.cls)$('#bfCls').value=b.cls;
+ $('#bfIsbn').textContent=bf.isbn?'ISBN '+bf.isbn:(b&&b.code?'자체 번호 '+b.code:'바코드 없는 책 (자체 번호가 붙습니다)');
+ $('#bfDel').hidden=!b;$('#bfNext').hidden=!bf.fromScan;
+ bfTopics();setBfCover();
+ const m=$('#bfMsg');m.className='scanmsg';m.textContent=b?'고칠 내용을 바꾸고 저장하세요.':(bf.isbn?'도서 정보를 찾는 중입니다…':'제목을 적고 분야를 골라 주세요.');
+ openSheet('#bookSheet');
+ if(!b&&bf.isbn){
+  const dup=S.books.filter(x=>x.isbn===bf.isbn);
+  if(dup.length){const d=dup[0];$('#bfTitle').value=d.title;$('#bfAuthor').value=d.author;$('#bfPub').value=d.publisher;bf.topic=d.topic;bf.cover=d.cover;bfTopics();setBfCover();m.className='scanmsg warn';m.textContent=`같은 책이 이미 ${dup.length}권 있어요. 저장하면 한 권 더(복본) 등록됩니다.`;return}
+  const info=await lookupIsbn(bf.isbn);
+  if(info&&info.title){$('#bfTitle').value=info.title;$('#bfAuthor').value=info.author||'';$('#bfPub').value=info.publisher||'';if(info.cover)bf.cover=info.cover;setBfCover();m.className='scanmsg ok';m.textContent='제목·지은이를 자동으로 채웠어요. 분야만 골라 주세요.'}
+  else{m.className='scanmsg warn';m.textContent=S.settings.nl||S.settings.kakao?'자동으로 찾지 못했어요. 제목만 적고 표지 사진을 찍어 주세요.':'제목만 적고 표지 사진을 찍어 주세요. (설정에 국립중앙도서관 무료 인증키를 넣으면 자동으로 채워집니다)'}
+ }
+}
+async function lookupIsbn(isbn){
+ if(!/^97[89]\d{10}$/.test(isbn))return null;
+ const s=S.settings;
+ if(s.nl){try{const r=await fetch(`https://www.nl.go.kr/seoji/SearchApi.do?cert_key=${encodeURIComponent(s.nl)}&result_style=json&page_no=1&page_size=1&isbn=${isbn}`);const j=await r.json();const d=j.docs&&j.docs[0];if(d&&d.TITLE)return{title:d.TITLE,author:d.AUTHOR,publisher:d.PUBLISHER,cover:d.TITLE_URL||''}}catch(e){}}
+ if(s.kakao){try{const r=await fetch('https://dapi.kakao.com/v3/search/book?target=isbn&query='+isbn,{headers:{Authorization:'KakaoAK '+s.kakao}});const j=await r.json();const d=j.documents&&j.documents[0];if(d)return{title:d.title,author:(d.authors||[]).join(', '),publisher:d.publisher,cover:d.thumbnail}}catch(e){}}
+ try{const r=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+isbn);if(r.ok){const j=await r.json();const v=j.items&&j.items[0]&&j.items[0].volumeInfo;if(v)return{title:v.title+(v.subtitle?' '+v.subtitle:''),author:(v.authors||[]).join(', '),publisher:v.publisher||'',cover:v.imageLinks?(v.imageLinks.thumbnail||'').replace('http:','https:'):''}}}catch(e){}
+ return null;
+}
+function saveBook(next){
+ const title=$('#bfTitle').value.trim();
+ if(!title){$('#bfMsg').className='scanmsg warn';$('#bfMsg').textContent='제목을 적어 주세요.';$('#bfTitle').focus();return}
+ if(!bf.topic){$('#bfMsg').className='scanmsg warn';$('#bfMsg').textContent='분야를 하나 골라 주세요. 리포트에 쓰입니다.';return}
+ const data={title,author:$('#bfAuthor').value.trim(),publisher:$('#bfPub').value.trim(),topic:bf.topic,cls:$('#bfCls').value,cover:bf.cover};
+ if(bf.id){Object.assign(bookById(bf.id),data)}
+ else{const dup=bf.isbn&&S.books.some(x=>x.isbn===bf.isbn);S.books.push({id:uid('B'),isbn:bf.isbn,code:(!bf.isbn||dup)?'DSB:'+uid(''):'',added:Date.now(),...data})}
+ save();closeSheet('#bookSheet');toast(`『${title}』 저장했어요`);render();
+ if(next)openScanner('reg');
+}
+function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const w=220,h=Math.round(img.height*w/img.width);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',.72))};img.onerror=()=>res('');img.src=URL.createObjectURL(file)})}
+
+/* ---------- 인쇄 ---------- */
+function printCards(){
+ if(!S.kids.length){toast('원아를 먼저 등록하세요.');return}
+ const cls=[...new Set(S.kids.map(k=>k.cls))];
+ const pick=cls.length>1?prompt('인쇄할 반 이름을 적어 주세요. 비워 두면 전체를 인쇄합니다.\n('+cls.join(', ')+')',''):'';
+ if(pick===null)return;
+ const ks=S.kids.filter(k=>!pick||k.cls===pick.trim());
+ if(!ks.length){toast('그 반에 원아가 없습니다.');return}
+ const pa=$('#printArea');
+ pa.innerHTML=`<div class="cards">${ks.map(k=>`<div class="pcard"><div class="qr" data-pq="${esc(k.code)}"></div><div><div class="org">${esc(S.org)}</div><div class="nm">${esc(k.name)}</div><div class="cl">${esc(k.cls)}</div><div class="hint">동심 책나무 도서 카드<br>책 빌릴 때 먼저 찍어요</div></div></div>`).join('')}</div>`;
+ $$('#printArea [data-pq]').forEach(el=>new QRCode(el,{text:el.dataset.pq,width:256,height:256,correctLevel:QRCode.CorrectLevel.M}));
+ setTimeout(()=>window.print(),400);
+}
+function printReport(){const r=$('#reportDoc');if(!r){toast('리포트가 없습니다.');return}$('#printArea').innerHTML=r.outerHTML;$('#printArea [contenteditable]')&&$('#printArea [contenteditable]').removeAttribute('contenteditable');$$('#printArea .noprint').forEach(e=>e.remove());setTimeout(()=>window.print(),200)}
+
+/* ---------- 예시 데이터 ---------- */
+function loadSample(){
+ if((S.books.length||S.kids.length)&&!confirm('지금 기록을 지우고 예시 데이터로 바꿀까요?'))return;
+ const now=Date.now(),settings=S.settings;
+ S=blank();S.settings=settings;S.org='햇살유치원 (예시)';S.classes=['햇살반','달빛반'];
+ const bk=[['구름빵','백희나','imagine'],['알사탕','백희나','heart'],['강아지똥','권정생','heart'],['무지개 물고기','마르쿠스 피스터','heart'],['팥죽 할멈과 호랑이','박윤규','folk'],['괴물들이 사는 나라','모리스 센닥','imagine'],['배고픈 애벌레','에릭 칼','nature'],['수박 수영장','안녕달','imagine'],['엄마 마중','이태준','heart'],['달님 안녕','하야시 아키코','words'],['사과가 쿵!','다다 히로시','words'],['누가 내 머리에 똥 쌌어?','베르너 홀츠바르트','nature']];
+ bk.forEach(([t,a,tp],i)=>S.books.push({id:'B'+i,isbn:'',code:'DSB:EX'+String(i+1).padStart(2,'0'),title:t,author:a,publisher:'',topic:tp,cls:i%2?'달빛반':'햇살반',cover:'',added:now-70*DAY}));
+ [['하윤','햇살반'],['도윤','햇살반'],['서아','달빛반'],['준우','달빛반']].forEach(([n,c],i)=>S.kids.push({id:'K'+i,name:n,cls:c,code:'DSK:EX0'+(i+1)}));
+ const L=(k,b,o,i,talk,face,home)=>S.loans.push({id:uid('L'),kidId:'K'+k,bookId:'B'+b,out:now-o*DAY,in:i==null?null:now-i*DAY,talk:talk||'',face:face||'',home:home?{note:home[0],face:home[1],at:now-(i==null?o-1:i+1)*DAY}:null});
+ L(0,0,52,48,'구름빵 먹으면 나도 하늘 날 수 있어?','good',['아빠랑 구름 모양 찾기를 했어요. 고래 구름을 찾았대요.','good']);
+ L(0,6,45,41,'애벌레가 나비 되는 거 진짜야?','good',['과일 먹을 때마다 애벌레처럼 하나씩 세면서 먹었어요.','good']);
+ L(0,11,38,35,'두더지 화났어. 근데 웃겨.','good');
+ L(0,1,31,27,'나도 알사탕 먹으면 강아지 말 들려?','good',['자기 전에 오늘 마음 이야기를 나눴어요.','good']);
+ L(0,5,24,20,'','soso');
+ L(0,7,17,13,'수박 수영장에 가고 싶어!','good',['여름 사진을 보며 수박 수영장 그림을 그렸어요.','good']);
+ L(0,3,10,6,'반짝이 비늘 나눠 주면 친구가 생겨.','good',['동생에게 장난감을 나눠 주며 무지개 물고기 이야기를 했어요.','good']);
+ L(0,4,3,null);
+ L(1,5,33,28,'나도 괴물 나라 왕 할래!','good');
+ L(1,0,22,18,'','good',['주말에 함께 빵 만들기 놀이를 했어요.','good']);
+ L(1,10,14,10,'쿵! 또 읽어 줘.','good');
+ L(1,9,8,5,'','soso');
+ L(1,6,2,null);
+ L(2,1,40,36,'구슬 사탕이 말을 해서 신기했어.','good',['할아버지께 알사탕 이야기를 들려드렸어요.','good']);
+ L(2,2,33,29,'강아지똥도 꽃 피우는 데 필요해.','good');
+ L(2,3,26,22,'','good');
+ L(2,8,19,15,'엄마 기다리는 거 나도 알아.','good',['퇴근길에 함께 엄마 마중 놀이를 했어요.','good']);
+ L(2,9,12,9,'달님한테 인사했어.','good');
+ L(2,6,5,null);
+ L(3,4,28,23,'호랑이 무서워. 근데 할머니가 이겼어!','good',['할머니께 옛날이야기를 하나 더 들었어요.','good']);
+ L(3,11,15,12,'','hard');
+ L(3,7,4,null);
+ save();closeSheet('#setSheet');toast('예시 데이터를 넣었어요. [리포트]도 열어 보세요.');showTab(curTab);
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-book],li[data-book]');if(!t)return;
+ const a=t.dataset.act;
+ if(t.dataset.tab){showTab(t.dataset.tab);return}
+ if(t.dataset.ret){openReturn(t.dataset.ret);return}
+ if(t.dataset.rf){retFace=t.dataset.rf;$$('#retFaces .face').forEach(f=>f.setAttribute('aria-pressed',f===t));return}
+ if(t.dataset.tp){bf.topic=t.dataset.tp;bfTopics();setBfCover();return}
+ if(t.dataset.bf!==undefined&&t.classList.contains('chip')){bookFilter=t.dataset.bf;renderBooks();return}
+ if(t.dataset.book){openBookForm(t.dataset.book);return}
+ if(t.dataset.delkid){const k=kidById(t.dataset.delkid);if(k&&confirm(`${k.name} 원아와 독서 기록을 지울까요?`)){S.kids=S.kids.filter(x=>x.id!==k.id);S.loans=S.loans.filter(l=>l.kidId!==k.id);save();render()}return}
+ if(t.dataset.rep){$('#rKid').innerHTML=kidOptions(t.dataset.rep);showTab('report');return}
+ if(t.dataset.f&&t.closest('[data-hface]')){t.closest('[data-hface]').querySelectorAll('.face').forEach(f=>f.setAttribute('aria-pressed',f===t));homeFace[t.closest('[data-hface]').dataset.hface]=t.dataset.f;return}
+ if(t.dataset.hsave){const id=t.dataset.hsave,l=S.loans.find(x=>x.id===id),note=($(`[data-hnote="${id}"]`)||{}).value||'';if(!note.trim()){toast('한 줄만 적어 주세요.');return}l.home={note:note.trim(),face:homeFace[id]||'',at:Date.now()};save();toast('선생님께 보냈어요. 리포트에 담깁니다.');renderHome();return}
+ switch(a){
+  case 'sample':loadSample();break;
+  case 'scanLend':if(!S.kids.length||!S.books.length){toast('먼저 책과 원아를 등록하거나 예시 데이터를 넣어 주세요.');break}openScanner('lend');break;
+  case 'scanReg':openScanner('reg');break;
+  case 'closeScan':closeScanner();break;
+  case 'manualCode':{const v=$('#manualCode').value.trim();if(v){$('#manualCode').value='';handleCode(v.length<=4&&/^\w+$/.test(v)&&scanMode==='lend'?'DSK:'+v:v)}break}
+  case 'newBook':openBookForm(null,'');break;
+  case 'closeBook':closeSheet('#bookSheet');break;
+  case 'saveBook':saveBook(false);break;
+  case 'saveBookNext':saveBook(true);break;
+  case 'delBook':if(bf.id&&confirm('이 책을 지울까요? 독서 기록은 남습니다.')){S.books=S.books.filter(b=>b.id!==bf.id);save();closeSheet('#bookSheet');render()}break;
+  case 'closeRet':closeSheet('#retSheet');break;
+  case 'doReturn':doReturn();break;
+  case 'manualLend':{const k=$('#mKid').value,bid=$('#mBook').value;if(!k||!bid){toast('아이와 책을 골라 주세요.');break}S.loans.push({id:uid('L'),bookId:bid,kidId:k,out:Date.now(),in:null,talk:'',face:'',home:null});save();toast(`『${bookById(bid).title}』 대여 완료`);render();break}
+  case 'addKid':{const n=$('#kName').value.trim(),c=$('#kCls').value;if(!n){toast('이름을 적어 주세요.');$('#kName').focus();break}let code;do{code='DSK:'+Math.random().toString(36).slice(2,7).toUpperCase()}while(S.kids.some(k=>k.code===code));S.kids.push({id:uid('K'),name:n,cls:c,code});save();$('#kName').value='';toast(`${n} 원아를 추가했어요`);render();break}
+  case 'printCards':printCards();break;
+  case 'printReport':printReport();break;
+  case 'closeSet':closeSheet('#setSheet');break;
+  case 'saveSet':S.org=$('#sOrg').value.trim()||'우리 원';S.classes=$('#sCls').value.split(',').map(s=>s.trim()).filter(Boolean);if(!S.classes.length)S.classes=['햇살반'];S.settings.nl=$('#sNl').value.trim();S.settings.kakao=$('#sKakao').value.trim();save();closeSheet('#setSheet');toast('저장했어요');render();break;
+  case 'export':{const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));const x=document.createElement('a');x.href=u;x.download='booktree-'+new Date().toISOString().slice(0,10)+'.json';x.click();break}
+  case 'wipe':if(confirm('이 기기에 저장된 시연 기록을 모두 지울까요?')){const st=S.settings;S=blank();S.settings=st;save();closeSheet('#setSheet');render()}break;
+ }
+});
+$('#btnSettings').addEventListener('click',()=>{$('#sOrg').value=S.org;$('#sCls').value=S.classes.join(', ');$('#sNl').value=S.settings.nl||'';$('#sKakao').value=S.settings.kakao||'';openSheet('#setSheet')});
+$('#bookQ').addEventListener('input',renderBooks);
+$('#rKid').addEventListener('change',renderReport);$('#rPer').addEventListener('change',renderReport);
+$('#hKid').addEventListener('change',renderHome);
+$('#bfTitle').addEventListener('input',()=>{if(!bf.cover)setBfCover()});
+$('#bfPhoto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;bf.cover=await shrink(f);setBfCover();e.target.value=''});
+$('#manualCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('[data-act="manualCode"]').click()}});
+window.addEventListener('afterprint',()=>{$('#printArea').innerHTML=''});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scanSheet').classList.contains('on'))closeScanner();['#bookSheet','#retSheet','#setSheet'].forEach(closeSheet)}});
+render();
+</script>
+</body>
+</html>
