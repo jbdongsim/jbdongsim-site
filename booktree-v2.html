@@ -112,6 +112,14 @@ details.more summary::-webkit-details-marker{display:none}
 .cv span{position:absolute;left:18%;right:12%;top:13%;color:var(--d,#555);font-family:var(--serif);font-weight:700;font-size:10px;line-height:1.3}
 .cv i{position:absolute;left:18%;right:12%;bottom:14%;height:2px;background:var(--gold);opacity:.75}
 img.cv{object-fit:cover;background:#eee}
+.cv .cvimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.cv.hasimg::before{z-index:2}
+.cv.hasimg::after{display:none}
+.cv.hasimg{background:#EDE7DC}
+.cands{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;margin-top:8px}
+.cands button{flex:none;border:2px solid transparent;border-radius:8px;padding:0;background:none;width:64px}
+.cands button img{width:64px;height:90px;object-fit:cover;border-radius:4px;display:block;box-shadow:0 3px 8px rgba(47,58,74,.15)}
+.cands button small{display:block;font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:4px;height:2.5em;overflow:hidden}
 .cv.lg{width:92px;height:124px}.cv.lg span{font-size:13px}
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--p,#eee);color:var(--d,#555)}
 /* 서가 */
@@ -360,7 +368,8 @@ nav.bottom button[aria-current=page]::after{content:"";position:absolute;bottom:
    <div style="flex:1;min-width:0">
     <div class="small muted" id="bfIsbn"></div>
     <div class="scanmsg" id="bfMsg" style="margin:8px 0;font-size:13.5px"></div>
-    <label class="btn ghost sm" style="cursor:pointer">표지 사진 찍기<input type="file" accept="image/*" capture="environment" id="bfPhoto" hidden></label>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn ghost sm" type="button" data-act="findCover">제목으로 표지 찾기</button><label class="btn ghost sm" style="cursor:pointer">표지 사진 찍기<input type="file" accept="image/*" capture="environment" id="bfPhoto" hidden></label></div>
+    <div class="cands" id="bfCands" hidden></div>
    </div>
   </div>
   <label class="field"><span>제목</span><input id="bfTitle" autocomplete="off"></label>
@@ -470,7 +479,8 @@ const ymd=t=>{const d=new Date(t);return d.getFullYear()+'. '+(d.getMonth()+1)+'
 const kidById=id=>S.kids.find(k=>k.id===id), bookById=id=>S.books.find(b=>b.id===id);
 const openLoanOf=bid=>S.loans.find(l=>l.bookId===bid&&!l.in);
 const clsColor=c=>CLSCOL[Math.max(0,S.classes.indexOf(c))%CLSCOL.length];
-function cover(b,cls=''){if(b.cover)return `<img class="cv ${cls}" src="${esc(b.cover)}" alt="" loading="lazy">`;const t=TOPICS[b.topic]||{color:'#B8BCC4',soft:'#E9E6E0',deep:'#555B66'};return `<div class="cv ${cls}" style="--c:${t.color};--p:${t.soft};--d:${t.deep}" aria-hidden="true"><span>${esc(b.title)}</span><i></i></div>`}
+function cover(b,cls=''){const t=TOPICS[b.topic]||{color:'#B8BCC4',soft:'#E9E6E0',deep:'#555B66'};const im=b.cover?`<img class="cvimg" src="${esc(b.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('hasimg');this.remove()">`:'';return `<div class="cv ${cls}${b.cover?' hasimg':''}" style="--c:${t.color};--p:${t.soft};--d:${t.deep}" aria-hidden="true"><span>${esc(b.title)}</span><i></i>${im}</div>`}
+const bigCover=u=>{if(!u)return'';const m=String(u).split('fname=')[1];if(m){try{const f=decodeURIComponent(m);if(/^https?:\/\/t1\.daumcdn\.net\//.test(f))return f.replace(/^http:/,'https:')}catch(e){}}return u};
 function tag(k){const t=TOPICS[k];return t?`<span class="tag" style="--p:${t.soft};--d:${t.deep}">${t.name}</span>`:''}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 function beep(){try{navigator.vibrate&&navigator.vibrate(50);const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.frequency.value=1046;g.gain.value=.07;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.08)}catch(e){}}
@@ -653,6 +663,7 @@ function setBfCover(){$('#bfCover').innerHTML=cover({title:$('#bfTitle').value||
 function bfTopics(){$('#bfTopic').innerHTML=TK.map(k=>`<button class="chip" style="--c:${TOPICS[k].color};--p:${TOPICS[k].soft};--d:${TOPICS[k].deep}" aria-pressed="${bf.topic===k}" data-tp="${k}"><i></i>${TOPICS[k].name} <small>${TOPICS[k].area}</small></button>`).join('')}
 async function openBookForm(id,isbn){
  const b=id?bookById(id):null;
+ $('#bfCands').hidden=true;$('#bfCands').innerHTML='';
  bf={id:b?b.id:null,isbn:b?b.isbn:(isbn||''),cover:b?b.cover:'',topic:b?b.topic:'',fromScan:!!isbn};
  $('#bookTitle').textContent=b?'책 정보':'책 등록';
  $('#bfTitle').value=b?b.title:'';$('#bfAuthor').value=b?b.author:'';$('#bfPub').value=b?b.publisher:'';
@@ -675,9 +686,26 @@ async function lookupIsbn(isbn){
  const s=S.settings;
  if(s.nl){try{const r=await fetch(`https://www.nl.go.kr/seoji/SearchApi.do?cert_key=${encodeURIComponent(s.nl)}&result_style=json&page_no=1&page_size=1&isbn=${isbn}`);const j=await r.json();const d=j.docs&&j.docs[0];if(d&&d.TITLE)return{title:d.TITLE,author:d.AUTHOR,publisher:d.PUBLISHER,cover:d.TITLE_URL||''}}catch(e){}}
  const kk=s.kakao||DEF_KAKAO;
- if(kk){try{const r=await fetch('https://dapi.kakao.com/v3/search/book?target=isbn&query='+isbn,{headers:{Authorization:'KakaoAK '+kk}});const j=await r.json();const d=j.documents&&j.documents[0];if(d)return{title:d.title,author:(d.authors||[]).join(', '),publisher:d.publisher,cover:d.thumbnail}}catch(e){}}
+ if(kk){try{const r=await fetch('https://dapi.kakao.com/v3/search/book?target=isbn&query='+isbn,{headers:{Authorization:'KakaoAK '+kk}});const j=await r.json();const d=j.documents&&j.documents[0];if(d)return{title:d.title,author:(d.authors||[]).join(', '),publisher:d.publisher,cover:bigCover(d.thumbnail)}}catch(e){}}
  return null;
 }
+let coverCands=[];
+async function findCover(){
+ const q=$('#bfTitle').value.trim(),box=$('#bfCands'),m=$('#bfMsg');
+ if(!q){toast('제목을 먼저 적어 주세요.');$('#bfTitle').focus();return}
+ const kk=S.settings.kakao||DEF_KAKAO;if(!kk){toast('설정에서 책 검색 키를 넣어 주세요.');return}
+ m.className='scanmsg';m.textContent='표지를 찾는 중입니다...';
+ try{const r=await fetch('https://dapi.kakao.com/v3/search/book?target=title&size=20&query='+encodeURIComponent(q),{headers:{Authorization:'KakaoAK '+kk}});const j=await r.json();
+  const au=$('#bfAuthor').value.replace(/\s/g,'');
+  coverCands=(j.documents||[]).filter(d=>d.thumbnail);
+  if(au)coverCands.sort((a,b)=>((b.authors||[]).join('').replace(/\s/g,'').includes(au.slice(0,3))?1:0)-((a.authors||[]).join('').replace(/\s/g,'').includes(au.slice(0,3))?1:0));
+  coverCands=coverCands.slice(0,8);
+  if(!coverCands.length){m.className='scanmsg warn';m.textContent='맞는 표지를 찾지 못했어요. 표지 사진을 찍어 주세요.';box.hidden=true;return}
+  m.className='scanmsg ok';m.textContent='맞는 표지를 눌러 주세요.';
+  box.innerHTML=coverCands.map((d,i)=>'<button type="button" data-cand="'+i+'"><img src="'+esc(d.thumbnail)+'" alt="" referrerpolicy="no-referrer"><small>'+esc(d.publisher||'')+'</small></button>').join('');box.hidden=false;
+ }catch(e){m.className='scanmsg warn';m.textContent='인터넷 연결을 확인해 주세요.'}
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cand]');if(!c)return;const d=coverCands[+c.dataset.cand];if(!d)return;bf.cover=bigCover(d.thumbnail);if(!$('#bfAuthor').value.trim())$('#bfAuthor').value=(d.authors||[]).join(', ');if(!$('#bfPub').value.trim())$('#bfPub').value=d.publisher||'';setBfCover();$('#bfCands').hidden=true;$('#bfMsg').className='scanmsg ok';$('#bfMsg').textContent='표지를 넣었습니다. 저장을 눌러 주세요.'});
 function saveBook(next){
  const title=$('#bfTitle').value.trim();
  if(!title){toast('제목을 적어 주세요.');$('#bfTitle').scrollIntoView({block:'center'});$('#bfTitle').focus();return}
@@ -705,12 +733,13 @@ function printCards(){
 function printReport(){const r=$('#reportDoc');if(!r){toast('리포트가 없습니다.');return}$('#printArea').innerHTML=r.outerHTML;const ce=$('#printArea [contenteditable]');if(ce)ce.removeAttribute('contenteditable');$$('#printArea .noprint').forEach(e=>e.remove());setTimeout(()=>window.print(),200)}
 
 /* 예시 데이터 */
+const SAMPLE_CV={"구름빵":{"c":"https://t1.daumcdn.net/lbook/image/5326748?timestamp=20230510140830","p":"한솔수북"},"알사탕":{"c":"https://t1.daumcdn.net/lbook/image/1585808?timestamp=20240305113709","p":"책읽는곰"},"강아지똥":{"c":"https://t1.daumcdn.net/lbook/image/1243255?timestamp=20260609110801","p":"길벗어린이"},"무지개 물고기":{"c":"https://t1.daumcdn.net/lbook/image/1002750?timestamp=20261018111328","p":"시공주니어"},"팥죽 할멈과 호랑이":{"c":"https://t1.daumcdn.net/lbook/image/643646?timestamp=20251216110736","p":"시공주니어"},"괴물들이 사는 나라":{"c":"https://t1.daumcdn.net/lbook/image/647366?timestamp=20260225110838","p":"시공주니어"},"배고픈 애벌레":{"c":"https://t1.daumcdn.net/lbook/image/976352?timestamp=20230216151437","p":"더큰컴퍼니"},"수박 수영장":{"c":"https://t1.daumcdn.net/lbook/image/533265?timestamp=20260514110927","p":"창비"},"엄마 마중":{"c":"https://t1.daumcdn.net/lbook/image/590170?timestamp=20251219110753","p":"보림"},"달님 안녕":{"c":"https://t1.daumcdn.net/lbook/image/975158?timestamp=20261031111330","p":"한림출판사"},"사과가 쿵!":{"c":"https://t1.daumcdn.net/lbook/image/589982?timestamp=20261201111413","p":"보림"},"누가 내 머리에 똥 쌌어?":{"c":"https://t1.daumcdn.net/lbook/image/993402?timestamp=20260909111754","p":"사계절"}};
 function loadSample(){
  if((S.books.length||S.kids.length)&&!confirm('지금 기록을 지우고 예시 데이터로 바꿀까요?'))return;
  const now=Date.now(),settings=S.settings;
  S=blank();S.settings=settings;S.org='햇살유치원 (예시)';S.classes=['햇살반','달빛반'];
  const bk=[['구름빵','백희나','imagine'],['알사탕','백희나','heart'],['강아지똥','권정생','heart'],['무지개 물고기','마르쿠스 피스터','heart'],['팥죽 할멈과 호랑이','박윤규','folk'],['괴물들이 사는 나라','모리스 센닥','imagine'],['배고픈 애벌레','에릭 칼','nature'],['수박 수영장','안녕달','imagine'],['엄마 마중','이태준','heart'],['달님 안녕','하야시 아키코','words'],['사과가 쿵!','다다 히로시','words'],['누가 내 머리에 똥 쌌어?','베르너 홀츠바르트','nature']];
- bk.forEach(([t,a,tp],i)=>S.books.push({id:'B'+i,isbn:'',code:'DSB:EX'+String(i+1).padStart(2,'0'),title:t,author:a,publisher:'',topic:tp,cls:i%2?'달빛반':'햇살반',cover:'',added:now-70*DAY}));
+ bk.forEach(([t,a,tp],i)=>S.books.push({id:'B'+i,isbn:'',code:'DSB:EX'+String(i+1).padStart(2,'0'),title:t,author:a,publisher:(SAMPLE_CV[t]||{}).p||'',topic:tp,cls:i%2?'달빛반':'햇살반',cover:(SAMPLE_CV[t]||{}).c||'',added:now-70*DAY}));
  [['하윤','햇살반'],['도윤','햇살반'],['서아','달빛반'],['준우','달빛반']].forEach(([n,c],i)=>S.kids.push({id:'K'+i,name:n,cls:c,code:'DSK:EX0'+(i+1)}));
  const L=(k,b,o,i,talk,face,home)=>S.loans.push({id:uid('L'),kidId:'K'+k,bookId:'B'+b,out:now-o*DAY,in:i==null?null:now-i*DAY,talk:talk||'',face:face||'',home:home?{note:home[0],face:home[1],at:now-(i==null?o-1:i+1)*DAY}:null});
  L(0,0,52,48,'구름빵 먹으면 나도 하늘 날 수 있어?','good',['아빠랑 구름 모양 찾기를 했어요. 고래 구름을 찾았대요.','good']);
@@ -761,6 +790,7 @@ document.addEventListener('click',e=>{
   case 'manualCode':{const v=$('#manualCode').value.trim();if(v){$('#manualCode').value='';handleCode(v.length<=4&&/^\w+$/.test(v)&&scanMode==='lend'?'DSK:'+v:v)}break}
   case 'newBook':openBookForm(null,'');break;
   case 'closeBook':closeSheet('#bookSheet');break;
+  case 'findCover':findCover();break;
   case 'saveBook':saveBook(false);break;
   case 'saveBookNext':saveBook(true);break;
   case 'delBook':if(bf.id&&confirm('이 책을 지울까요? 독서 기록은 남습니다.')){S.books=S.books.filter(b=>b.id!==bf.id);save();closeSheet('#bookSheet');render()}break;
@@ -792,6 +822,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scanSheet').
 function fbText(){const L=['[영근 책나무 시연판 의견]'];$$('#fbSheet [data-fq]').forEach(g=>{const v=[...g.querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent).join(', ');L.push(g.dataset.fq+': '+(v||'-'))});const tx=$('#fbText').value.trim(),w=$('#fbWho').value.trim();if(tx)L.push('의견: '+tx);if(w)L.push('보낸 분: '+w);return L.join('\n')}
 $('#fbSms').addEventListener('click',e=>{e.preventDefault();location.href='sms:01037522699'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(fbText())});
 var firstVisit=false;try{firstVisit=!localStorage.getItem(KEY)}catch(e){}
+if(/\(예시\)/.test(S.org||'')){let ch=0;S.books.forEach(b=>{const x=SAMPLE_CV[b.title];if(x&&!b.cover&&/^B\d+$/.test(b.id)){b.cover=x.c;if(!b.publisher)b.publisher=x.p;ch=1}});if(ch)save()}
 render();
 if(firstVisit&&!S.books.length&&!S.kids.length){loadSample()}
 window.__ok=1;
