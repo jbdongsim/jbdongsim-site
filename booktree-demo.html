@@ -10,6 +10,9 @@
 <style>
 :root{--navy:#1F2F5C;--navy2:#2C4380;--yellow:#FFC93C;--paper:#F5F3ED;--ink:#1E2230;--muted:#5F6878;--line:#E2DED3;--leaf:#3E8E5A;--warn:#B45309}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+.need{outline:2.5px solid #E5484D;outline-offset:4px;border-radius:12px}
+.err{color:#B42318;font-size:13px;font-weight:700;margin-top:6px}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;word-break:keep-all}
 body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -269,7 +272,7 @@ nav.bottom svg{width:30px;height:26px;padding:2px 4px}
    <label class="field"><span>지은이</span><input id="bfAuthor" autocomplete="off"></label>
    <label class="field"><span>출판사</span><input id="bfPub" autocomplete="off"></label>
   </div>
-  <div class="field"><span>분야 (누리과정 연계)</span><div class="chips" id="bfTopic"></div></div>
+  <div class="field" id="bfTopicWrap"><span>분야 (누리과정 연계, 꼭 하나 골라 주세요)</span><div class="chips" id="bfTopic"></div><div class="err" id="bfTopicErr" hidden>분야를 하나 눌러 주세요. 리포트에 쓰입니다.</div></div>
   <label class="field"><span>있는 곳</span><select id="bfCls"></select></label>
   <div class="grid2">
    <button class="btn danger" data-act="delBook" id="bfDel">삭제</button>
@@ -529,7 +532,7 @@ async function openBookForm(id,isbn){
  $('#bfCls').innerHTML=clsOptions(b?b.cls:'')+'<option>공용 책장</option>';if(b&&b.cls)$('#bfCls').value=b.cls;
  $('#bfIsbn').textContent=bf.isbn?'ISBN '+bf.isbn:(b&&b.code?'자체 번호 '+b.code:'바코드 없는 책 (자체 번호가 붙습니다)');
  $('#bfDel').hidden=!b;$('#bfNext').hidden=!bf.fromScan;
- bfTopics();setBfCover();
+ bfTopics();setBfCover();$('#bfTopicErr').hidden=true;$('#bfTopic').classList.remove('need');$('#bookSheet .box').scrollTop=0;
  const m=$('#bfMsg');m.className='scanmsg';m.textContent=b?'고칠 내용을 바꾸고 저장하세요.':(bf.isbn?'도서 정보를 찾는 중입니다…':'제목을 적고 분야를 골라 주세요.');
  openSheet('#bookSheet');
  if(!b&&bf.isbn){
@@ -551,8 +554,8 @@ async function lookupIsbn(isbn){
 }
 function saveBook(next){
  const title=$('#bfTitle').value.trim();
- if(!title){$('#bfMsg').className='scanmsg warn';$('#bfMsg').textContent='제목을 적어 주세요.';$('#bfTitle').focus();return}
- if(!bf.topic){$('#bfMsg').className='scanmsg warn';$('#bfMsg').textContent='분야를 하나 골라 주세요. 리포트에 쓰입니다.';return}
+ if(!title){toast('제목을 적어 주세요.');$('#bfTitle').scrollIntoView({block:'center'});$('#bfTitle').focus();return}
+ if(!bf.topic){toast('분야를 하나 눌러 주세요.');$('#bfTopicErr').hidden=false;$('#bfTopic').classList.add('need');$('#bfTopicWrap').scrollIntoView({block:'center',behavior:'smooth'});return}
  const data={title,author:$('#bfAuthor').value.trim(),publisher:$('#bfPub').value.trim(),topic:bf.topic,cls:$('#bfCls').value,cover:bf.cover};
  if(bf.id){Object.assign(bookById(bf.id),data)}
  else{const dup=bf.isbn&&S.books.some(x=>x.isbn===bf.isbn);S.books.push({id:uid('B'),isbn:bf.isbn,code:(!bf.isbn||dup)?'DSB:'+uid(''):'',added:Date.now(),...data})}
@@ -617,7 +620,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.tab){showTab(t.dataset.tab);return}
  if(t.dataset.ret){openReturn(t.dataset.ret);return}
  if(t.dataset.rf){retFace=t.dataset.rf;$$('#retFaces .face').forEach(f=>f.setAttribute('aria-pressed',f===t));return}
- if(t.dataset.tp){bf.topic=t.dataset.tp;bfTopics();setBfCover();return}
+ if(t.dataset.tp){bf.topic=t.dataset.tp;bfTopics();setBfCover();$('#bfTopicErr').hidden=true;$('#bfTopic').classList.remove('need');return}
  if(t.dataset.bf!==undefined&&t.classList.contains('chip')){bookFilter=t.dataset.bf;renderBooks();return}
  if(t.dataset.book){openBookForm(t.dataset.book);return}
  if(t.dataset.delkid){const k=kidById(t.dataset.delkid);if(k&&confirm(`${k.name} 원아와 독서 기록을 지울까요?`)){S.kids=S.kids.filter(x=>x.id!==k.id);S.loans=S.loans.filter(l=>l.kidId!==k.id);save();render()}return}
