@@ -131,7 +131,7 @@
     return '<div class="mv"><div class="mv-stage"><button type="button" class="mv-all" aria-label="전체 쪽 목록 보기">▦ 전체 쪽 보기 (' + n + ')</button><button type="button" class="mv-arrow prev" aria-label="이전 쪽">‹</button><img class="mv-img" alt=""><button type="button" class="mv-arrow next" aria-label="다음 쪽">›</button></div>' +
       '<div class="mv-bar"><button type="button" class="mv-prev">← <span class="mv-txt">이전</span></button><b class="mv-num">1 / ' + n + '</b><input type="range" class="mv-range" min="1" max="' + n + '" value="1" aria-label="쪽 이동"><button type="button" class="mv-next"><span class="mv-txt">다음</span> →</button><button type="button" class="mv-big">크게 보기</button></div></div>';
   }
-  function fitImg(img, host) { if (!img || !host || !img.naturalWidth) return; var cs = getComputedStyle(host); var cw = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ch = host.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); if (cw < 50 || ch < 50) return; var s = Math.min(cw / img.naturalWidth, ch / img.naturalHeight); img.style.width = Math.floor(img.naturalWidth * s) + 'px'; img.style.height = Math.floor(img.naturalHeight * s) + 'px'; img.style.maxWidth = 'none'; img.style.maxHeight = 'none'; }
+  function fitImg(img, host, nw, nh) { if (!img || !host) return; nw = nw || img.naturalWidth; nh = nh || img.naturalHeight; if (!nw || !nh) return; var cs = getComputedStyle(host); var cw = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ch = host.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); if (cw < 50 || ch < 50) return; var s = Math.min(cw / nw, ch / nh); img.style.width = Math.floor(nw * s) + 'px'; img.style.height = Math.floor(nh * s) + 'px'; img.style.maxWidth = 'none'; img.style.maxHeight = 'none'; }
   var mvList = [], mvIdx = 0;
   function mvShow(i) {
     if (!mvList.length) return; mvIdx = Math.max(0, Math.min(mvList.length - 1, i));
@@ -226,9 +226,13 @@
   mz.innerHTML = '<div class="mz-top"><div class="mz-cap"></div><button type="button" class="mz-x" aria-label="닫기">×</button></div><div class="mz-stage"><img alt=""></div><button type="button" class="mz-nav mz-prev" aria-label="이전 쪽">‹</button><button type="button" class="mz-nav mz-next" aria-label="다음 쪽">›</button>';
   document.body.appendChild(mz);
   var zImg = mz.querySelector('.mz-stage img'), zCap = mz.querySelector('.mz-cap'), zList = [], zIdx = 0, zTitle = '';
+  var zSeq = 0;
   function zShow(i) {
     zIdx = (i + zList.length) % zList.length; mz.classList.remove('zoom');
-    zImg.style.width = zImg.style.height = zImg.style.maxWidth = zImg.style.maxHeight = ''; zImg.onload = function () { if (!mz.classList.contains('zoom')) fitImg(zImg, mz.querySelector('.mz-stage')); }; zImg.src = zList[zIdx]; if (zImg.complete && zImg.naturalWidth) setTimeout(function () { if (!mz.classList.contains('zoom')) fitImg(zImg, mz.querySelector('.mz-stage')); }, 0); zImg.alt = zTitle + ' ' + (zIdx + 1) + '쪽';
+    var src = zList[zIdx], my = ++zSeq, stage = mz.querySelector('.mz-stage');
+    var pre = new Image(); pre.onload = function () { if (my !== zSeq) return; fitImg(zImg, stage, pre.naturalWidth, pre.naturalHeight); zImg.src = src; }; pre.onerror = function () { if (my === zSeq) zImg.src = src; }; pre.src = src;
+    if (zList.length > 1) { var nx = new Image(); nx.src = zList[(zIdx + 1) % zList.length]; }
+    zImg.alt = zTitle + ' ' + (zIdx + 1) + '쪽';
     zCap.innerHTML = esc(zTitle) + '<small>' + (zList.length > 1 ? (zIdx + 1) + ' / ' + zList.length + ' · 좌우로 넘기고, ' : '') + '누르면 더 크게</small>';
     mz.querySelector('.mz-stage').scrollTop = 0;
   }
