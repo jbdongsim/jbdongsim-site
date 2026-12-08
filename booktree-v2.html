@@ -74,7 +74,7 @@ h3 .cnt{font-size:12px;color:var(--muted);font-weight:600}
 .scanbtn .ic{width:52px;height:52px;border-radius:14px;background:var(--ivory);display:grid;place-items:center;flex:none}
 .scanbtn .ic svg{width:28px;height:28px}
 .scanbtn b{display:block;font-size:17px;letter-spacing:-.02em}
-.scanbtn span{font-size:12.5px;color:var(--muted)}
+.scanbtn>span>span{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
 .scanbtn .arw{margin-left:auto;color:var(--gold);font-size:22px}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
 .kpis div{text-align:center}.kpis div+div{border-left:1px solid rgba(255,255,255,.14)}
@@ -464,7 +464,7 @@ function renderKids(){
 
 /* 리포트 */
 function treeSvg(loans){
- const n=loans.length,s=n>40?.72:n>20?.95:1.25,sp=n>20?12.5:17;
+ const n=loans.length,s=n>40?.72:n>20?.95:n>10?1.25:1.6,sp=n>20?12.5:n>10?17:23;
  const leaves=loans.map((l,i)=>{const bk=bookById(l.bookId)||{};const c=(TOPICS[bk.topic]||{color:'#9AA3AF'}).color;const a=i*137.508*Math.PI/180,r=Math.min(sp*Math.sqrt(i+.5),98);const x=160+r*Math.cos(a),y=100+r*.68*Math.sin(a);const rot=(i*53)%360;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s})"><path d="M0 -12C8 -6 8 6 0 12C-8 6 -8 -6 0 -12Z" fill="${c}" opacity=".93"/><path d="M0 -9V9" stroke="#fff" stroke-opacity=".55" stroke-width="1"/></g>`}).join('');
  return `<svg viewBox="0 0 320 272" role="img" aria-label="읽은 책 ${n}권이 나뭇잎으로 자란 책나무" style="width:100%;max-width:340px;display:block;margin:0 auto">
  <defs><radialGradient id="cn" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#EAF2E6"/><stop offset="1" stop-color="#EAF2E6" stop-opacity="0"/></radialGradient><linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#6E5330"/><stop offset=".6" stop-color="#9A7647"/><stop offset="1" stop-color="#7A5C36"/></linearGradient></defs>
@@ -680,7 +680,7 @@ function loadSample(){
  L(2,3,26,22,'','good');
  L(2,8,19,15,'엄마 기다리는 거 나도 알아.','good',['퇴근길에 함께 엄마 마중 놀이를 했어요.','good']);
  L(2,9,12,9,'달님한테 인사했어.','good');
- L(2,6,5,null);
+ L(2,10,5,null);
  L(3,4,28,23,'호랑이 무서워. 근데 할머니가 이겼어!','good',['할머니께 옛날이야기를 하나 더 들었어요.','good']);
  L(3,11,15,12,'','hard');
  L(3,7,4,null);
