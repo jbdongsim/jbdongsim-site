@@ -90,14 +90,24 @@ textarea{resize:vertical;min-height:72px}
 .guide{font-size:14px;color:var(--ink)}
 .guide ul{margin:6px 0 0;padding-left:18px}
 .guide li{margin:3px 0}
+.ai-badge{grid-column:1/-1;font-size:11px;color:var(--muted);text-align:right}
+.ph-won{font-size:12px;color:var(--muted);font-weight:500}
+.sendbox{margin-top:12px;border:1px solid #E9D9A6;background:#FFF9E6;border-radius:12px;padding:14px 16px;font-size:14px}
+.sendbox[hidden]{display:none}
+.sendbox h3{margin:0 0 6px;font-size:15px;color:var(--navy)}
+.sendbox ol{margin:4px 0 6px;padding-left:20px}
+.sendbox li{margin:2px 0}
+.sendbox .sm{color:var(--muted);font-size:13px;margin:6px 0 0}
+.btn.big{width:100%;padding:13px 14px;font-size:17px}
+.linkout{margin-top:10px;word-break:break-all;background:#F3F5F8;border-radius:8px;padding:8px 10px;font-size:14px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-  <div class="brand">중부산동심 <b>시연판</b></div>
-  <h1>키즈노트 문구 도우미</h1>
+  <div class="brand"><span id="brandName">중부산동심</span> <b id="brandBadge">시연판</b></div>
+  <h1 id="ttl">키즈노트 문구 도우미</h1>
   <p>활동 이름, 사진 설명, 아이들이 한 말만 넣으면 엄마들이 믿고 읽는 알림장 글이 나옵니다. 사진 순서도 함께 잡아 드려요.</p>
   <div class="safe">🔒 사진과 입력한 글은 이 화면 안에서만 쓰이고 어디로도 전송·저장되지 않습니다.</div>
 </div></header>
@@ -111,13 +121,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
       <button class="chip" data-preset="1">🍂 겨울 바깥놀이 (만3세)</button>
       <button class="chip" data-preset="2">🖐️ 밀가루 반죽 촉감놀이 (만1세)</button>
     </div>
-    <p class="note">누르면 칸이 예시로 채워지고, 엄마 화면 미리보기에 바로 보입니다.</p>
+    <p class="note">누르면 칸과 사진이 예시로 채워지고, 엄마 화면 미리보기에 바로 보입니다. 예시 사진은 AI로 만든 그림입니다.</p>
   </section>
 
   <section class="box">
     <h2>1. 오늘 활동</h2>
     <div class="grid3">
-      <div class="field"><label for="cls">반 이름</label><input id="cls" type="text" placeholder="예: 햇살반"></div>
+      <div class="field"><label for="cls">반 이름</label><input id="cls" type="text" placeholder="예: 햇살반" list="clsList"><datalist id="clsList"></datalist></div>
       <div class="field"><label for="age">연령</label>
         <select id="age"><option value="0">만 0세</option><option value="1">만 1세</option><option value="2">만 2세</option><option value="3">만 3세</option><option value="4" selected>만 4세</option><option value="5">만 5세</option></select></div>
       <div class="field"><label for="field">활동 분야</label>
@@ -150,6 +160,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
       <div class="field"><label for="homeq">집에서 물어볼 질문 <span class="h">(비우면 자동)</span></label><input id="homeq" type="text" placeholder="예: 트리에 무슨 색을 붙였어?"></div>
       <div class="field"><label for="emo">이모티콘</label><select id="emo"><option value="1" selected>맨 끝에 1개</option><option value="0">쓰지 않기</option></select></div>
     </div>
+    <div class="field"><label for="sign">끝인사</label><select id="sign"><option value="0">넣지 않기</option><option value="1" selected>반 이름 + 선생님 드림</option></select></div>
   </section>
 
   <section class="box guide">
@@ -161,6 +172,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
       <li><b>배움 한 줄:</b> 놀이가 아이에게 어떤 의미였는지 쉬운 말로 한 줄.</li>
       <li><b>집으로 잇기:</b> 저녁에 물어볼 질문 하나면 엄마와 아이의 대화가 시작돼요.</li>
     </ul>
+  </section>
+
+  <section class="box" id="setup">
+    <h2>우리 원 전용판 주소 만들기 <small>원마다 링크 하나</small></h2>
+    <p class="note" style="margin:0 0 10px">원 이름과 반 이름을 넣으면 그 원 전용 주소가 만들어집니다. 선생님들은 이 주소만 휴대폰 홈 화면에 추가해 쓰면 됩니다.</p>
+    <div class="field"><label for="suWon">원 이름</label><input id="suWon" type="text" placeholder="예: 하늘빛유치원"></div>
+    <div class="field"><label for="suCls">반 이름 <span class="h">(쉼표로 구분)</span></label><input id="suCls" type="text" placeholder="예: 햇살반, 달님반, 별님반"></div>
+    <div class="row-btns"><button class="btn main" id="suMake" type="button">전용판 주소 만들기</button></div>
+    <div class="linkout" id="suOut" hidden></div>
+    <div class="row-btns" id="suBtns" hidden><button class="btn" id="suCopy" type="button">주소 복사</button><a class="btn" id="suOpen" href="#" target="_blank" rel="noopener">전용판 열어 보기</a></div>
   </section>
 </div>
 
@@ -182,14 +203,18 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
   <label for="out" class="sr">완성된 글 (직접 고칠 수 있어요)</label>
   <textarea id="out" spellcheck="false"></textarea>
   <div class="row-btns">
-    <button class="btn main" id="copy" type="button">글 복사하기</button>
+    <button class="btn y big" id="send" type="button">키즈노트로 보내기</button>
+  </div>
+  <div class="sendbox" id="sendBox" hidden role="status"></div>
+  <div class="row-btns">
+    <button class="btn main" id="copy" type="button">글만 복사</button>
     <button class="btn" id="again" type="button">다른 문장으로</button>
     <button class="btn" id="gpt" type="button">ChatGPT 요청문 복사</button>
   </div>
   <ul class="checks" id="checks"></ul>
 </aside>
 </main>
-<footer>중부산동심 · 유아교육 파트너 · 문의 051-900-4777<br>시연판입니다. 실제 원에 맞춰 반 이름·말투·자주 쓰는 활동을 넣어 드릴 수 있어요.</footer>
+<footer id="foot">중부산동심 · 유아교육 파트너 · 문의 051-900-4777<br>시연판입니다. 실제 원에 맞춰 반 이름·말투·자주 쓰는 활동을 넣어 드릴 수 있어요.</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -197,6 +222,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
 var $=function(id){return document.getElementById(id)};
 var TAGS={start:'시작',proc:'과정',face:'표정',end:'마무리'};
 var rows=[];var ver='warm';var seed=0;
+var IMG_BASE='/images/';var QP=new URLSearchParams(location.search);var WON=(QP.get('won')||'').trim().slice(0,40);var CLS=(QP.get('cls')||'').split(',').map(function(s){return s.trim().slice(0,20)}).filter(Boolean);
 
 function hasBatchim(w){var c=(w||'').trim().slice(-1).charCodeAt(0);if(c<0xAC00||c>0xD7A3)return null;return (c-0xAC00)%28!==0;}
 function j(w,a,b){var h=hasBatchim(w);return w+(h===null?a+'('+b+')':(h?a:b));}
@@ -212,7 +238,7 @@ function autoTag(d){d=d||'';
  if(/소개|설명|재료|살펴|이야기 ?나누|둘러앉|준비|약속|처음|동화 ?듣/.test(d))return 'start';
  return 'proc';}
 
-function addRow(desc,img){rows.push({desc:desc||'',img:img||'',tag:desc?autoTag(desc):'proc',manual:false});}
+function addRow(desc,img,file,ai){var r={desc:desc||'',img:img||'',file:file||null,ai:!!ai,tag:desc?autoTag(desc):'proc',manual:false};rows.push(r);return r;}
 function renderRows(){var box=$('photos');box.innerHTML='';
  rows.forEach(function(r,i){var el=document.createElement('div');el.className='ph';
   el.innerHTML='<div class="th"'+(r.img?' style="background-image:url('+r.img+')"':'')+'>'+(r.img?'':(i+1))+'</div>'+
@@ -274,6 +300,7 @@ function build(d,v){if(!d.act)return '';
   else lines.push('아이들의 진지한 모습을 사진으로 전해 드려요.');
   lines.push(homeLine+e);
  }
+ if($('sign').value==='1'&&(d.cls||WON))lines.push((WON&&!d.cls?WON:(WON?WON+' ':'')+d.cls)+' 선생님 드림');
  return lines.filter(Boolean).join('\n');}
 
 function checks(text,d){var out=[];var add=function(ok,msg){out.push('<li class="'+(ok?'ok':'no')+'">'+msg+'</li>')};
@@ -289,10 +316,10 @@ function checks(text,d){var out=[];var add=function(ok,msg){out.push('<li class=
  return out.join('');}
 
 function update(){var d=data();
- $('phCls').textContent=(d.cls||'우리 반')+' 알림장';
+ $('phCls').innerHTML='';$('phCls').textContent=(d.cls||'우리 반')+' 알림장';if(WON){var sw=document.createElement('div');sw.className='ph-won';sw.textContent=WON;$('phCls').appendChild(sw);}
  var t=build(d,ver);if(document.activeElement!==$('out'))$('out').value=t;
  $('phText').textContent=$('out').value;
- var g=$('phGrid');g.innerHTML='';d.photos.forEach(function(r){var p=document.createElement('div');p.className='p'+(r.img?' has':'');if(r.img)p.style.backgroundImage='url('+r.img+')';p.innerHTML='<span></span>';p.querySelector('span').textContent=r.desc||'';g.appendChild(p);});
+ var g=$('phGrid');g.innerHTML='';d.photos.forEach(function(r){var p=document.createElement('div');p.className='p'+(r.img?' has':'');if(r.img)p.style.backgroundImage='url('+r.img+')';p.innerHTML='<span></span>';p.querySelector('span').textContent=r.desc||'';g.appendChild(p);});if(d.photos.some(function(r){return r.ai})){var ab=document.createElement('div');ab.className='ai-badge';ab.textContent='예시 사진은 AI로 만든 그림입니다';g.appendChild(ab);}
  $('phEmpty').style.display=(t||d.photos.length)?'none':'block';
  var o=$('order');if(d.photos.length){o.innerHTML='<b>추천 사진 순서</b> (엄마 화면에 이 순서로 보여요)<ol>'+d.photos.map(function(r){return '<li><span class="tag t-'+r.tag+'">'+TAGS[r.tag]+'</span>'+(r.desc?r.desc.replace(/</g,'&lt;'):'설명 없음')+'</li>'}).join('')+'</ol>'+(d.photos.some(function(r){return r.tag==='proc'})?'':'<p class="tip">과정 사진이 없어요. 손과 얼굴이 보이는 사진을 넣으면 더 믿음이 가요.</p>');}else o.innerHTML='';
  $('qLabel').firstChild.textContent=d.age<=2?'아이들의 소리·몸짓 ':'아이들이 한 말 ';
@@ -305,20 +332,47 @@ function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTi
 function copy(s,m){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast(m)}).catch(function(){var a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(m)}catch(e){toast('복사가 안 되면 글을 길게 눌러 복사해 주세요.')}a.remove();});}
 
 var PRESETS=[
- {cls:'햇살반',age:4,field:'art',act:'크리스마스 트리 꾸미기',photos:['트리 꾸밀 재료 살펴보기','솔방울 냄새 맡는 모습','단추를 색깔별로 붙이는 손','완성한 트리 앞에서 웃는 얼굴','반 친구들 단체 사진'],q:'따가운데 향기 나요\n빨간 단추가 제일 좋아',safety:'글루건은 선생님이 맡고, 아이들은 안전한 풀로 붙였어요.',homeq:'트리에 무슨 색을 붙였어?'},
- {cls:'꽃잎반',age:3,field:'body',act:'겨울 바깥놀이',photos:['나가기 전 약속 이야기 나누기','낙엽 밟으며 소리 듣는 모습','낙엽을 하늘로 뿌리는 모습','볼이 빨개진 채 웃는 얼굴'],q:'바사삭 소리 나요\n낙엽 비가 내려요',safety:'나가기 전 장갑과 모자를 챙기고, 들어와서 손을 깨끗이 씻었어요.',homeq:''},
- {cls:'아기별반',age:1,field:'sense',act:'밀가루 반죽 촉감놀이',photos:['반죽 처음 만져 보기','꾹꾹 눌러 보는 손','반죽을 늘이며 웃는 얼굴'],q:'말랑말랑\n더!',safety:'밀가루 알레르기 여부를 미리 확인하고, 놀이 후 손을 깨끗이 씻었어요.',homeq:''}];
-function load(i){var p=PRESETS[i];$('cls').value=p.cls;$('age').value=p.age;$('field').value=p.field;$('act').value=p.act;$('quotes').value=p.q;$('safety').value=p.safety;$('homeq').value=p.homeq;rows=[];p.photos.forEach(function(s){addRow(s)});renderRows();update();toast('예시를 불러왔어요');}
+ {cls:'햇살반',age:4,field:'art',act:'크리스마스 트리 꾸미기',photos:[['트리 꾸밀 재료 살펴보기','x1'],['솔방울 냄새 맡는 모습','x2'],['단추를 색깔별로 붙이는 손','x3'],['완성한 트리 앞에서 웃는 얼굴','x4'],['반 친구들 단체 사진','x5']],q:'따가운데 향기 나요\n빨간 단추가 제일 좋아',safety:'글루건은 선생님이 맡고, 아이들은 안전한 풀로 붙였어요.',homeq:'트리에 무슨 색을 붙였어?'},
+ {cls:'꽃잎반',age:3,field:'body',act:'겨울 바깥놀이',photos:[['나가기 전 약속 이야기 나누기','w1'],['낙엽 밟으며 소리 듣는 모습','w2'],['낙엽을 하늘로 뿌리는 모습','w3'],['볼이 빨개진 채 웃는 얼굴','w4']],q:'바사삭 소리 나요\n낙엽 비가 내려요',safety:'나가기 전 장갑과 모자를 챙기고, 들어와서 손을 깨끗이 씻었어요.',homeq:''},
+ {cls:'아기별반',age:1,field:'sense',act:'밀가루 반죽 촉감놀이',photos:[['반죽 처음 만져 보기','s1'],['꾹꾹 눌러 보는 손','s2'],['반죽을 늘이며 웃는 얼굴','s3']],q:'말랑말랑\n더!',safety:'밀가루 알레르기 여부를 미리 확인하고, 놀이 후 손을 깨끗이 씻었어요.',homeq:''}];
+function load(i){var p=PRESETS[i];$('cls').value=(CLS[0]||p.cls);$('age').value=p.age;$('field').value=p.field;$('act').value=p.act;$('quotes').value=p.q;$('safety').value=p.safety;$('homeq').value=p.homeq;rows=[];p.photos.forEach(function(s){var r=addRow(s[0],IMG_BASE+'kn-'+s[1]+'.jpg?v=1',null,true);fetch(r.img).then(function(x){return x.blob()}).then(function(b){r.file=new File([b],s[1]+'.jpg',{type:'image/jpeg'})}).catch(function(){});});renderRows();update();toast('예시를 불러왔어요');}
 
 document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){load(+b.dataset.preset)})});
-['cls','age','field','act','quotes','safety','homeq','emo'].forEach(function(id){$(id).addEventListener('input',update);$(id).addEventListener('change',update);});
+['cls','age','field','act','quotes','safety','homeq','emo','sign'].forEach(function(id){$(id).addEventListener('input',update);$(id).addEventListener('change',update);});
 $('out').addEventListener('input',function(){$('phText').textContent=$('out').value;$('checks').innerHTML=checks($('out').value,data());});
 $('addRow').addEventListener('click',function(){addRow('');renderRows();var ins=$('photos').querySelectorAll('input');ins[ins.length-1].focus();});
-$('files').addEventListener('change',function(ev){var fs=[].slice.call(ev.target.files||[]);var left=fs.length;fs.forEach(function(f){var u=URL.createObjectURL(f);var empty=rows.find(function(r){return !r.img});if(empty)empty.img=u;else addRow('',u);});renderRows();update();ev.target.value='';if(left)toast('사진 '+left+'장을 넣었어요. 사진마다 설명을 적어 주세요.');});
+$('files').addEventListener('change',function(ev){var fs=[].slice.call(ev.target.files||[]);var left=fs.length;fs.forEach(function(f){var u=URL.createObjectURL(f);var empty=rows.find(function(r){return !r.img});if(empty){empty.img=u;empty.file=f;empty.ai=false;}else addRow('',u,f);});renderRows();update();ev.target.value='';if(left)toast('사진 '+left+'장을 넣었어요. 사진마다 설명을 적어 주세요.');});
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){ver=b.dataset.v;document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});$('out').blur();update();})});
 $('again').addEventListener('click',function(){seed++;$('out').blur();update();toast('문장을 바꿨어요');});
 $('copy').addEventListener('click',function(){if(!$('out').value.trim()){toast('먼저 활동 이름을 넣어 주세요');return;}copy($('out').value,'글을 복사했어요. 키즈노트에 붙여 넣으세요.');});
 $('gpt').addEventListener('click',function(){copy(gptText(),'ChatGPT에 붙여 넣을 요청문을 복사했어요');});
+function showBox(html){var b=$('sendBox');b.innerHTML=html;b.hidden=false;b.scrollIntoView({block:'nearest',behavior:'smooth'});}
+function photoFiles(){return ordered().filter(function(r){return r.file}).map(function(r,i){var ext=(r.file.type.split('/')[1]||'jpg').replace('jpeg','jpg');return new File([r.file],String(i+1).padStart(2,'0')+'_'+TAGS[r.tag]+'.'+ext,{type:r.file.type||'image/jpeg'});});}
+var NOTE='<p class="sm">글은 이미 복사돼 있어요. 키즈노트가 바깥 프로그램이 직접 글을 올리는 기능을 열어 두지 않아서, 마지막 붙여넣기와 전송만 선생님이 누릅니다.</p>';
+$('send').addEventListener('click',function(){var t=$('out').value.trim();if(!t){toast('먼저 활동 이름을 넣어 주세요');return;}
+ copy(t,'글을 복사했어요');var fl=photoFiles();
+ var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+ if(mobile&&fl.length&&navigator.canShare&&navigator.canShare({files:fl})){
+  navigator.share({files:fl}).catch(function(){});
+  showBox('<h3>휴대폰에서 이렇게 하세요</h3><ol><li>열린 공유 창에서 <b>키즈노트</b>를 누르세요. 안 보이면 "더보기"에서 찾아요.</li><li><b>알림장</b>을 고르고 받을 아이를 선택하세요. 사진은 추천 순서대로 들어가 있어요.</li><li>글 칸을 길게 눌러 <b>붙여넣기</b>.</li><li><b>전송</b> 또는 저녁이면 <b>예약전송</b>.</li></ol>'+NOTE);
+ } else if(fl.length){
+  fl.forEach(function(f,i){setTimeout(function(){var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();},i*350);});
+  setTimeout(function(){window.open('https://www.kidsnote.com/','_blank','noopener');},fl.length*350+200);
+  showBox('<h3>PC에서 이렇게 하세요</h3><ol><li>사진 '+fl.length+'장이 01번부터 순서대로 내려받아졌어요.</li><li>새 창의 키즈노트 웹에서 <b>알림장 &gt; 작성하기</b>를 누르고 받을 아이를 선택하세요.</li><li>내려받은 사진을 한꺼번에 끌어다 놓으세요. 이름 순서대로 들어가요.</li><li>글 칸에 <b>Ctrl+V</b>로 붙여넣고 <b>전송</b> 또는 <b>예약전송</b>.</li></ol>'+NOTE);
+ } else {
+  window.open('https://www.kidsnote.com/','_blank','noopener');
+  showBox('<h3>이렇게 하세요</h3><ol><li>키즈노트에서 <b>알림장 &gt; 작성하기</b>.</li><li>찍어 둔 사진을 위 추천 순서대로 넣으세요.</li><li>글 칸에 붙여넣고 <b>전송</b>.</li></ol>'+NOTE);
+ }});
+$('suMake').addEventListener('click',function(){var w=$('suWon').value.trim();if(!w){toast('원 이름을 넣어 주세요');return;}
+ var c=$('suCls').value.split(/[,，、]/).map(function(s){return s.trim()}).filter(Boolean).join(',');
+ var u=location.origin+location.pathname+'?won='+encodeURIComponent(w)+(c?'&cls='+encodeURIComponent(c):'');
+ $('suOut').textContent=u;$('suOut').hidden=false;$('suBtns').hidden=false;$('suOpen').href=u;});
+$('suCopy').addEventListener('click',function(){copy($('suOut').textContent,'전용판 주소를 복사했어요');});
+if(WON){document.title=WON+' 키즈노트 문구 도우미';$('ttl').textContent=WON+' 키즈노트 문구 도우미';$('brandName').textContent=WON;$('brandBadge').textContent='전용판';
+ $('setup').hidden=true;$('foot').innerHTML='';$('foot').append(WON+' 선생님 전용 · 만든 곳 중부산동심 051-900-4777');
+ CLS.forEach(function(c){var o=document.createElement('option');o.value=c;$('clsList').appendChild(o);});
+ var lastC=null;try{lastC=localStorage.getItem('kn-cls-'+WON)}catch(e){}$('cls').value=lastC||CLS[0]||'';
+ $('cls').addEventListener('change',function(){try{localStorage.setItem('kn-cls-'+WON,$('cls').value)}catch(e){}});}
 var dt=new Date(),wd='일월화수목금토'[dt.getDay()];$('phDate').textContent=(dt.getMonth()+1)+'월 '+dt.getDate()+'일('+wd+')';
 for(var i=0;i<4;i++)addRow('');renderRows();update();
 })();
