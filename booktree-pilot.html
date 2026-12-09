@@ -487,20 +487,20 @@ const KEY='bt_pilot_cache_'+(AUTH&&AUTH.code||'none');
 async function rpc(fn,args){const r=await fetch(SB_URL+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error('net '+r.status);return r.json()}
 let S=blank(),VER=0,BASE={},dirty=false,pushT=null,pushing=false,TOK={};
 function blank(){return {org:'우리 원',classes:['햇살반','달빛반'],books:[],kids:[],loans:[],notes:{},settings:{nl:'',kakao:''},del:{}}}
-function norm(s){s=s||blank();s.notes=s.notes||{};s.settings=s.settings||{};s.del=s.del||{};s.books=s.books||[];s.kids=s.kids||[];s.loans=s.loans||[];s.classes=(s.classes&&s.classes.length)?s.classes:['햇살반'];return s}
-function load(){try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&c.S&&Array.isArray(c.S.books)){VER=c.ver||0;BASE=c.base||{};dirty=!!c.dirty;return norm(c.S)}}catch(e){}return blank()}
+function normS(s){s=s||blank();s.notes=s.notes||{};s.settings=s.settings||{};s.del=s.del||{};s.books=s.books||[];s.kids=s.kids||[];s.loans=s.loans||[];s.classes=(s.classes&&s.classes.length)?s.classes:['햇살반'];return s}
+function load(){try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&c.S&&Array.isArray(c.S.books)){VER=c.ver||0;BASE=c.base||{};dirty=!!c.dirty;return normS(c.S)}}catch(e){}return blank()}
 function cache(){if(PTOK)return;try{localStorage.setItem(KEY,JSON.stringify({S,ver:VER,base:BASE,dirty}))}catch(e){}}
 function sig(o){const c=Object.assign({},o);delete c._u;return JSON.stringify(c)}
 function metaSig(s){return JSON.stringify([s.org,s.classes,s.notes])}
 function stamp(){const now=Date.now(),cur=new Set();['books','kids','loans'].forEach(k=>S[k].forEach(it=>{cur.add(it.id);if(BASE[it.id]!==sig(it))it._u=now}));Object.keys(BASE).forEach(id=>{if(id!=='__meta'&&!cur.has(id))S.del[id]=now});if(BASE.__meta!==metaSig(S))S._mu=now}
 function markBase(s){BASE={};['books','kids','loans'].forEach(k=>s[k].forEach(it=>{BASE[it.id]=sig(it)}));BASE.__meta=metaSig(s)}
-function merge(L,R){const out=norm(JSON.parse(JSON.stringify(R))),del=Object.assign({},R.del||{},L.del||{});out.del=del;['books','kids','loans'].forEach(k=>{const m=new Map();R[k].forEach(it=>m.set(it.id,it));L[k].forEach(it=>{const r=m.get(it.id);if(!r||(it._u||0)>(r._u||0))m.set(it.id,it)});out[k]=[...m.values()].filter(it=>!(del[it.id]&&del[it.id]>=(it._u||0)))});if((L._mu||0)>(R._mu||0)){out.org=L.org;out.classes=L.classes;out.notes=L.notes;out._mu=L._mu}out.settings=L.settings||{};return out}
+function merge(L,R){const out=normS(JSON.parse(JSON.stringify(R))),del=Object.assign({},R.del||{},L.del||{});out.del=del;['books','kids','loans'].forEach(k=>{const m=new Map();R[k].forEach(it=>m.set(it.id,it));L[k].forEach(it=>{const r=m.get(it.id);if(!r||(it._u||0)>(r._u||0))m.set(it.id,it)});out[k]=[...m.values()].filter(it=>!(del[it.id]&&del[it.id]>=(it._u||0)))});if((L._mu||0)>(R._mu||0)){out.org=L.org;out.classes=L.classes;out.notes=L.notes;out._mu=L._mu}out.settings=L.settings||{};return out}
 function applyHome(list){(list||[]).forEach(x=>{const l=S.loans.find(y=>y.id===x.loan);if(l&&(!l.home||(l.home.at||0)<=(x.at||0)))l.home={note:x.note||'',face:x.face||'',at:x.at||Date.now(),art:x.art?'img:'+x.art:''}})}
 function setSync(t){const e=document.getElementById('syncSt');if(e)e.textContent=t||''}
 function save(){if(PTOK)return;stamp();dirty=true;cache();setSync('저장 중…');clearTimeout(pushT);pushT=setTimeout(push,700)}
 function hsh(s){let a=0x811c9dc5,b=0x1b873593;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822519)}return (a>>>0).toString(36)+(b>>>0).toString(36)}
 async function uploadImgs(){const jobs=[];const chk=(o,f)=>{if(o&&typeof o[f]==='string'&&o[f].startsWith('data:image'))jobs.push([o,f,o[f]])};S.books.forEach(b=>chk(b,'cover'));S.loans.forEach(l=>{chk(l,'art');chk(l.home,'art')});if(!jobs.length)return;const items={};jobs.forEach(j=>{j[3]='I'+hsh(j[2]);items[j[3]]=j[2]});const ids=Object.keys(items);for(let i=0;i<ids.length;i+=4){const r=await rpc('bt_img_put',{p_code:AUTH.code,p_pin:AUTH.pin,p_items:ids.slice(i,i+4).map(id=>({id,data:items[id]}))});if(r.error){throw new Error(r.error)}}jobs.forEach(([o,f,v,id])=>{IMG[id]=v;if(o[f]===v)o[f]='img:'+id})}
-async function push(){if(pushing||!AUTH||PTOK){return}pushing=true;let again=false;try{await uploadImgs();for(let i=0;i<4;i++){const snap=JSON.parse(JSON.stringify(S));const r=await rpc('bt_save',{p_code:AUTH.code,p_pin:AUTH.pin,p_data:snap,p_ver:VER});if(r.error){authFail(r.error);return}if(r.ok){VER=r.ver;markBase(snap);dirty=JSON.stringify(S)!==JSON.stringify(snap);again=dirty;cache();setSync(dirty?'저장 중…':'저장됨');return}if(r.conflict){S=merge(S,norm(r.data));VER=r.ver;render()}}}catch(e){setSync('연결되면 저장');clearTimeout(pushT);pushT=setTimeout(push,15000)}finally{pushing=false;if(again){clearTimeout(pushT);pushT=setTimeout(push,300)}}}
+async function push(){if(pushing||!AUTH||PTOK){return}pushing=true;let again=false;try{await uploadImgs();for(let i=0;i<4;i++){const snap=JSON.parse(JSON.stringify(S));const r=await rpc('bt_save',{p_code:AUTH.code,p_pin:AUTH.pin,p_data:snap,p_ver:VER});if(r.error){authFail(r.error);return}if(r.ok){VER=r.ver;markBase(snap);dirty=JSON.stringify(S)!==JSON.stringify(snap);again=dirty;cache();setSync(dirty?'저장 중…':'저장됨');return}if(r.conflict){S=merge(S,normS(r.data));VER=r.ver;render()}}}catch(e){setSync('연결되면 저장');clearTimeout(pushT);pushT=setTimeout(push,15000)}finally{pushing=false;if(again){clearTimeout(pushT);pushT=setTimeout(push,300)}}}
 const IMG={},IMGQ=new Set();let imgT=null;const BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 function isrc(v){if(!v||!String(v).startsWith('img:'))return v||'';const id=v.slice(4);if(IMG[id])return IMG[id];IMGQ.add(id);clearTimeout(imgT);imgT=setTimeout(fetchImgs,30);return BLANK}
 async function fetchImgs(){const ids=[...IMGQ].filter(i=>!IMG[i]);IMGQ.clear();if(!ids.length)return;for(let i=0;i<ids.length;i+=40){const part=ids.slice(i,i+40);try{const r=await rpc('bt_img_get',{p_code:AUTH?AUTH.code:'',p_pin:AUTH?AUTH.pin:'',p_token:PTOK||null,p_ids:part});const it=(r&&r.items)||{};part.forEach(id=>{IMG[id]=it[id]||BLANK})}catch(e){}}render()}
@@ -923,13 +923,13 @@ async function boot(){
   ['#btnSettings','.fbbtn','#plinkBtn'].forEach(s=>{const e=$(s);if(e)e.hidden=true});
   const lead=$('#homeLead');if(lead)lead.textContent='우리 아이가 원에서 빌린 책입니다. 함께 이야기해 보고, 아이가 한 말을 한 줄 남겨 주세요.';
   const eb=$('#tab-home .eyebrow');if(eb)eb.textContent='부모님 화면';
-  try{const r=await rpc('bt_parent_view',{p_token:PTOK});if(!r.ok){document.querySelector('main, body').insertAdjacentHTML('afterbegin','<div class="card empty" style="margin:20px">링크가 맞지 않거나 만료되었습니다. 선생님께 다시 받아 주세요.</div>');return}S=norm(r.data);applyHome(r.home)}catch(e){toast('인터넷 연결을 확인해 주세요.')}
+  try{const r=await rpc('bt_parent_view',{p_token:PTOK});if(!r.ok){document.querySelector('main, body').insertAdjacentHTML('afterbegin','<div class="card empty" style="margin:20px">링크가 맞지 않거나 만료되었습니다. 선생님께 다시 받아 주세요.</div>');return}S=normS(r.data);applyHome(r.home)}catch(e){toast('인터넷 연결을 확인해 주세요.')}
   showTab('home');return}
  if(!AUTH){render();showLogin();return}
  S=load();render();setSync(dirty?'저장 대기':'');
  try{const r=await rpc('bt_load',{p_code:AUTH.code,p_pin:AUTH.pin});if(r.error){authFail(r.error);return}
   TOK=r.tokens||{};
-  if(r.data){const srv=norm(r.data);S=dirty?merge(S,srv):srv;VER=r.ver}else{VER=0;if(!dirty){S=blank();S.org=r.name||'우리 원'}}
+  if(r.data){const srv=normS(r.data);S=dirty?merge(S,srv):srv;VER=r.ver}else{VER=0;if(!dirty){S=blank();S.org=r.name||'우리 원'}}
   applyHome(r.home);if(!dirty)markBase(S);cache();render();setSync('저장됨');if(dirty||!r.data){dirty=true;push()}
  }catch(e){setSync('오프라인 · 연결되면 저장')}
 }
