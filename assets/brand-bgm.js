@@ -11,6 +11,12 @@
   var MON = new Date(Date.now()+9*3600e3).getUTCMonth()+1, WINTER = (MON===12 || MON<=2);
   var KEY='jb-brandbgm', SRC = WINTER ? '/assets/jbdongsim-brandsong-winter2.mp3?v=1' : '/assets/jbdongsim-brandsong.mp3?v=1', VOL=0.32;
   var off=false; try{ off = localStorage.getItem(KEY)==='off'; }catch(e){}
+  /* 2026-12-09 대표님 요청: 휴대폰이 진동·무음(음소거) 모드면 브랜드송이 안 나오고, 벨소리 모드일 때만 나오게
+     - 아이폰(iOS 17 이상, 사파리): 오디오 세션을 'ambient'로 두면 옆면 무음 스위치를 따름 → 무음이면 소리 안 남
+     - 다른 영상·음악을 직접 틀 때는 'auto'로 돌려 그 소리는 정상으로 나오게
+     - 안드로이드·PC는 웹에서 벨소리/진동 상태를 알 수 있는 방법이 없음(브라우저 제한) */
+  function amb(on){ try{ if(navigator.audioSession) navigator.audioSession.type = on ? 'ambient' : 'auto'; }catch(e){} }
+  amb(true);
   var a=new Audio(); a.src=SRC; a.loop=true; a.preload='none'; /* 2026-12-08 점검: 재생할 때만 노래 파일을 받음(첫 화면 데이터 1.6MB 절약) */ a.volume=VOL; a.setAttribute('data-brandbgm','1');
   /* 2026-12-06 대표님 요청: 메뉴를 옮길 때 끊김을 줄임
      - 떠나는 순간 위치와 시각을 함께 저장 → 새 페이지에서는 흐른 시간만큼 앞으로 이어서 재생(같은 소절 반복 없음)
@@ -37,11 +43,11 @@
   function ui(){ var on=!a.paused; b.classList.toggle('on', on); b.querySelector('.st').textContent = on ? 'ON' : (off ? 'OFF' : '▶'); b.setAttribute('aria-label', on ? '브랜드송 배경음악 끄기' : '브랜드송 배경음악 켜기'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   function place(){ var d=document.querySelector('nav.dock'), bt=16; if(d){ var r=d.getBoundingClientRect(); if(r.height && getComputedStyle(d).display!=='none') bt=Math.max(16, innerHeight - r.top + 12); } b.style.bottom=bt+'px'; }
   function others(){ return [].slice.call(document.querySelectorAll('audio,video')).some(function(m){ return m!==a && !m.paused && !m.muted && !m.ended; }); }
-  function play(){ if(off || others()) return; var p=a.play(); if(p&&p.catch) p.catch(function(){ wait(); }); }
+  function play(){ if(off || others()) return; amb(true); var p=a.play(); if(p&&p.catch) p.catch(function(){ wait(); }); }
   function wait(){ if(waiting) return; waiting=true; var go=function(e){ if(e && e.target && e.target.closest && e.target.closest('.jb-bbgm')) return; rm(); waiting=false; play(); }; var rm=function(){ ['pointerdown','keydown','touchend'].forEach(function(t){ removeEventListener(t,go,true); }); }; ['pointerdown','keydown','touchend'].forEach(function(t){ addEventListener(t,go,true); }); }
-  b.addEventListener('click', function(){ if(a.paused){ off=false; try{localStorage.removeItem(KEY);}catch(e){} yielded=false; var p=a.play(); if(p&&p.catch) p.catch(function(){}); } else { off=true; try{localStorage.setItem(KEY,'off');}catch(e){} a.pause(); } ui(); });
+  b.addEventListener('click', function(){ if(a.paused){ off=false; try{localStorage.removeItem(KEY);}catch(e){} yielded=false; amb(true); var p=a.play(); if(p&&p.catch) p.catch(function(){}); } else { off=true; try{localStorage.setItem(KEY,'off');}catch(e){} a.pause(); } ui(); });
   a.addEventListener('play', ui); a.addEventListener('pause', ui);
-  document.addEventListener('play', function(e){ if(document.hidden){ try{ e.target.pause(); }catch(_){} return; } var m=e.target; if(m!==a && m.tagName && !m.muted){ if(!a.paused){ yielded=true; a.pause(); } } }, true);
+  document.addEventListener('play', function(e){ if(document.hidden){ try{ e.target.pause(); }catch(_){} return; } var m=e.target; if(m!==a && m.tagName && !m.muted){ amb(false); if(!a.paused){ yielded=true; a.pause(); } } }, true);
   var resumeT; function maybeResume(){ clearTimeout(resumeT); resumeT=setTimeout(function(){ if(yielded && !off && !others()){ yielded=false; play(); } }, 600); }
   document.addEventListener('pause', function(e){ if(e.target!==a) maybeResume(); }, true);
   document.addEventListener('ended', function(e){ if(e.target!==a) maybeResume(); }, true);
@@ -60,10 +66,10 @@
   function mediaOpen(){ var fs=document.querySelectorAll('iframe'); for (var i=0;i<fs.length;i++){ var f=fs[i], r=f.getBoundingClientRect(); if (r.width>120 && r.height>80 && /youtube|youtu\.be|vimeo|drive\.google|tv\.naver|tiktok|instagram/.test(f.src||'')) return true; } return false; }
   var mPaused=false;
   /* 음소거로 시작한 영상의 소리를 켜면(소리 켜기 버튼) 브랜드송 멈춤 */
-  document.addEventListener('volumechange', function(e){ var t=e.target; if (t===a || !t.tagName) return; if (!t.muted && !t.paused && t.volume>0 && !a.paused) { yielded=true; a.pause(); } }, true);
+  document.addEventListener('volumechange', function(e){ var t=e.target; if (t===a || !t.tagName) return; if (!t.muted && !t.paused && t.volume>0) { amb(false); if(!a.paused){ yielded=true; a.pause(); } } }, true);
   setInterval(function(){ var m=modalOpen(); var want = m ? 'none' : ''; if (b.style.display !== want) b.style.display = want;
     var md = m && (mediaOpen() || others());
-    if (md) { if (!a.paused) { mPaused=true; a.pause(); } }
+    if (md) { amb(false); if (!a.paused) { mPaused=true; a.pause(); } }
     else if (mPaused) { mPaused=false; if (!off && !others()) play(); }
     else if (!m && yielded && !off && !document.hidden && !others()) { yielded=false; play(); }
   }, 400);
