@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noai,noimageai">
+<meta name="theme-color" content="#12294A">
+<meta name="description" content="ChatGPT에 붙여 쓰는 우리 원 알림장 요청문. 한 번 붙여 두면 매일 활동과 아이 말만 보내면 됩니다.">
+<title>알림장 AI 요청문 카드 | 중부산동심</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#12294A;--yellow:#F7C948;--paper:#F7F4EE;--line:#E3DDD1;--ink:#1F2A3A;--muted:#5B6B82;--red:#B23A3A;--green:#2F7D5B;--sans:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;word-break:keep-all}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 40px}
+.head{background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px}
+.head .b{font-size:13px;opacity:.85}
+.head h1{margin:4px 0 6px;font-size:clamp(22px,4.6vw,30px);line-height:1.3}
+.head p{margin:0;color:#D5DEEA;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.step b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+.sec h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.sec .d{margin:0 0 10px;color:var(--muted);font-size:14px}
+pre{white-space:pre-wrap;word-break:keep-all;font-family:var(--sans);font-size:14.5px;line-height:1.7;background:#F6F7F9;border:1px solid #E5E9EF;border-radius:12px;padding:14px;margin:0}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:15px;margin-top:10px}
+.btn.y{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.btn.w{background:#fff;color:var(--navy)}
+.warn{border:1px solid #F0C9C9;background:#FDF3F3;border-radius:14px;padding:12px 16px;margin-top:14px;font-size:14.5px}
+.warn b{color:var(--red)}
+.warn ul{margin:4px 0 0;padding-left:18px}
+.tip{font-size:14px;color:var(--muted);margin-top:10px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.links a{color:var(--navy);font-weight:600;font-size:15px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media print{body{background:#fff;font-size:12.5px}.wrap{padding:0;max-width:none}.btn,.links,.toast,.noprint{display:none!important}.head{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:14px 16px}.sec,.step,.warn{break-inside:avoid;padding:10px 12px;margin-top:8px}pre{font-size:12px;padding:10px;line-height:1.55}.steps{grid-template-columns:repeat(3,1fr);margin:8px 0}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="b" id="brand">중부산동심 · 견본</div>
+    <h1 id="ttl">우리 원 알림장 AI 요청문 카드</h1>
+    <p>ChatGPT나 제미나이에 한 번 붙여 두면, 다음부터는 활동과 아이 말만 보내면 우리 원 말투로 알림장 글이 나옵니다.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step"><b>1. 처음 한 번</b>아래 "기본 요청문"을 복사해 ChatGPT 새 대화에 붙여넣고 보내요.</div>
+    <div class="step"><b>2. 매일</b>같은 대화창에 "오늘 양식"만 채워서 보내요.</div>
+    <div class="step"><b>3. 키즈노트</b>나온 글을 한 번 읽고 고친 뒤 붙여넣고, 사진은 키즈노트에서 골라요.</div>
+  </div>
+
+  <div class="sec">
+    <h2>기본 요청문 <span style="font-weight:500;color:var(--muted);font-size:13px">(처음 한 번)</span></h2>
+    <p class="d">대화창 이름을 "알림장"으로 바꿔 두면 매일 찾기 쉬워요.</p>
+<pre id="base"></pre>
+    <button class="btn y" data-copy="base" type="button">기본 요청문 복사</button>
+  </div>
+
+  <div class="sec">
+    <h2>오늘 양식 <span style="font-weight:500;color:var(--muted);font-size:13px">(매일)</span></h2>
+    <p class="d">모르는 칸은 비워 두세요. 아이 말 한 마디가 글을 가장 믿음 가게 만들어요.</p>
+<pre id="daily"></pre>
+    <button class="btn" data-copy="daily" type="button">오늘 양식 복사</button>
+  </div>
+
+  <div class="warn">
+    <b>꼭 지켜 주세요</b>
+    <ul>
+      <li>아이 얼굴이 나온 사진을 AI에 올리지 않아요. 사진은 말로 적어 주세요.</li>
+      <li>아이 실명, 생년월일, 건강 정보는 넣지 않아요.</li>
+      <li>AI 글을 그대로 보내지 말고 한 번 읽고, 실제로 없던 일이 들어갔으면 지워요.</li>
+    </ul>
+  </div>
+
+  <p class="tip noprint">ChatGPT "프로젝트"나 "맞춤 설정"에 기본 요청문을 넣어 두면 새 대화에서도 매번 붙일 필요가 없어요.</p>
+  <div class="links noprint">
+    <a id="toolLink" href="kidsnote-helper.html">AI 없이 바로 쓰는 글 도우미 ›</a>
+    <button class="btn w" type="button" onclick="print()" style="margin-top:0">카드 인쇄</button>
+  </div>
+  <footer id="foot">만든 곳 중부산동심 · 유아교육 파트너 · 051-900-4777</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var QP=new URLSearchParams(location.search);var WON=(QP.get('won')||'').trim().slice(0,40);
+var CLS=(QP.get('cls')||'').split(',').map(function(s){return s.trim().slice(0,20)}).filter(Boolean);
+var won=WON||'우리 원';var c0=CLS[0]||'○○반';
+var base='너는 '+won+' 선생님의 키즈노트 알림장 작성을 돕는 도우미야. 앞으로 내가 오늘 양식을 보내면 아래 규칙대로 써 줘.\n\n'+
+'[말투]\n- 따뜻하고 차분한 해요체. 과장하거나 호들갑스럽지 않게.\n- 느낌표는 2개 이하, 이모티콘은 맨 끝에 1개만.\n\n'+
+'[구성] 5~6줄\n1. 오늘 한 활동 한 줄\n2. 아이들이 실제로 한 말이나 행동 (내가 준 그대로)\n3. 이 놀이가 아이에게 어떤 배움이었는지 쉬운 말로 한 줄\n4. 안전·위생 한 줄 (내가 적었을 때만)\n5. 집에서 아이에게 물어볼 질문 한 줄\n6. 끝인사: "'+won+' (반 이름) 선생님 드림"\n\n'+
+'[꼭 지킬 것]\n- 아이 이름은 쓰지 않기. 특정 아이를 다른 아이와 비교하거나 평가하지 않기.\n- 내가 주지 않은 사실은 지어내지 않기. 모르면 빼기.\n- 만 0~2세 반이면 "말" 대신 소리·몸짓·표정으로 표현하기.\n- 맞춤법과 띄어쓰기 확인하기.\n\n'+
+'[결과]\n- 알림장 글 1개, 그리고 3줄짜리 짧은 버전 1개.\n- 마지막에 키즈노트에 올릴 사진 순서를 한 줄로 추천해 줘. (시작 → 과정 → 표정 → 마무리)\n\n'+
+'사진은 올리지 않을게. 내가 적은 사진 설명만 보고 써 줘. 이해했으면 "준비됐어요"라고만 답해 줘.';
+var daily='[오늘 알림장]\n반: '+(CLS.length?CLS.join(' / ')+' 중 하나':c0)+' (만 ○세)\n활동: \n아이들 말: \n아이들 모습·사진 설명 (선택): \n안전·위생 (선택): ';
+$('base').textContent=base;$('daily').textContent=daily;
+if(WON){document.title=WON+' 알림장 AI 요청문 카드';$('ttl').textContent=WON+' 알림장 AI 요청문 카드';$('brand').textContent=WON+' 선생님 전용';
+ $('toolLink').href='kidsnote-helper.html'+location.search;}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},1800);}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var s=$(b.dataset.copy).textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast('복사했어요. ChatGPT에 붙여넣으세요.')}).catch(function(){var a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('복사했어요')}catch(e){toast('글을 길게 눌러 복사해 주세요.')}a.remove();});});});
+})();
+</script>
+</body>
+</html>
