@@ -327,7 +327,9 @@
     '.xm-snow{position:absolute;top:-12px;z-index:2;border-radius:50%;background:#fff;pointer-events:none;animation:xmFall linear infinite}' +
     '@keyframes xmFall{to{transform:translate3d(40px,1300px,0)}}' +
     '@media(max-width:680px){.xm-badge{font-size:12.5px;gap:8px;padding:6px 12px 6px 8px}.xm-badge b{font-size:16px}}' +
-    '@media(prefers-reduced-motion:reduce){.xm-snow{display:none}}';
+    '@media(prefers-reduced-motion:reduce){.xm-snow{display:none}}' +
+    /* 2026-12-10 대표님 요청: 실사 스킨에는 초록 펠트 트리 아이콘이 어울리지 않아 모두 숨김 */
+    'html:root body .tn-layer img,html:root body .tn-band img,html:root body .tn-ground img,html:root body .sn-tree,html:root body svg.tr{display:none!important}';
   var st = document.createElement('style'); st.id = 'season-style-xmas-preview'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
   /* 2026-12-10 대표님 요청: 넓은 PC 화면에서 사진 위·아래가 잘려 트리 별이 안 보이고 트리가 오른쪽으로 치우치던 문제
