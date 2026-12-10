@@ -332,6 +332,9 @@
     'html:root body .home-hero h1,html:root body .home-hero p,html:root body .home-hero .lead,html:root body .home-hero .eyebrow,html:root body .phero h1,html:root body .phero h2,html:root body .phero p,html:root body .phero .eyebrow{text-shadow:0 2px 8px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}' +
     '.xm-badge b{white-space:nowrap}.xm-badge{background:rgba(6,10,34,.7)}}' +
     '@media(prefers-reduced-motion:reduce){.xm-snow{display:none}}' +
+    /* 2026-12-10 대표님 요청: 카테고리 그림이 스킨 위에 떠 보이지 않게 얇은 흰 테두리 */
+    'html:root body .phero .phero-art>img{border:4px solid rgba(255,255,255,.95)!important;box-sizing:border-box;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 18px 40px -18px rgba(0,0,0,.6)!important}' +
+    '@media(max-width:680px){html:root body .phero .phero-art>img{border-width:3px!important}}' +
     /* 2026-12-10 대표님 요청: 실사 스킨에는 초록 펠트 트리 아이콘이 어울리지 않아 모두 숨김 */
     'html:root body .tn-layer img,html:root body .tn-band img,html:root body .tn-ground img,html:root body .sn-tree,html:root body svg.tr{display:none!important}';
   var st = document.createElement('style'); st.id = 'season-style-xmas-preview'; st.textContent = css;
