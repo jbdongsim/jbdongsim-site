@@ -35,7 +35,7 @@
       '.home-hero h1 em,.phero h1 em{color:#F7C948!important}' +
       '.home-hero .eyebrow,.phero .eyebrow{color:#F7C948!important}.home-hero .eyebrow::before,.phero .eyebrow::before{background:#F7C948!important}' +
       '.home-hero .btn-ghost,.phero .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.1)!important}' +
-      'footer{background:linear-gradient(rgba(14,18,52,.80),rgba(10,13,40,.90)),url(' + BG + ') ' + (NY ? '80%' : '75%') + ' center/cover no-repeat,#12163c!important}' /* 2026-12-07 대표님 요청: 맨 아래 연락처 칸도 스킨 사진으로 */ +
+      /* 2026-12-10 대표님 지시: 스킨이 바뀌면 하단(연락처 칸)도 카테고리·휴대폰까지 모두 메인 하단과 같게 */ 'html:root body:not(#_x) footer>.tn-layer{display:none!important}' + 'html:root body:not(#_x) footer{background:linear-gradient(rgba(14,18,52,.80),rgba(10,13,40,.90)),url(' + BG + ') ' + (NY ? '80%' : '75%') + ' center/cover no-repeat,#12163c!important}' /* 2026-12-07 대표님 요청: 맨 아래 연락처 칸도 스킨 사진으로 */ +
       '.ny-badge{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 18px 8px 10px;border:1px solid rgba(247,201,72,.55);border-radius:999px;background:rgba(10,14,45,.45);color:#FBE7A6;font-size:15px;font-weight:700;letter-spacing:.02em;position:relative;z-index:2}' +
       '.ny-badge b{font-family:"Nanum Myeongjo","Batang","Noto Serif KR",serif;font-size:22px;color:#F7C948;letter-spacing:.18em;font-weight:800}' +
       '.ny-seal{position:absolute;right:3.5%;top:7%;z-index:2;writing-mode:vertical-rl;font-family:"Nanum Myeongjo","Batang","Noto Serif KR",serif;font-size:52px;font-weight:800;letter-spacing:.12em;color:#FFE7A8;text-shadow:0 2px 18px rgba(255,170,60,.65),0 0 2px rgba(0,0,0,.4);pointer-events:none}' +
@@ -82,7 +82,7 @@
       '.home-hero .sub,.home-hero p,.phero p,.phero .sub,.phero .lead{color:#3E4F69!important}' +
       '.home-hero .btn-ghost,.phero .btn-ghost{color:#12294A!important;border-color:rgba(18,41,74,.4)!important;background:rgba(255,255,255,.75)!important}' +
       '.home-hero .who,.home-hero .who *{color:#12294A}.home-hero .who a{background:rgba(255,255,255,.75)!important;border-color:rgba(18,41,74,.18)!important}' +
-      'footer{background:linear-gradient(rgba(16,28,58,.82),rgba(12,22,48,.92)),url(' + IMG + ') 70% center/cover no-repeat,#14304F!important}' +
+      'html:root body:not(#_x) footer>.tn-layer{display:none!important}' + 'html:root body:not(#_x) footer{background:linear-gradient(rgba(16,28,58,.82),rgba(12,22,48,.92)),url(' + IMG + ') 70% center/cover no-repeat,#14304F!important}' +
       '@media(max-width:1180px){.home-hero,.phero{background-size:auto 560px!important;background-position:70% top!important}}';
     var st = document.createElement('style'); st.id = 'season-style'; st.textContent = css;
     (document.head || document.documentElement).appendChild(st);
@@ -143,7 +143,7 @@
       '.home-hero .sub,.phero p,.phero .sub,.phero .lead{color:#4A5D78!important}' +
       '.home-hero .btn-ghost,.phero .btn-ghost{color:#12294A!important;border-color:rgba(18,41,74,.4)!important;background:rgba(255,255,255,.7)!important}' +
       '.home-hero .who,.home-hero .who *{color:#12294A}.home-hero .who a{background:rgba(255,255,255,.75)!important;border-color:rgba(18,41,74,.18)!important}' +
-      'footer{background:linear-gradient(rgba(16,36,64,.80),rgba(12,28,52,.90)),url(/images/season/winter-snowfield.jpg?v=1) 70% center/cover no-repeat,#14304F!important}';
+      'html:root body:not(#_x) footer>.tn-layer{display:none!important}' + 'html:root body:not(#_x) footer{background:linear-gradient(rgba(16,36,64,.80),rgba(12,28,52,.90)),url(/images/season/winter-snowfield.jpg?v=1) 70% center/cover no-repeat,#14304F!important}';
   }
 
   // 배경 색은 첫 화면이 그려지기 전에 바로 적용 (깜박임 방지)
