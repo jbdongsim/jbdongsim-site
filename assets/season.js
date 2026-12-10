@@ -309,9 +309,11 @@
   var mdX = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 10);
   if (!q && mdX >= '12-14' && mdX <= '12-27') q = 'xmas2'; /* 2026-12-07 대표님 지시(수정): 12/14~12/27 실사 크리스마스(시안 A) 기본 적용, 매년 */
   if (q !== 'xmas2' && q !== 'xmas3') return;
-  var BG = q === 'xmas2' ? '/images/season/xmas-street.jpg?v=1' : '/images/season/xmas-kinder.jpg?v=1';
+  var BG = q === 'xmas2' ? '/images/season/xmas-street-hd.jpg?v=1' : '/images/season/xmas-kinder.jpg?v=1';
+  /* 2026-12-10 대표님 요청: 카테고리 페이지는 대형 트리 없이 거리 조명 사진으로 */
+  var BGC = q === 'xmas2' ? '/images/season/xmas-lights.jpg?v=1' : BG;
   var H = '.home-hero,.phero,.ot-hero:not(.ot-photo)';
-  var css = H.split(',').map(function (s) { return 'html:root body ' + s + '{position:relative;overflow:hidden;background:url(' + BG + ') 70% center/cover no-repeat,#0b1230!important}'; }).join('') +
+  var css = H.split(',').map(function (s) { return 'html:root body ' + s + '{position:relative;overflow:hidden;background:url(' + (s === '.home-hero' ? BG + ') 70% center' : BGC + ') 50% 45%') + '/cover no-repeat,#0b1230!important}'; }).join('') +
     H.split(',').map(function (s) { return 'html:root body ' + s + '::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,40,.86) 0%,rgba(8,12,40,.55) 38%,rgba(8,12,40,0) 68%);z-index:1;pointer-events:none}'; }).join('') +
     '.home-hero>*,.phero>*,.ot-hero>*{position:relative;z-index:2}' +
     '.home-hero .hero-art,.phero .phero-art{visibility:hidden}' +
@@ -335,7 +337,7 @@
   st2.textContent = 'html:root body .tt-out{margin-top:18px!important}';
   (document.head || document.documentElement).appendChild(st2);
   if (q === 'xmas2') {
-    var WIDE = '/images/season/xmas-street-wide.jpg?v=1', fitX = function () {
+    var WIDE = '/images/season/xmas-street-wide.jpg?v=2', fitX = function () {
       var h = document.querySelector('.home-hero'); if (!h) return;
       var r = h.getBoundingClientRect(); if (!r.height) return;
       if (r.width / r.height <= 2.3) { h.style.removeProperty('background'); return; }
