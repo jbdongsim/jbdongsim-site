@@ -1,4 +1,4 @@
-/* 중부산동심 움직이는 로고 (2026-12-01 v6)
+/* 중부산동심 움직이는 로고 (2026-12-01 v6, 2026-12-11 v7 크리스마스 산타 모자 12/1~12/25)
    희망교육 방식: 네모 판(두께 있음) 위로 해·새싹·책장·반짝이가 서로 다른 높이에 떠 있어 돌 때 분리돼 보임.
    움직임: 좌우로 크게 두 번 흔들림 → 한 바퀴 돌며 뒷면 "동심"에서 0.8초 멈춤 → 앞면으로 돌아옴 (13초 주기, 뒷면 멈춤 0.8초 유지) */
 (function () {
@@ -52,10 +52,28 @@
     '@keyframes jlTw{from{opacity:.25;transform:translateZ(calc(var(--s)*.12)) scale(.96)}to{opacity:1;transform:translateZ(calc(var(--s)*.12)) scale(1)}}',
     '@media(prefers-reduced-motion:reduce){.jlogo *,.jlogo *::after{animation:none!important}}'
   ].join('\n');
+
+  /* 2026-12-11 대표님 지시: 크리스마스 로고(시안 A · 산타 모자 + 눈). 12/1~12/25만 적용, 12/26 송구영신 스킨 시작과 함께 자동으로 원래 로고.
+     미리보기: ?logo=xmas / ?logo=off */
+  var XM = false;
+  try {
+    var md = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 10);
+    var lq = new URLSearchParams(location.search).get('logo');
+    XM = lq === 'xmas' || (lq !== 'off' && md >= '12-01' && md <= '12-25');
+  } catch (e) {}
+  var xcss = [
+    '.jlogo span.jx{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}',
+    '.jlogo span.jx.jx-hat{left:44%!important;top:-30%!important;width:66%!important;height:52%!important;transform:translateZ(calc(var(--s)*.24)) rotate(16deg);transform-origin:30% 90%;filter:drop-shadow(0 calc(var(--s)*.02) calc(var(--s)*.02) rgba(0,0,0,.35));background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%2080%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27r%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23f0404f%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23a50f1d%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M14%2064%20C20%2036%2040%2012%2066%2010%20C78%209%2088%2016%2090%2030%20C84%2027%2076%2029%2072%2036%20C66%2046%2064%2056%2064%2064%20Z%27%20fill%3D%27url(%23r)%27%2F%3E%3Cpath%20d%3D%27M30%2040%20C40%2026%2054%2018%2066%2016%27%20stroke%3D%27%23ff8a95%27%20stroke-width%3D%273%27%20fill%3D%27none%27%20opacity%3D%27.6%27%20stroke-linecap%3D%27round%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%2756%27%20width%3D%2766%27%20height%3D%2718%27%20rx%3D%279%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M10%2070%20h58%27%20stroke%3D%27%23d9dee8%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%2731%27%20r%3D%279%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%2729%27%20r%3D%273%27%20fill%3D%27%23eef1f6%27%2F%3E%3C%2Fsvg%3E")}',
+    '.jlogo span.jx.jx-snow{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:26%;overflow:hidden}',
+    '.jlogo span.jx.jx-snow::before,.jlogo span.jx.jx-snow::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:200%;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1.3px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.75) 0 1px,transparent 1.5px);background-size:calc(var(--s)*.27) calc(var(--s)*.27),calc(var(--s)*.19) calc(var(--s)*.21);background-position:0 0,calc(var(--s)*.09) calc(var(--s)*.07);animation:jxFall 6s linear infinite}',
+    '.jlogo span.jx.jx-snow::after{animation-duration:9s;opacity:.7;background-position:calc(var(--s)*.05) calc(var(--s)*.12),calc(var(--s)*.14) 0}',
+    '@keyframes jxFall{to{transform:translateY(50%)}}',
+    '@media(prefers-reduced-motion:reduce){.jlogo span.jx::before,.jlogo span.jx::after{animation:none!important}}'
+  ].join('\n');
   function run() {
     var imgs = document.querySelectorAll('header.top .brand > img');
     if (!imgs.length) return;
-    var st = document.createElement('style'); st.id = 'jlogo-css'; st.textContent = css; document.head.appendChild(st);
+    var st = document.createElement('style'); st.id = 'jlogo-css'; st.textContent = css + (XM ? '\n' + xcss : ''); document.head.appendChild(st);
     var L = function (k) { return '<img class="jl-' + k + '" src="/images/logo-' + k + '.png?v=' + V + '" alt="" draggable="false">'; };
     imgs.forEach(function (img) {
       var s = document.createElement('span'); s.className = 'jlogo'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', '중부산동심 로고');
@@ -64,6 +82,11 @@
         + L('bookL') + L('bookR') + L('spark') + L('plant')
         + '<span class="jl-orb"><span class="jl-sunw">' + L('sun') + '</span></span>'
         + '</span><i class="jl-shadow"></i>';
+      if (XM) {
+        var t = s.querySelector('.jl-tile'), f = s.querySelector('.jl-face');
+        var sn = document.createElement('span'); sn.className = 'jx jx-snow'; f.appendChild(sn);
+        var h = document.createElement('span'); h.className = 'jx jx-hat'; t.appendChild(h);
+      }
       img.replaceWith(s);
     });
   }
