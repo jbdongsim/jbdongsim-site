@@ -22,6 +22,7 @@
 <script src="assets/season.js?v=11"></script>
 <script>/* 2026-12-07 대표님 지시: 12/9 23:59 지나면(12/10 0시) 홈 OT·선물 안내 삭제, 졸업선물은 원운영상품 카드로 이동. 미리보기 ?preview=1210 */(function(){try{var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,16);if(/[?&]preview=1210(&|$)/.test(location.search)||d>='2026-12-10T00:00')document.documentElement.classList.add('after-1209');}catch(e){}})();</script>
 <style>.after-1209 .notice-stack{display:none!important}.grad-card,.h-7{display:none}.after-1209 .grad-card{display:block}.after-1209 .h-7{display:inline}.after-1209 .h-6{display:none}@media(min-width:1081px){.after-1209 .need-more{grid-column:span 1!important}}</style>
+<style>/* 2026-12-10 대표님 요청: 카드 자세히 보기 버튼 가로줄 맞춤 */.g3>.card{display:flex;flex-direction:column}.g3>.card>.btns{margin-top:auto!important;padding-top:18px}</style>
 </head>
 <body data-page="support">
 <a class="sr" href="#main">본문 바로가기</a>
@@ -168,6 +169,6 @@ function open(u,t){/* 2026-12-04: PC에서도 배너가 보여 PC·태블릿·�
 function close(){V.hidden=true;F.src='about:blank';document.documentElement.classList.remove('shopv-on');}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-shop]');if(a){e.preventDefault();e.stopImmediatePropagation();open(a.dataset.url,a.dataset.shop);return}if(e.target===V||(e.target.closest&&e.target.closest('#shopClose')))close();},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!V.hidden)close()});})();</script>
-<script src="/assets/ttokttak.js?v=4" data-back="ttokttak-card"></script>
+<script src="/assets/ttokttak.js?v=5" data-back="ttokttak-card"></script>
 </body>
 </html>
