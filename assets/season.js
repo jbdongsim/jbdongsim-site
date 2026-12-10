@@ -90,7 +90,7 @@
   if (window.__jbNewYear) return;
   var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   var md = day.slice(5);
-  var theme = (md >= '12-01' && md <= '12-13') ? 'xmas' : ((md >= '01-06' && md <= '01-31') ? 'winter' : null);
+  var theme = (md >= '12-01' && md <= '12-09') ? 'xmas' : ((md >= '01-06' && md <= '01-31') ? 'winter' : null);
   try { var q = new URLSearchParams(location.search).get('season'); if (q) theme = (q === 'off' ? null : q); } catch (e) {}
   if (theme !== 'xmas' && theme !== 'winter') return;
 
@@ -307,7 +307,7 @@
 (function () {
   var q = null; try { q = new URLSearchParams(location.search).get('season'); } catch (e) {}
   var mdX = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 10);
-  if (!q && mdX >= '12-14' && mdX <= '12-27') q = 'xmas2'; /* 2026-12-07 대표님 지시(수정): 12/14~12/27 실사 크리스마스(시안 A) 기본 적용, 매년 */
+  if (!q && mdX >= '12-10' && mdX <= '12-27') q = 'xmas2'; /* 2026-12-10 대표님 지시: 실사 크리스마스를 12/10부터(기존 12/14) ~12/27 기본 적용, 매년 */
   if (q !== 'xmas2' && q !== 'xmas3') return;
   var BG = q === 'xmas2' ? '/images/season/xmas-street-hd.jpg?v=1' : '/images/season/xmas-kinder.jpg?v=1';
   /* 2026-12-10 대표님 요청: 카테고리 페이지는 대형 트리 없이 거리 조명 사진으로 */
@@ -400,7 +400,7 @@
   if (!key || !PAL[key]) return;
   window.__jbTone = key; if (HOME) window.__jbToneHome = true;
   /* 12/1~13은 홈 PC에도 사진 스킨이 없으므로(빨간 크리스마스) 홈 PC까지 펠트 트리 톤 */
-  var ALLW = HOME && ((!q && !qs && md >= '12-01' && md <= '12-13') || qs === 'xmas');
+  var ALLW = HOME && ((!q && !qs && md >= '12-01' && md <= '12-09') || qs === 'xmas');
   var c = PAL[key], bg = c[0], hill = c[1], S = HOME ? 'html body .home-hero' : 'html body .phero', ART = HOME ? '.hero-art' : '.phero-art';
   var css =
     S + '{position:relative;overflow:hidden;background:radial-gradient(700px 420px at 85% 10%,rgba(255,214,120,.24),rgba(0,0,0,0) 60%),radial-gradient(600px 400px at 5% 95%,rgba(255,255,255,.10),rgba(0,0,0,0) 60%),linear-gradient(160deg,' + bg[0] + ' 0%,' + bg[1] + ' 48%,' + bg[2] + ' 100%)!important}' +
