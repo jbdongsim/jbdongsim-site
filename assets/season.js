@@ -332,6 +332,9 @@
     'html:root body .home-hero h1,html:root body .home-hero p,html:root body .home-hero .lead,html:root body .home-hero .eyebrow,html:root body .phero h1,html:root body .phero h2,html:root body .phero p,html:root body .phero .eyebrow{text-shadow:0 2px 8px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}' +
     '.xm-badge b{white-space:nowrap}.xm-badge{background:rgba(6,10,34,.7)}}' +
     '@media(prefers-reduced-motion:reduce){.xm-snow{display:none}}' +
+    /* 2026-12-10 대표님 요청: 카테고리(및 휴대폰 홈) 하단 연락처 칸도 빨간 톤 대신 메인 PC 하단과 같은 실사 스킨으로 */
+    'html:root body:not(#_x) footer{background:linear-gradient(rgba(10,14,44,.80),rgba(8,10,34,.90)),url(' + BG + ') 72% center/cover no-repeat,#0b1230!important}' +
+    'html:root body:not(#_x) footer>.tn-layer{display:none!important}' +
     /* 2026-12-10 대표님 요청: 카테고리 그림이 스킨 위에 떠 보이지 않게 얇은 흰 테두리 */
     'html:root body .phero .phero-art>img{border:4px solid rgba(255,255,255,.95)!important;box-sizing:border-box;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 18px 40px -18px rgba(0,0,0,.6)!important}' +
     '@media(max-width:680px){html:root body .phero .phero-art>img{border-width:3px!important}}' +
