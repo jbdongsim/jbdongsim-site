@@ -169,6 +169,6 @@ function open(u,t){/* 2026-12-04: PC에서도 배너가 보여 PC·태블릿·�
 function close(){V.hidden=true;F.src='about:blank';document.documentElement.classList.remove('shopv-on');}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-shop]');if(a){e.preventDefault();e.stopImmediatePropagation();open(a.dataset.url,a.dataset.shop);return}if(e.target===V||(e.target.closest&&e.target.closest('#shopClose')))close();},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!V.hidden)close()});})();</script>
-<script src="/assets/ttokttak.js?v=8" data-back="ttokttak-card"></script>
+<script src="/assets/ttokttak.js?v=9" data-back="ttokttak-card"></script>
 </body>
 </html>
