@@ -27,7 +27,7 @@
     var BADGE = NY ? (seol ? '<b>謹賀新年</b>' + yN + ' ' + gj + ' · 새해 복 많이 받으세요' : '<b>謹賀新年</b>새해 복 많이 받으세요') : '<b>送舊迎新</b>' + (yN - 1) + '년 감사했습니다 · ' + yN + '년에도 함께해요';
     var SEAL = NY ? '근하신년<small>' + yN + '</small>' : '송구영신<small>' + (yN - 1) + ' → ' + yN + '</small>';
     var H = '.home-hero,.phero,.ot-hero:not(.ot-photo)';
-    var css = H.split(',').map(function (s) { return 'html body ' + s + '{position:relative;overflow:hidden;background:url(' + BG + ') right top/auto 720px no-repeat,' + BASE + '!important}'; }).join('') +
+    var css = H.split(',').map(function (s) { return s + '{position:relative;overflow:hidden;background:url(' + BG + ') right top/auto 720px no-repeat,' + BASE + '!important}'; }).join('') +
       H.split(',').map(function (s) { return s + '::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,20,60,.88) 0%,rgba(14,20,60,.62) 38%,rgba(14,20,60,0) 70%);z-index:1;pointer-events:none}'; }).join('') +
       '.home-hero>*,.phero>*,.ot-hero>*{position:relative;z-index:2}' +
       '.home-hero .hero-art,.phero .phero-art{visibility:hidden}' +
@@ -311,15 +311,15 @@
   if (q !== 'xmas2' && q !== 'xmas3') return;
   var BG = q === 'xmas2' ? '/images/season/xmas-street.jpg?v=1' : '/images/season/xmas-kinder.jpg?v=1';
   var H = '.home-hero,.phero,.ot-hero:not(.ot-photo)';
-  var css = H.split(',').map(function (s) { return 'html body ' + s + '{position:relative;overflow:hidden;background:url(' + BG + ') 70% center/cover no-repeat,#0b1230!important}'; }).join('') +
-    H.split(',').map(function (s) { return 'html body ' + s + '::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,40,.86) 0%,rgba(8,12,40,.55) 38%,rgba(8,12,40,0) 68%);z-index:1;pointer-events:none}'; }).join('') +
+  var css = H.split(',').map(function (s) { return 'html:root body ' + s + '{position:relative;overflow:hidden;background:url(' + BG + ') 70% center/cover no-repeat,#0b1230!important}'; }).join('') +
+    H.split(',').map(function (s) { return 'html:root body ' + s + '::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,40,.86) 0%,rgba(8,12,40,.55) 38%,rgba(8,12,40,0) 68%);z-index:1;pointer-events:none}'; }).join('') +
     '.home-hero>*,.phero>*,.ot-hero>*{position:relative;z-index:2}' +
     '.home-hero .hero-art,.phero .phero-art{visibility:hidden}' +
     '.home-hero h1,.phero h1,.phero h2,.home-hero .lead,.home-hero p,.phero p,.phero .lead,.home-hero .sub,.phero .sub{color:#fff!important}' +
     '.home-hero h1 em,.phero h1 em{color:#F7C948!important}' +
     '.home-hero .eyebrow,.phero .eyebrow{color:#F7C948!important}.home-hero .eyebrow::before,.phero .eyebrow::before{background:#F7C948!important}' +
     '.home-hero .btn-ghost,.phero .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.1)!important}' +
-    'html body footer{background:linear-gradient(rgba(10,14,44,.80),rgba(8,10,34,.90)),url(' + BG + ') 72% center/cover no-repeat,#0b1230!important}' +
+    'html:root body footer{background:linear-gradient(rgba(10,14,44,.80),rgba(8,10,34,.90)),url(' + BG + ') 72% center/cover no-repeat,#0b1230!important}' +
     '.xm-badge{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 18px 8px 10px;border:1px solid rgba(247,201,72,.55);border-radius:999px;background:rgba(10,14,45,.45);color:#FBE7A6;font-size:15px;font-weight:700;position:relative;z-index:2}' +
     '.xm-badge b{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:21px;color:#F7C948;letter-spacing:.04em}' +
     '.xm-snow{position:absolute;top:-12px;z-index:2;border-radius:50%;background:#fff;pointer-events:none;animation:xmFall linear infinite}' +
