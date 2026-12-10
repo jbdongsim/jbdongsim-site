@@ -43,7 +43,7 @@
   '.jtt-set ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:var(--ink,#14233B)}'+
   '.jtt-note{margin:12px 0 0;padding:11px 14px;border-radius:12px;background:#FFF3D6;color:#6B4A00;font-size:14px;line-height:1.55}'+
   '.jtt-pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;align-items:start}'+'.jtt-safe{margin:12px 0 0;font-size:13px;color:var(--muted,#5B6B82);text-align:center}'+'.jtt-photo{background:#1B6FAE!important;color:#fff!important;border-color:#1B6FAE!important}'+
-  '.jtt-pics a{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line,#E3E8F0);background:#fff}'+
+  '.jtt-pics a{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line,#E3E8F0);background:transparent}'+
   '.jtt-pics img{display:block;width:100%;height:auto;border-radius:0!important}'+
   '.jtt-pics span{position:absolute;right:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:rgba(18,41,74,.85);color:#fff;font-size:12.5px;font-weight:800}'+
   '.jtt-panel .seminar-panel-actions{padding:4px 26px 24px;margin-top:6px!important}'+
