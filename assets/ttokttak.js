@@ -48,10 +48,14 @@
   '.jtt-pics span{position:absolute;right:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:rgba(18,41,74,.85);color:#fff;font-size:12.5px;font-weight:800}'+
   '.jtt-panel .seminar-panel-actions{padding:4px 26px 24px;margin-top:6px!important}'+
   '@media(max-width:720px){.jtt-top{grid-template-columns:1fr;padding:16px;gap:16px}.jtt-hero{max-width:340px;margin:0 auto}.jtt-body{padding:4px 16px 18px}.jtt-videos,.jtt-points,.jtt-sets,.jtt-pics{grid-template-columns:1fr}.jtt-lead{font-size:15px}.jtt-panel .seminar-panel-actions{padding:4px 16px 18px}}'+
-  /* 홈 상시 안내 줄 */
-  '.tt-notice .row{grid-template-columns:auto auto 1fr auto!important}'+
-  '.tt-notice .tt-thumb{width:58px;height:58px;border-radius:14px;object-fit:cover;box-shadow:0 6px 14px -8px rgba(18,41,74,.5)}'+
-  '@media(max-width:760px){.tt-notice .row{grid-template-columns:auto 1fr!important;gap:10px 12px!important}.tt-notice .row>.tag{grid-column:1/-1;justify-self:start}.tt-notice .row>.btn{grid-column:1/-1;justify-self:start}.tt-notice .tt-thumb{width:52px;height:52px}}';
+  /* 홈 상시 안내 줄: 뚝딱블록 사진 스킨 (2026-12-10) */
+  '.tt-notice .box{position:relative;overflow:hidden;min-height:196px;display:flex;align-items:center;background:linear-gradient(90deg,#FFFDF7,#FFF6E0) padding-box,linear-gradient(90deg,#E35A53,#F3A85A,#4C8DD0) border-box!important}'+
+  '.tt-notice .box::before{content:"";position:absolute;top:0;right:0;bottom:0;width:60%;background:url(/images/ttokttak/banner.jpg) center 60%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 18%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 18%,#000 34%);pointer-events:none}'+
+  '.tt-notice .row{position:relative;z-index:1;width:100%;grid-template-columns:auto 1fr auto!important}'+
+  '.tt-notice .row>div{max-width:400px}.tt-notice h3{font-size:24px!important}'+
+  '.tt-notice .row>div h3,.tt-notice .row>div p{text-shadow:0 0 6px #FFFDF7,0 0 12px #FFFDF7}'+
+  '.tt-notice .row>.btn{box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}'+
+  '@media(max-width:760px){.tt-notice .box{display:block;min-height:0;padding-top:0!important}.tt-notice .box::before{left:0;width:100%;bottom:auto;height:150px;background-position:center 58%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}.tt-notice .row{grid-template-columns:1fr!important;gap:10px!important;padding-top:132px!important}.tt-notice .row>.tag,.tt-notice .row>.btn{justify-self:start}.tt-notice h3{font-size:20px!important}}';
   var st=document.createElement('style');st.id='ttokttak-css';st.textContent=css;document.head.appendChild(st);
 
   var bh=back?('#'+back):'#';
