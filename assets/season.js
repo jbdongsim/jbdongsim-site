@@ -328,6 +328,25 @@
     '@media(prefers-reduced-motion:reduce){.xm-snow{display:none}}';
   var st = document.createElement('style'); st.id = 'season-style-xmas-preview'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
+  /* 2026-12-10 대표님 요청: 넓은 PC 화면에서 사진 위·아래가 잘려 트리 별이 안 보이고 트리가 오른쪽으로 치우치던 문제
+     → 첫 화면이 사진보다 가로로 길면 높이에 맞추고(별·선물 모두 보임) 트리를 화면 66% 위치로(태블릿 화면 느낌), 오른쪽은 넓힌 사진(xmas-street-wide.jpg)으로 채움.
+     뚝딱블록 안내는 사진과 겹치지 않게 바로 아래로. */
+  var st2 = document.createElement('style'); st2.id = 'season-style-xmas-fit';
+  st2.textContent = 'html:root body .tt-out{margin-top:18px!important}';
+  (document.head || document.documentElement).appendChild(st2);
+  if (q === 'xmas2') {
+    var WIDE = '/images/season/xmas-street-wide.jpg?v=1', fitX = function () {
+      var h = document.querySelector('.home-hero'); if (!h) return;
+      var r = h.getBoundingClientRect(); if (!r.height) return;
+      if (r.width / r.height <= 2.3) { h.style.removeProperty('background'); return; }
+      var Wi = r.height * 2600 / 833, left = 0.66 * r.width - 0.5635 * Wi;
+      if (left + Wi < r.width) left = r.width - Wi;
+      h.style.setProperty('background', 'url(' + WIDE + ') ' + Math.round(left) + 'px 0/auto 100% no-repeat,#0c1018', 'important');
+    };
+    var goFit = function () { fitX(); setTimeout(fitX, 400); setTimeout(fitX, 1500); addEventListener('resize', fitX); addEventListener('load', fitX); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', goFit); else goFit();
+  }
+
   var go = function () {
     document.querySelectorAll('.sn-layer,.sn-ground,.sn-band,.sn-tree').forEach(function (e) { e.remove(); });
     var small = window.innerWidth < 700;
