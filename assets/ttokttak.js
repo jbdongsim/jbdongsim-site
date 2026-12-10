@@ -82,7 +82,7 @@
   '<p class="jtt-note">두 구성 모두 활동카드·상상카드·QR카드가 들어 있고, QR카드로 조립 영상과 설명서를 볼 수 있습니다. 기관 수량과 조건은 문의해 주세요.</p>'+
   '<div class="jtt-pics"><a href="'+IMG+'why.jpg" target="_blank" rel="noopener"><img src="'+IMG+'why.jpg" alt="뚝딱블록이 기관 수업에 좋은 이유와 수상 이력" loading="lazy" decoding="async"><span>수상 이력 크게 보기</span></a><a href="'+IMG+'set.jpg" target="_blank" rel="noopener"><img src="'+IMG+'set.jpg" alt="뚝딱블록 구성 안내, 플러스 정가 400,000원, 메가 정가 750,000원" loading="lazy" decoding="async"><span>구성 안내 크게 보기</span></a></div><p class="jtt-safe">KC 자율안전확인 신고필증 CB067R1517-3001 · 3세 이하 사용 금지, 입에 넣지 마세요.</p>'+
   '</div>'+
-  '<div class="seminar-panel-actions"><a class="btn jtt-photo" href="https://photos.app.goo.gl/LNa8cVKFrUVHB8tW6" target="_blank" rel="noopener">워크숍 활동 사진</a><a class="btn btn-yellow" href="/contact?area=%EC%9B%90%20%EC%9A%B4%EC%98%81%20%EC%A7%80%EC%9B%90#quick-contact">뚝딱블록 문의하기</a><a class="btn btn-line" href="'+bh+'">닫기</a></div>'+
+  '<div class="seminar-panel-actions"><a class="btn jtt-photo" href="https://photos.app.goo.gl/LNa8cVKFrUVHB8tW6" target="_blank" rel="noopener">유아활동사진 보기</a><a class="btn btn-yellow" href="/contact?area=%EC%9B%90%20%EC%9A%B4%EC%98%81%20%EC%A7%80%EC%9B%90#quick-contact">뚝딱블록 문의하기</a><a class="btn btn-line" href="'+bh+'">닫기</a></div>'+
   '</div>';
   function mount(){
     if(document.getElementById('ttokttak'))return;
