@@ -5,7 +5,7 @@
   var IMG='/images/ttokttak/';
   var V=[
     {src:'https://playdot-knop-video.netlify.app/261104_knop1.mp4',poster:IMG+'thumb1.jpg',t:'영상 1 · 아이들 활동 모습',s:'19초',pos:'50% 50%'},
-    {src:'https://playdot-knop-video2.netlify.app/261126_knop2.mp4',poster:IMG+'thumb2.jpg',t:'영상 2 · 제품 소개',s:'48초',pos:'50% 35%'}
+    {src:'https://playdot-knop-video2.netlify.app/261126_knop2.mp4',poster:IMG+'thumb2.jpg',t:'영상 2 · 제품 소개',s:'48초',pos:'50% 50%'}
   ];
   var css=''+
   '.jtt-panel{width:min(100%,900px)!important;text-align:left!important;padding:0!important;overflow:auto;background:#FFFDF7!important}'+
