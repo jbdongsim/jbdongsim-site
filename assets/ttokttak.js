@@ -48,6 +48,22 @@
   '.jtt-pics span{position:absolute;right:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:rgba(18,41,74,.85);color:#fff;font-size:12.5px;font-weight:800}'+
   '.jtt-panel .seminar-panel-actions{padding:4px 26px 24px;margin-top:6px!important}'+
   '@media(max-width:720px){.jtt-top{grid-template-columns:1fr;padding:16px;gap:16px}.jtt-hero{max-width:340px;margin:0 auto}.jtt-body{padding:4px 16px 18px}.jtt-videos,.jtt-points,.jtt-sets,.jtt-pics{grid-template-columns:1fr}.jtt-lead{font-size:15px}.jtt-panel .seminar-panel-actions{padding:4px 16px 18px}}'+
+  /* 유아활동사진 사진첩 (2026-12-10) */
+  '.jtt-gal{width:min(100%,980px)!important;text-align:left!important;background:#FFFDF7!important}'+
+  '.jtt-gal h2{margin:4px 44px 4px 4px!important;color:var(--navy,#12294A)}'+
+  '.jtt-gal .sub{margin:0 4px 14px;color:var(--muted,#5B6B82);font-size:14px}'+
+  '.jtt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}'+
+  '.jtt-grid button{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#eee;aspect-ratio:3/4}'+
+  '.jtt-grid img{width:100%;height:100%;object-fit:cover;border-radius:0!important;transition:transform .25s}'+
+  '.jtt-grid button:hover img{transform:scale(1.05)}'+
+  '.jtt-lb{position:fixed;inset:0;z-index:1100;background:rgba(5,12,26,.94);display:none;align-items:center;justify-content:center}'+
+  '.jtt-lb.on{display:flex}'+
+  '.jtt-lb img{max-width:92vw;max-height:84vh;border-radius:10px!important;width:auto!important;box-shadow:0 20px 60px rgba(0,0,0,.5)}'+
+  '.jtt-lb .nv{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#12294A;font-size:28px;font-weight:900;cursor:pointer;line-height:52px}'+
+  '.jtt-lb .pv{left:14px}.jtt-lb .nx{right:14px}'+
+  '.jtt-lb .cl{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#12294A;font-size:26px;font-weight:900;cursor:pointer}'+
+  '.jtt-lb .ct{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:14px}'+
+  '@media(max-width:720px){.jtt-grid{grid-template-columns:repeat(3,1fr);gap:6px}.jtt-lb .nv{width:42px;height:42px;line-height:42px;font-size:22px}}'+
   /* 홈 상시 안내 줄: 뚝딱블록 사진 스킨 (2026-12-10) */
   '.tt-notice .box{position:relative;overflow:hidden;min-height:196px;display:flex;align-items:center;background:linear-gradient(90deg,#FFFDF7,#FFF6E0) padding-box,linear-gradient(90deg,#E35A53,#F3A85A,#4C8DD0) border-box!important}'+
   '.tt-notice .box::before{content:"";position:absolute;top:0;right:0;bottom:0;width:60%;background:url(/images/ttokttak/banner.jpg) center 60%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 18%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 18%,#000 34%);pointer-events:none}'+
@@ -82,7 +98,7 @@
   '<p class="jtt-note">두 구성 모두 활동카드·상상카드·QR카드가 들어 있고, QR카드로 조립 영상과 설명서를 볼 수 있습니다. 기관 수량과 조건은 문의해 주세요.</p>'+
   '<div class="jtt-pics"><a href="'+IMG+'why.jpg" target="_blank" rel="noopener"><img src="'+IMG+'why.jpg" alt="뚝딱블록이 기관 수업에 좋은 이유와 수상 이력" loading="lazy" decoding="async"><span>수상 이력 크게 보기</span></a><a href="'+IMG+'set.jpg" target="_blank" rel="noopener"><img src="'+IMG+'set.jpg" alt="뚝딱블록 구성 안내, 플러스 정가 400,000원, 메가 정가 750,000원" loading="lazy" decoding="async"><span>구성 안내 크게 보기</span></a></div><p class="jtt-safe">KC 자율안전확인 신고필증 CB067R1517-3001 · 3세 이하 사용 금지, 입에 넣지 마세요.</p>'+
   '</div>'+
-  '<div class="seminar-panel-actions"><a class="btn jtt-photo" href="https://photos.app.goo.gl/LNa8cVKFrUVHB8tW6" target="_blank" rel="noopener">유아활동사진 보기</a><a class="btn btn-yellow" href="/contact?area=%EC%9B%90%20%EC%9A%B4%EC%98%81%20%EC%A7%80%EC%9B%90#quick-contact">뚝딱블록 문의하기</a><a class="btn btn-line" href="'+bh+'">닫기</a></div>'+
+  '<div class="seminar-panel-actions"><a class="btn jtt-photo" href="#ttokttak-photos">유아활동사진 보기</a><a class="btn btn-yellow" href="/contact?area=%EC%9B%90%20%EC%9A%B4%EC%98%81%20%EC%A7%80%EC%9B%90#quick-contact">뚝딱블록 문의하기</a><a class="btn btn-line" href="'+bh+'">닫기</a></div>'+
   '</div>';
   function mount(){
     if(document.getElementById('ttokttak'))return;
@@ -98,7 +114,21 @@
     ov.addEventListener('keydown',function(e){var b=e.target.classList&&e.target.classList.contains('jtt-v')&&!e.target.classList.contains('on');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();}});
     function stopV(){if(location.hash!=='#ttokttak')ov.querySelectorAll('video').forEach(function(x){try{x.pause()}catch(_){}});}
     window.addEventListener('hashchange',stopV);
-    if(location.hash==='#ttokttak'){var h=location.hash;history.replaceState(null,'',location.pathname+location.search);location.hash=h;}
+    var N=28,P=function(i,t){return IMG+'album/ws'+(i<9?'0':'')+(i+1)+(t?'-t':'')+'.jpg'};
+    var g=document.createElement('div');g.id='ttokttak-photos';g.className='seminar-overlay gift-overlay';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-label','뚝딱블록 유아활동사진');
+    var gh='<div class="seminar-panel jtt-gal"><a class="seminar-close" href="#ttokttak" aria-label="사진첩 닫기">×</a><h2>뚝딱블록 유아활동사진</h2><p class="sub">플레이닷 뚝딱블록(KNOP KNOP) STEAM 워크숍 활동 모습 · '+N+'장 · 사진을 누르면 크게 보입니다.</p><div class="jtt-grid">';
+    for(var k=0;k<N;k++)gh+='<button type="button" data-k="'+k+'" aria-label="활동사진 '+(k+1)+' 크게 보기"><img src="'+P(k,1)+'" alt="뚝딱블록 유아 활동사진 '+(k+1)+'" loading="lazy" decoding="async"></button>';
+    gh+='</div><div class="seminar-panel-actions"><a class="btn btn-line" href="#ttokttak">뚝딱블록 안내로 돌아가기</a></div></div>';
+    g.innerHTML=gh;document.body.appendChild(g);
+    var lb=document.createElement('div');lb.className='jtt-lb';lb.innerHTML='<button type="button" class="cl" aria-label="닫기">×</button><button type="button" class="nv pv" aria-label="이전 사진">‹</button><img alt=""><button type="button" class="nv nx" aria-label="다음 사진">›</button><p class="ct"></p>';document.body.appendChild(lb);
+    var cur=0,li=lb.querySelector('img'),lc=lb.querySelector('.ct');
+    function show(k){cur=(k+N)%N;li.src=P(cur,0);li.alt='뚝딱블록 유아 활동사진 '+(cur+1);lc.textContent=(cur+1)+' / '+N;lb.classList.add('on');}
+    g.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.jtt-grid button');if(b){show(+b.getAttribute('data-k'));return;}if(e.target===g)location.hash='#ttokttak';});
+    lb.addEventListener('click',function(e){var t=e.target;if(t.classList.contains('pv'))show(cur-1);else if(t.classList.contains('nx'))show(cur+1);else if(t.classList.contains('cl')||t===lb)lb.classList.remove('on');});
+    document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape'){lb.classList.remove('on');e.stopPropagation();}else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);},true);
+    var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));});
+    window.addEventListener('hashchange',function(){if(location.hash!=='#ttokttak-photos')lb.classList.remove('on')});
+    if(location.hash==='#ttokttak'||location.hash==='#ttokttak-photos'){var h=location.hash;history.replaceState(null,'',location.pathname+location.search);location.hash=h;}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
