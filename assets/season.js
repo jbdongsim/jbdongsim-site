@@ -311,7 +311,7 @@
   if (q !== 'xmas2' && q !== 'xmas3') return;
   var BG = q === 'xmas2' ? '/images/season/xmas-street.jpg?v=1' : '/images/season/xmas-kinder.jpg?v=1';
   var H = '.home-hero,.phero,.ot-hero:not(.ot-photo)';
-  var css = H.split(',').map(function (s) { return s + '{position:relative;overflow:hidden;background:url(' + BG + ') 70% center/cover no-repeat,#0b1230!important}'; }).join('') +
+  var css = H.split(',').map(function (s) { return 'html body ' + s + '{position:relative;overflow:hidden;background:url(' + BG + ') 70% center/cover no-repeat,#0b1230!important}'; }).join('') +
     H.split(',').map(function (s) { return 'html body ' + s + '::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,40,.86) 0%,rgba(8,12,40,.55) 38%,rgba(8,12,40,0) 68%);z-index:1;pointer-events:none}'; }).join('') +
     '.home-hero>*,.phero>*,.ot-hero>*{position:relative;z-index:2}' +
     '.home-hero .hero-art,.phero .phero-art{visibility:hidden}' +
