@@ -327,6 +327,10 @@
     '.xm-snow{position:absolute;top:-12px;z-index:2;border-radius:50%;background:#fff;pointer-events:none;animation:xmFall linear infinite}' +
     '@keyframes xmFall{to{transform:translate3d(40px,1300px,0)}}' +
     '@media(max-width:680px){.xm-badge{font-size:12.5px;gap:8px;padding:6px 12px 6px 8px}.xm-badge b{font-size:16px}}' +
+    /* 2026-12-10 대표님 요청: 휴대폰에서 글씨가 트리 조명과 겹쳐 읽기 어려움 → 휴대폰에서만 글 뒤를 더 어둡게, 글자 그림자 */
+    '@media(max-width:680px){html:root body .home-hero::before,html:root body .phero::before,html:root body .ot-hero:not(.ot-photo)::before{background:linear-gradient(90deg,rgba(6,10,34,.90) 0%,rgba(6,10,34,.78) 55%,rgba(6,10,34,.45) 100%)!important}' +
+    'html:root body .home-hero h1,html:root body .home-hero p,html:root body .home-hero .lead,html:root body .home-hero .eyebrow,html:root body .phero h1,html:root body .phero h2,html:root body .phero p,html:root body .phero .eyebrow{text-shadow:0 2px 8px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}' +
+    '.xm-badge b{white-space:nowrap}.xm-badge{background:rgba(6,10,34,.7)}}' +
     '@media(prefers-reduced-motion:reduce){.xm-snow{display:none}}' +
     /* 2026-12-10 대표님 요청: 실사 스킨에는 초록 펠트 트리 아이콘이 어울리지 않아 모두 숨김 */
     'html:root body .tn-layer img,html:root body .tn-band img,html:root body .tn-ground img,html:root body .sn-tree,html:root body svg.tr{display:none!important}';
