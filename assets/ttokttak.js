@@ -36,7 +36,7 @@
   '.jtt-points b{color:var(--navy,#12294A)}'+
   '.jtt-sets{display:grid;grid-template-columns:1fr 1fr;gap:14px}'+
   '.jtt-set{border-radius:18px;padding:18px 18px 14px;background:var(--sb);border:2px solid var(--sc);position:relative}'+
-  '.jtt-set h3{margin:0 0 10px;font-size:21px;font-weight:900;color:var(--navy,#12294A)}'+
+  '.jtt-set h3{margin:0;font-size:21px;font-weight:900;color:var(--navy,#12294A)}'+
   '.jtt-set h3 small{margin-left:8px;font-size:13px;font-weight:800;color:var(--sc)}'+
   '.jtt-set .p{margin:6px 0 10px;font-size:15px;color:var(--muted,#5B6B82)}'+
   '.jtt-set .p b{font-size:24px;font-weight:900;color:var(--sc);margin-right:6px}'+
@@ -73,8 +73,8 @@
   '<li><b>수업·자유놀이·특강·원내 창의놀이</b>까지 활용할 수 있습니다.</li>'+
   '<li><b>해외 5개국 토이 어워드</b> 수상 이력, KC 안전 확인과 친환경 소재를 갖췄습니다.</li></ul>'+
   '<p class="jtt-h">수업 규모에 맞춰 고르는 구성</p><div class="jtt-sets">'+
-  '<div class="jtt-set" style="--sc:#E0603F;--sb:#FFF1EC"><h3>플러스<small>180pcs · 4세트</small></h3><ul><li>펠트블록 약 180조각 · 활동카드(2D) 7장 · 상상카드 30장 · QR카드 1장 · 스토리지 박스</li><li>4세트: 바이크, 비행기, 기린, 낙타&amp;코끼리</li><li>소규모·입문용 · 박스 45×30×27cm</li></ul></div>'+
-  '<div class="jtt-set" style="--sc:#3B82C4;--sb:#EAF3FC"><h3>메가<small>360pcs · 9세트</small></h3><ul><li>펠트블록 약 360조각 · 활동카드(2D) 7장 · 상상카드 30장 · QR카드 1장 · 스토리지 박스</li><li>9세트: 바이크, 비행기, 기린, 낙타&amp;코끼리, 새, 트랙터, 헬리콥터, 거북이, 잠자리</li><li>단체수업·기관 비치용 · 박스 49×31×25cm</li></ul></div></div>'+
+  '<div class="jtt-set" style="--sc:#E0603F;--sb:#FFF1EC"><h3>플러스<small>180pcs · 4세트</small></h3><p class="p"><b>400,000원</b>정가</p><ul><li>펠트블록 약 180조각 · 활동카드(2D) 7장 · 상상카드 30장 · QR카드 1장 · 스토리지 박스</li><li>4세트: 바이크, 비행기, 기린, 낙타&amp;코끼리</li><li>소규모·입문용 · 박스 45×30×27cm</li></ul></div>'+
+  '<div class="jtt-set" style="--sc:#3B82C4;--sb:#EAF3FC"><h3>메가<small>360pcs · 9세트</small></h3><p class="p"><b>750,000원</b>정가</p><ul><li>펠트블록 약 360조각 · 활동카드(2D) 7장 · 상상카드 30장 · QR카드 1장 · 스토리지 박스</li><li>9세트: 바이크, 비행기, 기린, 낙타&amp;코끼리, 새, 트랙터, 헬리콥터, 거북이, 잠자리</li><li>단체수업·기관 비치용 · 박스 49×31×25cm</li></ul></div></div>'+
   '<p class="jtt-note">두 구성 모두 활동카드·상상카드·QR카드가 들어 있고, QR카드로 조립 영상과 설명서를 볼 수 있습니다. 기관 수량과 조건은 문의해 주세요.</p>'+
   '<div class="jtt-pics"><a href="'+IMG+'why.jpg" target="_blank" rel="noopener"><img src="'+IMG+'why.jpg" alt="뚝딱블록이 기관 수업에 좋은 이유와 수상 이력" loading="lazy" decoding="async"><span>수상 이력 크게 보기</span></a></div>'+
   '</div>'+
