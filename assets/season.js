@@ -13,9 +13,9 @@
     var d0 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), q0 = null;
     try { q0 = new URLSearchParams(location.search).get('season'); } catch (e) {}
     var md0 = d0.slice(5), Y0 = +d0.slice(0, 4);
-    /* 2026-12-07 대표님 지시: 송구영신 12/28~12/31, 근하신년 1/1~1/5, 설 연휴(2027-02-05~02-09)에도 근하신년 */
+    /* 2026-12-10 대표님 지시(수정): 송구영신 12/26 0시~12/31 23:59 (기존 12/28), 이전: 2026-12-07 지시 12/28~12/31, 근하신년 1/1~1/5, 설 연휴(2027-02-05~02-09)에도 근하신년 */
     var SEOL = { 2027: ['02-05', '02-09'] }[Y0], seol = !!(SEOL && md0 >= SEOL[0] && md0 <= SEOL[1]);
-    var mode = q0 === 'newyear' || q0 === 'yearend' ? q0 : (q0 ? null : ((md0 >= '01-01' && md0 <= '01-05') || seol ? 'newyear' : (md0 >= '12-28' ? 'yearend' : null)));
+    var mode = q0 === 'newyear' || q0 === 'yearend' ? q0 : (q0 ? null : ((md0 >= '01-01' && md0 <= '01-05') || seol ? 'newyear' : (md0 >= '12-26' ? 'yearend' : null)));
     if (!mode) return;
     window.__jbNewYear = true;
     if (seol && !q0) window.__jbSeollal = true;
@@ -307,7 +307,7 @@
 (function () {
   var q = null; try { q = new URLSearchParams(location.search).get('season'); } catch (e) {}
   var mdX = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 10);
-  if (!q && mdX >= '12-10' && mdX <= '12-27') q = 'xmas2'; /* 2026-12-10 대표님 지시: 실사 크리스마스를 12/10부터(기존 12/14) ~12/27 기본 적용, 매년 */
+  if (!q && mdX >= '12-10' && mdX <= '12-25') q = 'xmas2'; /* 2026-12-10 대표님 지시: 실사 크리스마스 12/10~12/25 기본 적용(12/26부터 송구영신), 매년 */
   if (q !== 'xmas2' && q !== 'xmas3') return;
   var BG = q === 'xmas2' ? '/images/season/xmas-street-hd.jpg?v=1' : '/images/season/xmas-kinder.jpg?v=1';
   /* 2026-12-10 대표님 요청: 카테고리 페이지는 대형 트리 없이 거리 조명 사진으로 */
@@ -376,7 +376,7 @@
 
 /* 2026-12-07 대표님 지시: 각 카테고리(메뉴 페이지 .phero)는 크리스마스 톤을 유지한 월별 "톤 스킨"(진한 그라데이션 바탕 + 별 + 떨어지는 효과 + 하단 언덕과 펠트 미니어처 장식).
    홈은 PC(1181px 이상)만 기존 실사 사진 스킨, 휴대폰·태블릿(1180px 이하)은 홈도 톤 스킨.
-   12/1~27 빨간 톤 + 펠트 트리(12/1~13은 홈 PC 포함), 12/28~31·1/1~5·설 연휴 새해(남색 + 복주머니), 1/6~31 겨울(눈사람), 2~11월 월별
+   12/1~25 크리스마스 톤(12/1~9는 홈 PC 포함), 12/26~31·1/1~5·설 연휴 새해(남색 + 복주머니), 1/6~31 겨울(눈사람), 2~11월 월별
    미리보기: 주소 뒤에 ?tone=m04 (m02~m11, jan-ny, jan-w, dec) */
 (function () {
   var p = location.pathname.replace(/\/+$/, ''), HOME = (p === '' || /^\/index(\.html)?$/.test(p));
@@ -387,7 +387,7 @@
   var key;
   if (q) key = q;
   else if (qs) key = /^m(0[2-9]|1[01])$/.test(qs) ? qs : (qs === 'newyear' || qs === 'yearend' ? 'jan-ny' : (qs === 'winter' ? 'jan-w' : (/^(xmas|xmas2|xmas3)$/.test(qs) ? 'dec' : null)));
-  else if (md >= '12-01') key = md <= '12-27' ? 'dec' : 'jan-ny'; /* 2026-12-07 대표님 지시: 12월 내내 펠트 트리, 12/28~31은 새해 느낌 */
+  else if (md >= '12-01') key = md <= '12-25' ? 'dec' : 'jan-ny'; /* 2026-12-10 수정: 12/1~25 크리스마스, 12/26~31 송구영신(새해 톤) */
   else if (md <= '01-05') key = 'jan-ny';
   else if (md <= '01-31') key = 'jan-w';
   else if (SEOL && md >= SEOL[0] && md <= SEOL[1]) key = 'jan-ny';
