@@ -1078,7 +1078,7 @@ function themeHtml(){if(!S.books.length)return '';const th=curTheme(),bs=themeBo
 /* 원장님 현황판 */
 function monthStart(off){const d=new Date();d.setDate(1);d.setHours(0,0,0,0);d.setMonth(d.getMonth()+(off||0));return d.getTime()}
 function dashData(){
- const m0=monthStart(0),now=Date.now(),ml=S.loans.filter(l=>l.out>=m0),prev=S.loans.filter(l=>l.out>=monthStart(-1)&&l.out<m0).length;
+ const m0=monthStart(0),now=Date.now(),ml=S.loans.filter(l=>l.out>=m0),pm=monthStart(-1),pEnd=Math.min(m0,pm+(now-m0)),prev=S.loans.filter(l=>l.out>=pm&&l.out<pEnd).length;
  const open=S.loans.filter(l=>!l.in),readers=new Set(ml.map(l=>l.kidId)),homeN=ml.filter(l=>l.home).length;
  const cnt={};S.loans.forEach(l=>{if(l.out>=monthStart(-2))cnt[l.bookId]=(cnt[l.bookId]||0)+1});
  const top=Object.entries(cnt).map(([id,n])=>({b:bookById(id),n})).filter(x=>x.b).sort((a,b)=>b.n-a.n).slice(0,5);
@@ -1095,7 +1095,7 @@ function renderDash(){
  const maxC=Math.max(1,...d.byCls.map(x=>x.n)),maxT=Math.max(1,...Object.values(d.tc)),maxR=Math.max(1,...d.trend.map(x=>x.n));
  const low=TK.filter(t=>!d.tc[t]).map(t=>TOPICS[t].name);
  $('#dash').innerHTML=`<div class="dash-kpi">
-  <div><b>${d.ml.length}</b><span>이번 달 대여</span><small>${d.prev?(diff>=0?`지난달보다 ${diff}권 더`:`지난달보다 ${-diff}권 적게`):'이번 달 기록'}</small></div>
+  <div><b>${d.ml.length}</b><span>이번 달 대여</span><small>${d.prev?(diff>=0?`지난달 같은 기간보다 ${diff}권 더`:`지난달 같은 기간보다 ${-diff}권 적게`):'이번 달 기록'}</small></div>
   <div><b>${d.readers.size}<em>/${S.kids.length}</em></b><span>책을 빌린 아이</span><small>${S.kids.length?Math.round(d.readers.size/S.kids.length*100)+'% 참여':'원아 등록 전'}</small></div>
   <div><b>${d.open.length}</b><span>지금 집에 간 책</span><small class="${d.late.length?'warn':''}">${d.late.length?`2주 넘은 책 ${d.late.length}권`:'모두 2주 안'}</small></div>
   <div><b>${d.homeN}</b><span>가정 기록</span><small>부모님이 보낸 한 줄</small></div></div>
