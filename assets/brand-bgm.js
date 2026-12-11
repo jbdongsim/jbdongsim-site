@@ -64,11 +64,21 @@
   function modalOpen(){ var bd=document.body; if(!bd) return false; if (/(^|\s)[\w-]+-lock(\s|$)/.test(bd.className)) return true; if (document.querySelector('dialog[open]')) return true; var vw=innerWidth, vh=innerHeight, ks=bd.children; for (var i=0;i<ks.length;i++){ var e=ks[i]; if (e===b || e.matches('nav.dock,header,script,style,.jb-bbgm')) continue; var s=getComputedStyle(e); if (s.position!=='fixed' || s.display==='none' || s.visibility==='hidden' || +s.opacity===0) continue; var r=e.getBoundingClientRect(); if (r.width*r.height > vw*vh*0.55 && (parseInt(s.zIndex,10)||0) >= 50) return true; } return false; }
   /* 2026-12-07 대표님 요청: 원내행사 등 팝업 안에서 유튜브·드라이브 영상이 열리면 브랜드송을 멈추고, 팝업을 닫으면 다시 이어서 재생 */
   function mediaOpen(){ var fs=document.querySelectorAll('iframe'); for (var i=0;i<fs.length;i++){ var f=fs[i], r=f.getBoundingClientRect(); if (r.width>120 && r.height>80 && /youtube|youtu\.be|vimeo|drive\.google|tv\.naver|tiktok|instagram/.test(f.src||'')) return true; } return false; }
+  /* 2026-12-11 대표님 요청: 어느 화면이든 영상이 나오면 브랜드송 자동 중지 (팝업이 아닌 본문 영상 포함)
+     - 눌러서 재생하는 유튜브(자동재생 주소)나, 사용자가 직접 눌러 재생한 영상 창이 화면에 보이는 동안 멈춤
+     - 영상 창을 닫거나 화면 밖으로 내리면 다시 이어서 재생 */
+  var VRE=/youtube|youtu\.be|vimeo|drive\.google|tv\.naver|tiktok|instagram|kakao|play-tv|naver\.com\/v/;
+  var touched=[];
+  function onScreen(f){ if(!f.isConnected) return false; var r=f.getBoundingClientRect(); if(r.width<=120 || r.height<=80) return false; if(r.bottom<=0 || r.top>=innerHeight || r.right<=0 || r.left>=innerWidth) return false; var s=getComputedStyle(f); return s.display!=='none' && s.visibility!=='hidden'; }
+  function framePlaying(){ var fs=document.querySelectorAll('iframe'); for (var i=0;i<fs.length;i++){ var f=fs[i], u=f.src||''; if(!VRE.test(u) || !onScreen(f)) continue; if(/[?&]autoplay=1/.test(u) && !/[?&]mute=1/.test(u)) return true; if(touched.indexOf(f)>=0) return true; } return false; }
+  /* 본문에 박혀 있는 영상은 사용자가 그 창을 누르면(초점이 영상 창으로 넘어감) 재생으로 봄 */
+  addEventListener('blur', function(){ setTimeout(function(){ var f=document.activeElement; if(f && f.tagName==='IFRAME' && VRE.test(f.src||'') && touched.indexOf(f)<0){ touched.push(f); if(!a.paused){ amb(false); mPaused=true; a.pause(); } } }, 0); });
   var mPaused=false;
   /* 음소거로 시작한 영상의 소리를 켜면(소리 켜기 버튼) 브랜드송 멈춤 */
   document.addEventListener('volumechange', function(e){ var t=e.target; if (t===a || !t.tagName) return; if (!t.muted && !t.paused && t.volume>0) { amb(false); if(!a.paused){ yielded=true; a.pause(); } } }, true);
   setInterval(function(){ var m=modalOpen(); var want = m ? 'none' : ''; if (b.style.display !== want) b.style.display = want;
-    var md = m && (mediaOpen() || others());
+    touched=touched.filter(function(f){ return f.isConnected; });
+    var md = (m && (mediaOpen() || others())) || framePlaying();
     if (md) { amb(false); if (!a.paused) { mPaused=true; a.pause(); } }
     else if (mPaused) { mPaused=false; if (!off && !others()) play(); }
     else if (!m && yielded && !off && !document.hidden && !others()) { yielded=false; play(); }
