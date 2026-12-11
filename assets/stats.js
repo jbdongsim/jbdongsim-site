@@ -9,7 +9,7 @@
 /* 홈 화면에 추가(앱처럼 바로 열기) 안내 2026-12-02 */
 (function () { try { var A = document.createElement('script'); A.src = '/assets/a2hs.js?v=3'; A.defer = true; document.head.appendChild(A); } catch (e) {} })();
 (function () { try { var U = document.createElement('script'); U.src = '/assets/ui.js?v=17'; document.head.appendChild(U); } catch (e) {} })();
-(function () { try { var L = document.createElement('script'); L.src = '/assets/logo.js?v=8'; L.async = true; document.head.appendChild(L); } catch (e) {} })();
+(function () { try { var L = document.createElement('script'); L.src = '/assets/logo.js?v=9'; L.async = true; document.head.appendChild(L); } catch (e) {} })();
 (function () {
   var NAVER_WA = '8c47d739786a28';
   var GA_ID = 'G-WM6P2QE5QQ'; // 구글 애널리틱스 (nyk150829@gmail.com, 계정 중부산동심)
