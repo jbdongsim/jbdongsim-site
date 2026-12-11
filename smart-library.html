@@ -28,7 +28,7 @@
 .sl-hero h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;color:var(--navy);margin:10px 0 14px;line-height:1.25;letter-spacing:-.02em;word-break:keep-all}
 .sl-hero h1 em{font-style:normal;color:#3f6d4e}
 .sl-hero p{font-size:16.5px;line-height:1.75;color:#3d4a5c;margin:0;word-break:keep-all}
-.sl-hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.sl-hero .btns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:24px}
 .sl-hero img{width:100%;height:auto;border-radius:22px;box-shadow:0 18px 40px -18px rgba(40,60,45,.45)}
 .sl-btn{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px;padding:12px 20px;border-radius:999px;text-decoration:none}
 .sl-btn.g{background:#3f6d4e;color:#fff}.sl-btn.o{background:#fff;color:#3f6d4e;border:1.5px solid #3f6d4e}.sl-btn.n{background:#031138;color:#FEBE3E}
@@ -128,7 +128,7 @@
 .sl-wide{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .sl-wide figure,.sl-trio figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .sl-wide .scr{background:#1f2a24;padding:10px 10px 0}.sl-wide .tvf .scr{background:#15181c}
-.sl-wide .scr img{display:block;width:100%;height:auto;border-radius:12px 12px 0 0}
+.sl-wide .scr img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;object-position:center;border-radius:12px 12px 0 0}
 .sl-wide figcaption,.sl-trio figcaption{padding:18px 20px 20px}
 .sl-wide figcaption b,.sl-trio figcaption b{display:block;font-size:19px;color:var(--navy);margin:10px 0 6px;word-break:keep-all}
 .sl-wide figcaption p,.sl-trio figcaption p{margin:0;font-size:14.5px;line-height:1.65;color:#4a5568;word-break:keep-all}
@@ -159,7 +159,7 @@
   <h1>휴대폰 하나로 여는<br><em>우리원 스마트도서관</em></h1>
   <p>원에 있는 그림책을 등록하고, 아이들이 빌려 가고, 집에서 읽은 이야기가 모여 <b>아이별 독서 성장 리포트</b>가 됩니다. 원장님은 책장 관리를, 선생님은 기록을, 부모님은 함께 읽기를 한 화면에서 만납니다.</p>
   <div class="sl-demo"><span>예시 원 · 동심유치원(가칭)</span><b>원아 80명</b><b>6반</b><b>그림책 500권</b><b>대여 2,687건</b></div>
-  <div class="btns"><a class="sl-btn g" href="#video">▶ 홍보영상 보기</a><a class="sl-btn n" href="/contact?area=%EC%9A%B0%EB%A6%AC%EC%9B%90%20%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%8F%84%EC%84%9C%EA%B4%80#quick-contact">체험·도입 신청</a><a class="sl-btn o" href="#price">이용 안내</a></div>
+  <div class="btns"><a class="sl-btn g" href="#video">▶ 홍보영상 보기</a><a class="sl-btn n" href="/contact?area=%EC%9A%B0%EB%A6%AC%EC%9B%90%20%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%8F%84%EC%84%9C%EA%B4%80#quick-contact">체험·도입 신청</a></div>
  </div>
  <img src="images/notes/sl2-hero.jpg" alt="영근 책나무 책장·리포트·현황판 화면(예시 원 동심유치원)" width="1536" height="1024">
 </div></section>
@@ -231,7 +231,7 @@
   <figure class="tvf"><div class="scr"><img src="images/notes/sl2-tv.jpg" alt="교실 TV 서가 화면(예시 원 동심유치원)" width="1280" height="720" loading="lazy"></div><figcaption><span class="sl-num">05 · 교실 TV 서가</span><b>교실 TV가 책장이 됩니다</b><p>교실 스마트TV 인터넷 창에 우리 원 책장을 크게 띄웁니다. 이달의 주제 추천책과 친구들이 많이 읽은 책이 함께 나와, 장비를 따로 사지 않아도 됩니다.</p></figcaption></figure>
  </div>
  <div class="sl-trio">
-  <figure><div class="im"><img src="images/notes/sl2-theme.jpg" alt="12월 교육 주제 겨울 추천책(예시)" width="820" height="600" loading="lazy"></div><figcaption><span class="sl-num">06 · 이달의 교육 주제</span><b>달마다 주제에 맞는 책</b><p>생활주제에 어울리는 책을 우리 원 책장에서 골라 첫 화면과 교실 TV에 보여 줍니다.</p></figcaption></figure>
+  <figure><div class="im"><img src="images/notes/sl2-theme.jpg?v=2" alt="12월 교육 주제 겨울 추천책(예시)" width="1605" height="1173" loading="lazy"></div><figcaption><span class="sl-num">06 · 이달의 교육 주제</span><b>달마다 주제에 맞는 책</b><p>생활주제에 어울리는 책을 우리 원 책장에서 골라 첫 화면과 교실 TV에 보여 줍니다.</p></figcaption></figure>
   <figure><div class="im ct"><img src="images/notes/sl2-praise.jpg" alt="책나무 칭찬장 인쇄 예시" loading="lazy"></div><figcaption><span class="sl-num">07 · 칭찬 열매 · 스티커</span><b>10권마다 열매, 칭찬장까지</b><p>칭찬 스티커 9가지가 모이고, 칭찬장을 A4로 바로 인쇄해 아이에게 건넵니다.</p></figcaption></figure>
   <figure><div class="im ct"><img src="images/notes/sl2-album.jpg" alt="졸업 책나무 앨범 표지 예시" loading="lazy"></div><figcaption><span class="sl-num">08 · 졸업 책나무 앨범</span><b>졸업 선물이 되는 기록</b><p>원에서 읽은 책과 아이의 말, 그림을 모아 졸업 앨범으로 인쇄합니다.</p></figcaption></figure>
  </div>
@@ -268,7 +268,7 @@
   <div><b>리포트 받기</b><p>쌓인 기록으로 아이별 독서 성장 리포트를 만들어 가정과 나눕니다.</p></div>
  </div>
  <p class="sl-note">화면은 예시 원(동심유치원, 가칭)이며 아이 이름과 기록은 실제가 아닙니다. 책 표지와 정보는 도서 검색으로 자동 등록된 것입니다. 리포트의 관찰글은 실제 서비스에서 AI가 기록을 바탕으로 초안을 쓰고, 선생님이 확인·수정합니다.</p>
- <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="sl-btn n" href="/contact#quick-contact">도입 상담 신청</a><a class="sl-btn o" href="/desk">← 원운영데스크로</a></div>
+ <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="sl-btn n" href="/contact#quick-contact">체험·도입 신청</a><a class="sl-btn o" href="/desk">← 원운영데스크로</a></div>
 </div></section>
 </main>
 
