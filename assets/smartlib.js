@@ -2,7 +2,7 @@
    사용: <script src="/assets/smartlib.js?v=1" data-back="smartlib-notice"></script>, 여는 버튼은 href="#smartlib" */
 (function(){
   var me=document.currentScript, back=(me&&me.getAttribute('data-back'))||'';
-  var IMG='/images/notes/', YT='yfWQgajB1F0';
+  var IMG='/images/notes/', YT='vkT9H2-p7pI';
   var css=''+
   '.jsl-panel{width:min(100%,900px)!important;text-align:left!important;padding:0!important;overflow:auto;background:#FBFAF4!important}'+
   '.jsl-panel .seminar-close{z-index:3}'+
@@ -63,7 +63,7 @@
   '<div class="jsl-f"><div class="ph"><img src="'+IMG+'sl-home.jpg" alt="부모님 휴대폰 화면(예시)" loading="lazy" decoding="async"></div><div class="t"><b>03 집에서 이어 읽기</b><p>아이별 링크로 부모님 휴대폰에서 바로. 아이의 말과 그림을 기록합니다.</p></div></div>'+
   '</div>'+
   '<p class="jsl-h">이렇게 시작합니다</p><ol class="jsl-steps"><li><b>STEP 1</b>도입 상담</li><li><b>STEP 2</b>우리 원 책 등록</li><li><b>STEP 3</b>대여 시작</li><li><b>STEP 4</b>아이별 리포트</li></ol>'+
-  '<p class="jsl-note"><b>2027년 3월 정식 운영 · 기본 월 30,000원(서버 운영비), 원 상황에 따라 무료 지원 가능.</b> 지금 체험 원을 모집하고 있습니다.<br>화면은 예시이며 아이 이름과 기록은 실제가 아닙니다. 관찰글은 실제 서비스에서 AI가 기록을 바탕으로 초안을 쓰고, 선생님이 확인·수정합니다.</p>'+
+  '<p class="jsl-note"><b>2027년 3월 정식 운영.</b> 지금 체험 원을 모집하고 있습니다.<br>화면은 예시이며 아이 이름과 기록은 실제가 아닙니다. 관찰글은 실제 서비스에서 AI가 기록을 바탕으로 초안을 쓰고, 선생님이 확인·수정합니다.</p>'+
   '</div>'+
   '<div class="seminar-panel-actions"><a class="btn jsl-go" href="/smart-library">자세히 보기</a><a class="btn btn-yellow" href="/contact?area=%EC%9A%B0%EB%A6%AC%EC%9B%90%20%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%8F%84%EC%84%9C%EA%B4%80#quick-contact">도입 문의하기</a><a class="btn btn-line" href="'+bh+'">닫기</a></div>'+
   '</div>';
