@@ -5,9 +5,10 @@
   if (window.__wongaEv) return; window.__wongaEv = 1;
   var LIVE = true; /* 2026-12-05 대표님 정식 오픈 승인 */
   var force = /[?&]wonga=1/.test(location.search);
-  if (!LIVE && !force) return;
+  var autoOk = LIVE || force;
   var KEY = 'jb-wonga-hide', today = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
-  if (!force) { try { if (localStorage.getItem(KEY) === today) return; } catch(e){} }
+  if (!force) { try { if (localStorage.getItem(KEY) === today) autoOk = false; } catch(e){} }
+  /* 2026-12-11 대표님 요청: 홈 첫 화면 뚝딱블록 안내 줄 자리에 원가 안내 줄(스튜디오 사진 스킨) → '자세히 보기'로 이 팝업 열기 */
   var css = '.wg-ov{position:fixed;inset:0;z-index:9000;background:rgba(3,17,56,.6);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}'+
   '.wg-box{position:relative;width:min(460px,100%,calc((100vh - 190px)*0.8));background:#0b1b4a;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:wgIn .18s ease}'+
   '@keyframes wgIn{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}'+
@@ -23,13 +24,14 @@
   '.wg-foot button{letter-spacing:0;background:none;border:0;color:#c9d3f2;font:700 13.5px "Pretendard Variable",Pretendard,system-ui,sans-serif;cursor:pointer;padding:6px 2px}'+
   '.wg-box.wg-land{display:grid;grid-template-rows:1fr auto;align-items:center}.wg-box.wg-land a.wg-img{grid-row:1/3;grid-column:1}.wg-box.wg-land .wg-act{grid-column:2;grid-row:1;padding:16px 18px;align-self:center}.wg-box.wg-land .wg-foot{grid-column:2;grid-row:2;padding:8px 18px 16px}'+
   '.wg-x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#031138;font:700 22px/40px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
+  css += '.wg-notice .box{position:relative;overflow:hidden;min-height:196px;display:flex;align-items:center;background:linear-gradient(90deg,#FFFDF5,#FFF2D6) padding-box,linear-gradient(90deg,#0B1B4A,#C9932E,#F5B841) border-box!important}.wg-notice .box::before{content:"";position:absolute;top:0;right:0;bottom:0;width:60%;background:url(/images/event/wonga-studio.jpg) center 74%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 18%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 18%,#000 34%);pointer-events:none}.wg-notice .row{position:relative;z-index:1;width:100%;grid-template-columns:auto 1fr auto!important}.wg-notice .row>div{max-width:400px}.wg-notice h3{font-size:24px!important}.wg-notice .row>div h3,.wg-notice .row>div p{text-shadow:0 0 6px #FFFDF5,0 0 12px #FFFDF5}.wg-notice .row>.btn{box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}@media(max-width:760px){.wg-notice .box{display:block;min-height:0;padding-top:0!important}.wg-notice .box::before{left:0;width:100%;bottom:auto;height:150px;background-position:center 70%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}.wg-notice .row{grid-template-columns:1fr!important;gap:10px!important;padding-top:132px!important}.wg-notice .row>.tag,.wg-notice .row>.btn{justify-self:start}.wg-notice h3{font-size:20px!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var ov = document.createElement('div'); ov.className = 'wg-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','2027 협약원 대상 무료 원가 만들기 프로젝트');
   ov.innerHTML = '<div class="wg-box">'+
     '<a class="wg-img" href="/wonga"><img src="/images/event/wonga-cover.jpg?v=2" alt="2027 협약 감사 이벤트 - 우리 원 원가 만들기 프로젝트. 중부산동심과 2027년 협약을 맺어 주시는 원에 원하시는 노랫말과 리듬으로 우리 원만의 원가를 무료로 만들어 드립니다."></a>'+
     '<div class="wg-act"><a class="wg-go" href="/wonga">원가 만들기 자세히 보기<span class="hand">👆</span></a></div>'+
     '<div class="wg-foot"><button type="button" class="wg-hide">오늘 하루 보지 않기</button><button type="button" class="wg-cl">닫기</button></div></div>';
-  function close(){ ov.remove(); document.documentElement.style.overflow = ''; }
+  function close(){ ov.remove(); document.documentElement.style.overflow = ''; if (location.hash === '#wonga-pop') { try { history.replaceState(null, '', location.pathname + location.search + '#wonga-notice'); } catch(_){} } }
   ov.addEventListener('click', function(e){
     if (e.target === ov || e.target.closest('.wg-x') || e.target.closest('.wg-cl')) return close();
     if (e.target.closest('.wg-hide')) { try { localStorage.setItem(KEY, today); } catch(_){} return close(); }
@@ -41,6 +43,10 @@
     if (land) { var H = innerHeight - pad * 2 - 12, iw = Math.floor(H * 0.8), sw = Math.max(230, Math.min(320, Math.floor(iw * 0.6))); if (iw + sw > innerWidth - pad * 2) { iw = Math.floor((innerWidth - pad * 2) / 1.6); sw = Math.floor(iw * 0.6); } box.style.width = (iw + sw) + 'px'; box.style.gridTemplateColumns = iw + 'px ' + sw + 'px'; box.dataset.side = sw; return; }
     box.style.gridTemplateColumns = ''; delete box.dataset.side; var maxW = kind === 'tablet' ? 640 : 440; var extra = (act ? act.offsetHeight : 60) + (foot ? foot.offsetHeight : 45); var w = Math.floor(Math.min(maxW, innerWidth - pad * 2, (innerHeight - pad * 2 - extra - 12) / 1.25)); box.style.width = Math.max(220, w) + 'px'; }
   function relayout(){ size(); fit(); size(); }
-  function show(){ document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden'; relayout(); setTimeout(relayout, 300); addEventListener('resize', relayout); }
-  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  function show(){ if (ov.isConnected) return; document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden'; relayout(); setTimeout(relayout, 300); addEventListener('resize', relayout); }
+  window.jbWongaOpen = show;
+  document.addEventListener('click', function(e){ var l = e.target.closest && e.target.closest('a[href="#wonga-pop"]'); if (!l) return; e.preventDefault(); show(); }, true);
+  var byHash = location.hash === '#wonga-pop';
+  addEventListener('hashchange', function(){ if (location.hash === '#wonga-pop') show(); });
+  if (autoOk || byHash) { if (document.body) show(); else document.addEventListener('DOMContentLoaded', show); }
 })();

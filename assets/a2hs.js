@@ -43,7 +43,8 @@ function build(){
  window.JBA2HS={open:function(){b.hidden=false},guide:guide};
  var x=0;try{x=+localStorage.getItem('jbA2hsX')||0;if(localStorage.getItem('jbA2hsDone'))x=Date.now()}catch(e){}
  var force=/[?&]a2hs=1/.test(location.search);
- if(mobile&&(force||Date.now()-x>12096e5))setTimeout(function(){b.hidden=false},force?300:2000);
+ /* 2026-12-11 대표님 요청: 첫 방문 때 아래에 뜨던 '앱처럼 바로 열기(홈 화면 추가)' 안내 삭제 → 자동으로 띄우지 않음 */
+ if(mobile&&force)setTimeout(function(){b.hidden=false},300);
 }
 if(d.body)build();else d.addEventListener('DOMContentLoaded',build);
 })();
