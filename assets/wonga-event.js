@@ -5,7 +5,7 @@
   if (window.__wongaEv) return; window.__wongaEv = 1;
   var LIVE = true; /* 2026-12-05 대표님 정식 오픈 승인 */
   var force = /[?&]wonga=1/.test(location.search);
-  var autoOk = LIVE || force;
+  var autoOk = force; /* 2026-12-11 대표님 요청: 홈 첫 화면 원가 팝업 삭제 (안내 줄 스킨만 유지, ?wonga=1 미리보기만) */
   var KEY = 'jb-wonga-hide', today = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
   if (!force) { try { if (localStorage.getItem(KEY) === today) autoOk = false; } catch(e){} }
   /* 2026-12-11 대표님 요청: 홈 첫 화면 뚝딱블록 안내 줄 자리에 원가 안내 줄(스튜디오 사진 스킨) → '자세히 보기'로 이 팝업 열기 */
