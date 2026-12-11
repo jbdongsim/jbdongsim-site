@@ -237,7 +237,9 @@
     document.querySelectorAll('.tabs a[data-p="parents"]').forEach(function (t) { t.setAttribute('data-p', 'resources'); t.href = '/resources'; t.innerHTML = '<i>6</i>자료실'; t.classList.toggle('on', /^\/resources/.test(location.pathname)); });
     /* 7번 원가 제작 (2026-12-05 대표님 요청) */
     document.querySelectorAll('.tabs .wrap').forEach(function (w) { if (w.querySelector('a[data-p="wonga"]')) return; var g = document.createElement('a'); g.setAttribute('data-p', 'wonga'); g.href = '/wonga'; g.innerHTML = '<i>7</i>원가 제작'; if (/^\/wonga/.test(location.pathname)) { g.classList.add('on'); g.setAttribute('aria-current', 'page'); } w.appendChild(g); });
-    if (!document.getElementById('jb-tab7css')) { var cs = document.createElement('style'); cs.id = 'jb-tab7css'; cs.textContent = '.tabs a:nth-child(7) i{background:#E8590C}.tabs a.on:nth-child(7) i{background:var(--mustard)}'; document.head.appendChild(cs); }
+    /* 8번 우리원 스마트도서관 (2026-12-11 대표님 요청) */
+    document.querySelectorAll('.tabs .wrap').forEach(function (w) { if (w.querySelector('a[data-p="smart-library"]')) return; var g = document.createElement('a'); g.setAttribute('data-p', 'smart-library'); g.href = '/smart-library'; g.innerHTML = '<i>8</i>우리원 스마트도서관'; if (/^\/smart-library/.test(location.pathname)) { g.classList.add('on'); g.setAttribute('aria-current', 'page'); } w.appendChild(g); });
+    if (!document.getElementById('jb-tab7css')) { var cs = document.createElement('style'); cs.id = 'jb-tab7css'; cs.textContent = '.tabs a:nth-child(7) i{background:#E8590C}.tabs a.on:nth-child(7) i{background:var(--mustard)}.tabs a:nth-child(8) i{background:#2F7D4F}.tabs a.on:nth-child(8) i{background:var(--mustard)}'; document.head.appendChild(cs); }
     var d = document.querySelector('nav.dock');
     if (d && !d.querySelector('.dock-desk')) {
       var k = document.createElement('a'); k.className = 'dock-desk'; k.setAttribute('data-p', 'desk'); k.href = '/desk'; k.setAttribute('aria-label', '원운영데스크');
