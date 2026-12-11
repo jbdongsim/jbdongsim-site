@@ -58,6 +58,71 @@
 .sl-note{max-width:900px;margin:26px auto 0;font-size:13px;color:var(--muted);text-align:center;line-height:1.6;word-break:keep-all}
 @media(max-width:900px){.sl-hero .wrap,.sl-feat,.sl-feat.rev{grid-template-columns:1fr}.sl-feat .ph,.sl-feat.rev .ph{order:0;max-width:300px;margin:0 auto}.sl-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.sl-hero{padding:34px 0}.sl-sec{padding:44px 0}.sl-steps{grid-template-columns:1fr}}
+
+.sl-mini{padding:44px 0 38px}.sl-mini h1{font-size:clamp(28px,3.6vw,40px)}.sl-mini p{max-width:44em}
+.pv{max-width:860px}
+.pv h2{font-size:21px;color:var(--navy);margin:34px 0 12px}
+.pv p{font-size:15.5px;line-height:1.75;color:#334155;word-break:keep-all}
+.pv-keep{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pv-keep div{background:#eef5ec;border:1px solid #d5e6d3;border-radius:16px;padding:16px 18px}
+.pv-keep b{display:block;color:#2f5c3d;font-size:16px;margin-bottom:4px}
+.pv-keep p{margin:0;font-size:14.5px;line-height:1.6}
+.pv-t{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pv-t th,.pv-t td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6;word-break:keep-all}
+.pv-t th{background:#f4f6f9;color:var(--navy);font-weight:700}
+.pv-t td:first-child{font-weight:700;color:#2f5c3d;white-space:nowrap}
+.pv-l{margin:0;padding-left:20px;font-size:15.5px;line-height:1.85;color:#334155;word-break:keep-all}
+.pv-n{font-size:14px!important;color:var(--muted)!important;margin-top:10px}
+.pv-date{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px!important;color:var(--muted)!important}
+@media(max-width:760px){.pv-keep{grid-template-columns:1fr}.pv-t td:first-child{white-space:normal}}
+.cs-org{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.cs-org label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy)}
+.cs-org input{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-weight:500;width:220px;background:#fff}
+.cs-sec{padding-top:36px}
+.cs-doc{max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:40px 44px;color:#1f2937;box-shadow:0 10px 30px -18px rgba(18,41,74,.35)}
+.cs-doc h2{text-align:center;font-size:22px;line-height:1.45;color:#111827;margin:0 0 18px}
+.cs-lead{font-size:14.5px;line-height:1.75;margin:0 0 14px;word-break:keep-all}
+.cs-orgname{font-weight:700;border-bottom:1px solid #111;padding:0 4px}
+.cs-orgname.blank{display:inline-block;min-width:110px}
+.cs-t,.cs-agree{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+.cs-t th,.cs-t td,.cs-agree td{border:1px solid #9ca3af;padding:7px 9px;vertical-align:top;line-height:1.55;word-break:keep-all}
+.cs-t th{background:#f3f4f6;font-weight:700;text-align:center}
+.cs-agree td:first-child{width:38%;font-weight:700;background:#f9fafb}
+.cs-n{margin:0 0 14px;padding-left:18px;font-size:12.5px;line-height:1.7;color:#374151;word-break:keep-all}
+.cs-sign{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:20px;font-size:14px}
+.cs-sign div{display:flex;align-items:flex-end;gap:10px}
+.cs-sign div.w{grid-column:1/-1}
+.cs-sign span{white-space:nowrap;font-weight:700}
+.cs-sign i{flex:1;border-bottom:1px solid #111;font-style:normal;min-height:24px;text-align:center}
+.cs-to{text-align:right;font-size:16px;font-weight:700;margin:24px 0 0}
+.cs-ft{text-align:center;font-size:11px;color:#6b7280;margin:18px 0 0}
+@media(max-width:640px){.cs-doc{padding:24px 18px}.cs-sign{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:12mm}
+ body>*:not(main){display:none!important}main>*:not(.cs-sec){display:none!important}
+ .cs-sec{padding:0!important}.cs-sec .wrap{max-width:none;padding:0}
+ .cs-doc{border:0;box-shadow:none;padding:0;max-width:none}
+ .cs-t th,.cs-agree td:first-child{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .noprint{display:none!important}
+}
+/* 스마트도서관 페이지 보강 */
+.sl-safe{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sl-safe div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.sl-safe svg{width:30px;height:30px;color:#3f6d4e;margin-bottom:8px}
+.sl-safe b{display:block;font-size:17px;color:var(--navy);margin-bottom:6px}
+.sl-safe p{margin:0;font-size:14.5px;line-height:1.65;color:#4a5568;word-break:keep-all}
+.sl-new{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.sl-new div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.sl-new b{display:block;font-size:15.5px;color:#2f5c3d;margin-bottom:6px}
+.sl-new p{margin:0;font-size:13.5px;line-height:1.6;color:#4a5568;word-break:keep-all}
+.sl-price{max-width:880px;margin:0 auto;background:#12294A;color:#fff;border-radius:24px;padding:30px 34px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+.sl-price h3{margin:0 0 8px;font-size:24px;color:#fff}
+.sl-price p{margin:0;font-size:15px;line-height:1.7;color:#dbe4f0;word-break:keep-all}
+.sl-price dl{margin:0;display:grid;gap:10px}
+.sl-price dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:8px;font-size:15px}
+.sl-price dt{color:#b9c7da}.sl-price dd{margin:0;font-weight:800;text-align:right}
+.sl-price dd small{display:block;font-weight:500;font-size:12px;color:#b9c7da}
+.sl-price .btns{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.sl-safe{grid-template-columns:1fr}.sl-new{grid-template-columns:repeat(2,1fr)}.sl-price{grid-template-columns:1fr;padding:24px 20px}}
 </style>
 </head>
 <body data-page="smart-library">
@@ -79,7 +144,7 @@
   <div class="eyebrow">SMART LIBRARY · 영근 책나무</div>
   <h1>휴대폰 하나로 여는<br><em>우리원 스마트도서관</em></h1>
   <p>원에 있는 그림책을 등록하고, 아이들이 빌려 가고, 집에서 읽은 이야기가 모여 <b>아이별 독서 성장 리포트</b>가 됩니다. 원장님은 책장 관리를, 선생님은 기록을, 부모님은 함께 읽기를 한 화면에서 만납니다.</p>
-  <div class="btns"><a class="sl-btn g" href="#video">▶ 홍보영상 보기</a><a class="sl-btn n" href="/contact#quick-contact">도입 상담</a></div>
+  <div class="btns"><a class="sl-btn g" href="#video">▶ 홍보영상 보기</a><a class="sl-btn n" href="/contact?area=%EC%9A%B0%EB%A6%AC%EC%9B%90%20%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%8F%84%EC%84%9C%EA%B4%80#quick-contact">체험·도입 신청</a><a class="sl-btn o" href="#price">이용 안내</a></div>
  </div>
  <img src="images/notes/note-lib1.jpg" alt="영근 책나무 책장·리포트·가정 화면(시연판 예시)" width="1536" height="1024">
 </div></section>
@@ -142,6 +207,39 @@
   </ul>
  </div>
 </div></div></section>
+
+<section class="sl-sec" id="more"><div class="wrap">
+ <div class="sl-head"><h2>원장님과 아이를 위한 기능</h2><p>책 대여를 넘어 원 운영과 아이 칭찬, 졸업까지 이어집니다.</p></div>
+ <div class="sl-new">
+  <div><b>원장님 현황판</b><p>이번 달 대여 수, 반별 독서량, 인기 책, 아직 안 빌린 아이를 한눈에</p></div>
+  <div><b>교실 TV 서가</b><p>교실 스마트TV 인터넷 창으로 우리 원 책장을 크게. 장비를 따로 사지 않아도 됩니다</p></div>
+  <div><b>이달의 교육 주제</b><p>달마다 생활주제에 맞는 책을 우리 원 책장에서 골라 추천</p></div>
+  <div><b>칭찬 열매·스티커</b><p>10권마다 책나무에 열매가 열리고, 칭찬 스티커와 칭찬장을 드립니다</p></div>
+  <div><b>졸업 책나무 앨범</b><p>원에서 읽은 책, 아이의 말과 그림을 모아 졸업 선물 앨범으로</p></div>
+ </div>
+</div></section>
+
+<section class="sl-sec alt" id="safe"><div class="wrap">
+ <div class="sl-head"><h2>안심하고 쓰는 스마트도서관</h2><p>아이 정보는 꼭 필요한 만큼만 저장합니다.</p></div>
+ <div class="sl-safe">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>얼굴·목소리를 저장하지 않습니다</b><p>얼굴 인식 없이 아이 도서 카드와 책 바코드로만 빌립니다. 말로 적기는 글자만 남고 목소리는 저장하지 않습니다.</p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><b>앱 설치가 필요 없습니다</b><p>선생님은 휴대폰·태블릿 인터넷 창으로, 부모님은 아이별 링크 하나로 바로 엽니다.</p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>원별로 따로, 서울 서버에</b><p>원 코드와 비밀번호로 들어오며, 다른 원은 우리 원 기록을 볼 수 없습니다.</p></div>
+ </div>
+ <p class="sl-note"><a href="/smart-library-privacy">개인정보 처리 안내</a> · <a href="/smart-library-consent">학부모 동의서 인쇄하기</a></p>
+</div></section>
+
+<section class="sl-sec" id="price"><div class="wrap">
+ <div class="sl-price">
+  <div><h3>2027년 3월 정식 운영</h3><p>지금은 체험 원을 모집하고 있습니다. 체험 기간에는 비용 없이 써 보시고, 원 상황에 맞춰 운영 방식을 함께 정합니다.</p></div>
+  <dl>
+   <div><dt>이용료</dt><dd>기본 월 30,000원<small>서버 운영비</small></dd></div>
+   <div><dt>무료 지원</dt><dd>원 상황에 따라 가능</dd></div>
+   <div><dt>준비물</dt><dd>휴대폰 또는 태블릿</dd></div>
+  </dl>
+  <div class="btns"><a class="sl-btn g" href="/contact?area=%EC%9A%B0%EB%A6%AC%EC%9B%90%20%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%8F%84%EC%84%9C%EA%B4%80#quick-contact">체험·도입 신청하기</a><a class="sl-btn o" style="background:#fff" href="/smart-library-leaflet" target="_blank" rel="noopener">안내 전단지 보기</a><a class="sl-btn o" style="background:#fff" href="/booktree">체험 원 로그인</a></div>
+ </div>
+</div></section>
 
 <section class="sl-sec"><div class="wrap">
  <div class="sl-head"><div class="eyebrow">HOW TO START</div><h2>이렇게 시작합니다</h2></div>
