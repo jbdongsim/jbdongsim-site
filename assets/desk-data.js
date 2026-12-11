@@ -1,6 +1,6 @@
 /* 원운영데스크 글 데이터 (정식, 2026-12-03 공개)
    - 새 글은 이 배열에 추가합니다. date: 'YYYY-MM-DD', img: 'images/notes/note-<id>.jpg'
-   - cat: 파트너기관혜택 / 원 운영 꿀팁 / 교육 트렌드 읽기 / 가정통신문 / 원장님 마음노트
+   - cat: 파트너기관혜택 / 원 운영 꿀팁 / 교육 트렌드 읽기 / 가정통신문 / 원장님 마음노트 / 우리원 스마트도서관(안내 3개, lib1~3)
    - 동심 본사 자료를 참고할 때는 제목·문장·사진 모두 중부산동심 언어로 새로 씁니다 (복사 금지). */
 window.DESK_NOTES = [
  {
@@ -439,6 +439,58 @@ window.DESK_NOTES = [
    [
     "파트너 자료실 바로가기",
     "https://jbdongsim.co.kr/resources#room-partner"
+   ]
+  ]
+ },
+ {
+  "id": "lib1",
+  "cat": "우리원 스마트도서관",
+  "date": "2026-12-11",
+  "order": 0,
+  "title": "우리원 스마트도서관 · 영근 책나무",
+  "sub": "그림책 대여부터 독서 성장 리포트까지, 휴대폰 하나로",
+  "img": "images/notes/note-lib1.jpg",
+  "body": "<p>원에 있는 그림책을 등록하고, 아이들이 빌려 가고, 집에서 읽은 이야기가 모여 <b>아이별 독서 성장 리포트</b>가 됩니다. 특별한 장비 없이 휴대폰·태블릿 카메라로 시작합니다.</p><h4>홍보영상</h4><div style=\"position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:14px 0\"><iframe src=\"https://www.youtube-nocookie.com/embed/s27YX9j4m-c?rel=0&playsinline=1\" title=\"영근 책나무 홍보영상\" loading=\"lazy\" allow=\"encrypted-media; picture-in-picture; fullscreen\" allowfullscreen style=\"position:absolute;inset:0;width:100%;height:100%;border:0\"></iframe></div><ul><li><b>책장</b> · 바코드를 찍으면 제목과 표지가 자동으로 들어옵니다</li><li><b>리포트</b> · 아이마다 책나무가 자라고, 누리과정 연계 관찰글을 정리합니다</li><li><b>가정 연계</b> · 앱 설치 없이 부모님 휴대폰에서 이어 읽기</li></ul>",
+  "more": [
+   [
+    "스마트도서관 안내 페이지",
+    "https://jbdongsim.co.kr/smart-library"
+   ],
+   [
+    "시연판 둘러보기",
+    "https://jbdongsim.co.kr/booktree-v2.html"
+   ]
+  ]
+ },
+ {
+  "id": "lib2",
+  "cat": "우리원 스마트도서관",
+  "date": "2026-12-11",
+  "order": 1,
+  "title": "우리 원 책장, 찍으면 정리됩니다",
+  "sub": "바코드 등록 · 6개 분야 책장 · 대여 상태 한눈에",
+  "img": "images/notes/note-lib2.jpg",
+  "body": "<p>책 뒤 바코드를 찍으면 제목과 표지가 자동으로 들어옵니다. 지금 어떤 책이 책장에 있고, 어떤 책이 누구 집에 가 있는지 바로 보입니다.</p><ul><li>바코드로 등록, 바코드 없는 책은 직접 등록</li><li>자연·과학, 생활·습관, 마음·관계, 상상·모험, 말·글 놀이, 옛이야기 6개 분야</li><li>아이 카드 → 책을 찍으면 대여, 책만 찍으면 반납</li><li>'책장에 있음', '○○ 대여 중' 상태 표시</li></ul>",
+  "more": [
+   [
+    "책장 안내 자세히 보기",
+    "https://jbdongsim.co.kr/smart-library#shelf"
+   ]
+  ]
+ },
+ {
+  "id": "lib3",
+  "cat": "우리원 스마트도서관",
+  "date": "2026-12-11",
+  "order": 2,
+  "title": "아이마다 자라는 독서 성장 리포트",
+  "sub": "읽은 책이 나뭇잎이 되어 아이의 책나무가 자랍니다",
+  "img": "images/notes/note-lib3.jpg",
+  "body": "<p>대여, 반납, 가정 기록이 모여 아이별 리포트가 자동으로 만들어집니다. 학기말 상담 자료로 바로 쓸 수 있습니다.</p><ul><li>읽은 책 · 만난 분야 · 아이의 말 · 가정 기록을 숫자로</li><li>분야별 독서와 누리과정 영역을 잇는 관찰글 (선생님이 눌러서 고칠 수 있음)</li><li>아이가 한 말과 그린 그림 기록</li><li>우리 원 책장에서 다음에 만날 책 추천과 집에서 10분 놀이</li><li>인쇄 · PDF 저장</li></ul><p class=\"nt-tip\">관찰글은 실제 서비스에서 AI가 기록을 바탕으로 초안을 쓰고, 선생님이 확인·수정합니다.</p>",
+  "more": [
+   [
+    "리포트 안내 자세히 보기",
+    "https://jbdongsim.co.kr/smart-library#report"
    ]
   ]
  }
