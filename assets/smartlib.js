@@ -56,7 +56,7 @@
   '<div class="jsl-tags"><span>얼굴·목소리 저장 안 함</span><span>앱 설치 없음</span><span>바코드 대여·반납</span><span>독서 성장 리포트</span></div></div></div>'+
   '<div class="jsl-body">'+
   '<p class="jsl-h">홍보영상 보기</p>'+
-  '<div class="jsl-v" role="button" tabindex="0" aria-label="영근 책나무 홍보영상 재생"><img src="'+IMG+'sl-video-cover.jpg" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"></span><span class="cap">영근 책나무 홍보영상<small>약 2분 · 누르면 바로 재생</small></span></div>'+
+  '<div class="jsl-v" role="button" tabindex="0" aria-label="영근 책나무 홍보영상 재생"><img src="'+IMG+'sl-video-cover.jpg" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"></span><span class="cap">영근 책나무 홍보영상<small>누르면 바로 재생</small></span></div>'+
   '<p class="jsl-h">세 가지로 정리됩니다</p><div class="jsl-feat">'+
   '<div class="jsl-f"><div class="ph"><img src="'+IMG+'sl-shelf.jpg" alt="우리 원 책장 화면(예시)" loading="lazy" decoding="async"></div><div class="t"><b>01 우리 원 책장</b><p>바코드를 찍으면 제목·표지가 자동으로. 6개 분야 책장과 대여 상태를 한눈에.</p></div></div>'+
   '<div class="jsl-f"><div class="ph"><img src="'+IMG+'sl-report.jpg" alt="독서 성장 리포트 화면(예시)" loading="lazy" decoding="async"></div><div class="t"><b>02 독서 성장 리포트</b><p>읽은 책이 나뭇잎이 되어 아이의 책나무가 자랍니다. 누리과정 연계 관찰글까지.</p></div></div>'+
