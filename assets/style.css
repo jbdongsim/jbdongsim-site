@@ -909,9 +909,10 @@ nav.main a.nav-book,nav.main a[data-p="benefit"],.dock a.dock-book,.dock a[data-
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 
-/* 푸터 사진 세 장 (2026-12-12): 기존 두 장 자리 안에 전경·내부·특강강사 */
-footer .fphotos{grid-template-columns:minmax(0,1.35fr) minmax(0,1.6fr) minmax(0,2.3fr);gap:12px}
-footer .fphotos figure:nth-child(1) img{aspect-ratio:1.35/1;object-position:center 55%}
-footer .fphotos figure:nth-child(2) img{aspect-ratio:1.6/1;object-position:center 58%}
-footer .fphotos figure:nth-child(3) img{aspect-ratio:2.3/1;object-position:center 45%}
-@media(max-width:600px){footer .fphotos{grid-template-columns:minmax(0,1.35fr) minmax(0,1.6fr)}footer .fphotos figure:nth-child(3){grid-column:1/-1}}
+/* 푸터 사진 세 장 (2026-12-12): 기존 두 장 자리 안에 전경·내부·특강강사, 세 장 같은 폭 */
+footer .fphotos{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+footer .fphotos img{aspect-ratio:3/2}
+footer .fphotos figure:nth-child(1) img{object-position:center 55%}
+footer .fphotos figure:nth-child(2) img{object-position:center 58%}
+footer .fphotos figure:nth-child(3) img{object-position:center 45%}
+@media(max-width:600px){footer .fphotos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}footer .fphotos figcaption{font-size:12px}}
