@@ -395,6 +395,34 @@
   .fsheet:last-child{break-after:auto;page-break-after:auto}
   .fslot>.pg{break-after:auto!important;page-break-after:auto!important;box-shadow:none!important;margin:0!important}
 }
+
+/* 피드백 반영 2026-12-12 */
+.ib-hero-in{max-width:1220px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
+.ib-hero .ib-points{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ib-hero-fig{margin:0}
+.ib-hero-fig img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 48px rgba(18,41,74,.16)}
+.ib-hero-fig figcaption{margin-top:8px;font-size:12.5px;color:var(--muted);text-align:center}
+@media(max-width:980px){.ib-hero-in{grid-template-columns:minmax(0,1fr)}.ib-hero-fig{max-width:620px}}
+.ib-deal{margin-top:16px;padding:14px 16px;border-radius:14px;background:#EEF6FF;border:1px solid #C9DDF3;color:#24364f;font-size:14px;line-height:1.6}
+.ib-deal>b{display:block;font-size:15px;color:var(--navy);margin-bottom:3px}
+.ib-deal p{margin:0}
+.ib-regnote{margin:8px 0 0;font-size:12.5px;color:#3d5a80;text-align:center;line-height:1.5}
+.ib-left{margin:0 0 8px;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:700;text-align:center;line-height:1.45}
+.ib-left.has{background:#FFF6D6;color:#7A5A00}
+.ib-left.done{background:#E6F5EC;color:#1E6B45}
+.ib-foldnote{margin:8px 0 0;font-size:12.8px;line-height:1.55;border-radius:10px}
+.ib-foldnote.warn{padding:9px 10px;background:#FFF1E0;border:1px solid #F2C894;color:#7A4100}
+.ib-foldnote.ok{padding:8px 10px;background:#E6F5EC;color:#1E6B45}
+.ib-qrrow{grid-template-columns:1.35fr .65fr}
+.ib-check{max-width:520px}
+.ib-cklist{list-style:none;margin:10px 0;padding:0;max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.ib-cklist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:#F5F7FA;font-size:13.5px}
+.ib-cklist small{display:block;color:#9A6A00;font-weight:700;font-size:12.5px}
+.ib-cklist .ib-btn{flex:none;padding:7px 10px;font-size:12.5px}
+.ib-ckfold{margin:8px 0;padding:10px 12px;border-radius:10px;background:#EEF6FF;font-size:13.5px;line-height:1.55}
+.ib-ckfold p{margin:4px 0 0}
+body[data-page=intro-book] .jb-bbgm{display:none!important}
+@media(max-width:1080px){.ib-tool{padding-bottom:140px}html{scroll-padding-bottom:110px}.ib-themes button{font-size:12.5px;min-height:46px}}
 </style>
 </head>
 <body data-page="intro-book">
@@ -412,7 +440,7 @@
 </div></header>
 <main id="main">
 <section class="first ib-hero"><div class="wrap ib-hero-in">
-  <div>
+  <div class="ib-hero-txt">
     <p class="ib-kicker">원장님께 드리는 무료 도구</p>
     <h1>우리 원을 디자인해요</h1>
     <p class="ib-h1sub">부모님 질문에 먼저 답하는 소개 책자, 빈칸만 채우면 완성</p>
@@ -424,7 +452,15 @@
       <li><b>접으면 소책자</b>집 프린터 양면 인쇄로 A5 책자 완성</li>
       <li><b>디자인 10가지</b>글씨체 28가지, 색 9가지</li>
     </ul>
+    <div class="ib-deal" id="ibDeal">
+      <b>이용료는 없어요. 대신 처음 인쇄할 때 연락처를 한 번 받아요.</b>
+      <p>책자 만들기와 화면 미리보기는 등록 없이 바로 쓸 수 있어요. <b>인쇄·PDF 저장을 처음 누를 때</b> 원 이름·성함·원 유형·휴대폰과 개인정보 동의를 한 번 받습니다. 무료 이용 확인과 문의 회신에만 쓰고(보관 1년), 새 소식 받기는 선택이에요. 책자에 쓴 글과 사진은 어디로도 보내지 않아요.</p>
+    </div>
   </div>
+  <figure class="ib-hero-fig">
+    <img src="images/intro-book-preview.jpg?v=1" width="1400" height="1000" alt="완성된 소개 책자 예시. 표지, 인사·목차 쪽, '처음 몇 주는 어떻게 적응하나요?' 쪽" loading="eager">
+    <figcaption>완성 예시 (가상의 원, 그림은 예시용)</figcaption>
+  </figure>
 </div></section>
 
 <section class="ib-tool" id="ib-tool">
@@ -458,9 +494,9 @@
     </div>
     <div class="ib-card">
       <h2 class="ib-h">4. QR 코드 <small>(입학 안내 쪽에 들어가요)</small></h2>
-      <p class="ib-help">블로그·밴드·홈페이지 주소를 붙여 넣으면 QR이 바로 생겨요.</p>
-      <div class="ib-qrrow"><input id="qaL" placeholder="이름 (예: 원 블로그)"><input id="qaU" placeholder="주소 https://"></div>
-      <div class="ib-qrrow"><input id="qbL" placeholder="이름 (예: 카카오톡 채널)"><input id="qbU" placeholder="주소 https://"></div>
+      <p class="ib-help">블로그·밴드·카카오톡 채널 주소를 한 칸만 붙여 넣어도 QR이 바로 생겨요. 이름은 비우면 자동으로 붙어요.</p>
+      <div class="ib-qrrow"><input id="qaU" placeholder="주소 (예: blog.naver.com/우리원)" aria-label="첫째 QR 주소"><input id="qaL" placeholder="이름 (자동)" aria-label="첫째 QR 이름"></div>
+      <div class="ib-qrrow"><input id="qbU" placeholder="주소 (예: pf.kakao.com/…)" aria-label="둘째 QR 주소"><input id="qbL" placeholder="이름 (자동)" aria-label="둘째 QR 이름"></div>
     </div>
     <div class="ib-card">
       <h2 class="ib-h">5. 넣을 쪽 고르기</h2>
@@ -469,7 +505,9 @@
       <button type="button" class="ib-add" id="ibAdd">+ 자유 쪽 더하기 <small>(사진 2장 + 글)</small></button>
     </div>
     <div class="ib-card ib-act">
+      <p class="ib-left" id="ibLeft" aria-live="polite"></p>
       <button type="button" class="btn btn-teal ib-print" id="ibPrint">인쇄 · PDF 저장</button>
+      <p class="ib-regnote" id="ibRegNote">처음 인쇄할 때 원 이름·성함·휴대폰을 한 번 등록해요. 이용료는 없어요.</p>
       <div class="ib-row2"><button type="button" class="ib-btn" id="ibExport">백업 파일 저장</button><button type="button" class="ib-btn" id="ibImportBtn">백업 불러오기</button></div>
       <input type="file" id="ibImport" accept=".json,application/json" hidden>
       <button type="button" class="ib-reset" id="ibReset">처음부터 다시 쓰기</button>
@@ -492,6 +530,15 @@
   <p>졸업 책나무 앨범과 독서 골든벨이 있는 스마트도서관, 원내행사와 부모교육까지. 중부산동심이 부산 원과 함께 만듭니다.</p>
   <div class="btns"><a class="btn btn-teal" href="/smart-library">우리원 스마트도서관 보기</a><a class="btn btn-line" href="/events">원내행사 보기</a><a class="btn btn-line" href="/contact#quick-contact">상담 신청</a></div>
 </div></section>
+
+<dialog class="ib-dlg ib-check" id="ibCheck" aria-labelledby="ibCheckT">
+  <h2 id="ibCheckT">인쇄 전에 확인해 주세요</h2>
+  <p class="ib-dlg-sub" id="ibCheckSum"></p>
+  <ul class="ib-cklist" id="ibCheckList"></ul>
+  <div class="ib-ckfold" id="ibCheckFold" hidden></div>
+  <p class="ib-dlg-sub">쓰지 않을 쪽은 [넣을 쪽 고르기]에서 체크를 빼면 인쇄에서 빠져요.</p>
+  <div class="ib-row2 ib-dlg-btns"><button type="button" class="btn btn-teal" id="ibCheckBack">돌아가서 채우기</button><button type="button" class="ib-btn" id="ibCheckGo">그래도 인쇄하기</button></div>
+</dialog>
 
 <dialog class="ib-dlg" id="ibReg" aria-labelledby="ibRegT">
   <form method="dialog" id="ibRegForm" novalidate>
@@ -601,9 +648,12 @@ function untok(s){TOK.forEach(function(t){var v=S.g[t[1]];if(v&&v.length>=2&&t[1
 function fmt(s){return esc(tok(s)).replace(/\[([^\]\n]{0,80})\]/g,'<mark>[$1]</mark>').replace(/\n/g,'<br>')}
 function T(k,def,tag,cls){tag=tag||'div';var v=(S.t[k]!=null)?S.t[k]:def;return '<'+tag+' class="ed '+(cls||'')+'" contenteditable="true" spellcheck="false" data-k="'+k+'">'+fmt(v)+'</'+tag+'>'}
 function P(k,label,cls,style){var has=!!PH[k];return '<div class="ph '+(has?'':'empty ')+(cls||'')+'" data-p="'+k+'" role="button" tabindex="0" aria-label="'+esc(label)+' 사진 '+(has?'바꾸기':'넣기')+'"'+(style?' style="'+style+'"':'')+'>'+(has?'<img src="'+PH[k]+'" alt=""><button type="button" class="ph-x" data-x="'+k+'" aria-label="사진 빼기">×</button>':'<span>'+esc(label)+'<br><small>눌러서 사진 넣기</small></span>')+'</div>'}
-function QR(w){var u=(S.q[w+'U']||'').trim(),l=(S.q[w+'L']||'').trim()||(w==='a'?'원 블로그':'카카오톡 채널');var img='QR 주소를 넣으면<br>여기에 생겨요';
-  if(u&&window.qrcode){try{var q=qrcode(0,'M');q.addData(u);q.make();img=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}}
-  return '<div class="qr"><div class="qr-img">'+img+'</div><div>'+esc(l)+'</div></div>'}
+function looksUrl(s){return /^(https?:\/\/|www\.)/i.test(s)||/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(s)}
+function autoLabel(u){var m=[[/blog\.naver/,'원 블로그'],[/pf\.kakao|open\.kakao/,'카카오톡 채널'],[/band\.us/,'밴드'],[/instagram/,'인스타그램'],[/youtu/,'유튜브'],[/cafe\.naver/,'네이버 카페']];for(var i=0;i<m.length;i++)if(m[i][0].test(u))return m[i][1];return '홈페이지'}
+function qrInfo(w){var u=(S.q[w+'U']||'').trim(),l=(S.q[w+'L']||'').trim();if(!u&&looksUrl(l)){u=l;l=''}if(u&&!/^https?:\/\//i.test(u))u='https://'+u;return {u:u,l:l||(u?autoLabel(u):(w==='a'?'원 블로그':'카카오톡 채널'))}}
+function QR(w){var qi=qrInfo(w),u=qi.u,img='QR 주소를 넣으면<br>여기에 생겨요';
+  if(u&&window.qrcode){try{if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];var q=qrcode(0,'M');q.addData(u);q.make();img=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}}
+  return '<div class="qr"><div class="qr-img">'+img+'</div><div>'+esc(qi.l)+'</div></div>'}
 
 var SETS={leaf4:['cover','faq','day','join'],book8:['cover','hello','first','day','play','safe','talk','join'],full:['cover','hello','glance','day','first','play','space','teacher','safe','meal','talk','join']};
 var SETN={leaf4:'안내지 4쪽',book8:'소책자 8쪽',full:'전체판 12쪽'};
@@ -667,7 +717,10 @@ function render(){
   list();zoom();
 }
 function list(){var ul=$('#ibList');if(!ul)return;ul.innerHTML=order().map(function(id){var ex=!NAMES[id];return '<li class="'+(S.off[id]?'off':'')+'"><input type="checkbox" data-on="'+id+'" '+(S.off[id]?'':'checked')+' aria-label="'+esc(nameOf(id))+' 인쇄에 넣기"><a href="#pg-'+id+'">'+esc(nameOf(id))+'</a>'+(ex?'<button type="button" class="ib-del" data-del="'+id+'">삭제</button>':'')+'</li>'}).join('');
-  var add=$('#ibAdd');if(add)add.disabled=S.extra.length>=4;var pn=$('#ibPadNote');if(pn){var p=pads();pn.textContent=p.length?'접기용으로 뒤에 '+p.length+'쪽('+(p.length>1?'상담 메모, ':'')+'뒷표지)이 자동으로 붙어요.':''}}
+  var add=$('#ibAdd');if(add)add.disabled=S.extra.length>=4;var pn=$('#ibPadNote');if(pn){var on=order().filter(function(id){return !S.off[id]}).length,p=pads();pn.className='ib-foldnote'+(S.fold?(p.length?' warn':' ok'):'');
+    if(!S.fold)pn.textContent='';else if(p.length)pn.innerHTML='<b>⚠ 지금 '+on+'쪽이에요.</b> 접는 소책자는 4쪽 단위라 '+(p.length>1?'상담 메모 '+(p.length-1)+'쪽과 ':'')+'뒷표지가 뒤에 자동으로 붙어 <b>'+(on+p.length)+'쪽</b>으로 인쇄돼요. 원하지 않으면 쪽을 더하거나 빼서 4·8·12쪽으로 맞춰 주세요.';else pn.innerHTML='✓ 지금 '+on+'쪽, A4 종이 '+(on/4)+'장(양면)으로 딱 맞게 접혀요.'}left()}
+function audit(){var r=[];$$('#ibPages .pg').forEach(function(p){if(p.classList.contains('off'))return;var b=$$('mark',p).length,e=$$('.ph.empty',p).filter(function(x){return !x.classList.contains('c-logo')}).length;if(b||e){var nm=p.querySelector('.pfoot span:last-child');r.push({id:p.id,name:p.getAttribute('aria-label'),num:nm?nm.textContent+'쪽':'표지',b:b,e:e})}});return r}
+function left(){var el=$('#ibLeft');if(!el)return;var a=audit(),b=0,e=0;a.forEach(function(x){b+=x.b;e+=x.e});el.className='ib-left'+(b||e?' has':' done');el.textContent=b||e?'남은 노란 빈칸 '+b+'곳 · 빈 사진 '+e+'칸':'✓ 빈칸과 빈 사진이 없어요. 인쇄 준비 끝!';var rg=$('#ibRegNote');if(rg)rg.hidden=registered()}
 function zoom(){var w=$('#ibWrap'),b=$('#ibPages');if(!w||!b)return;var avail=w.clientWidth-24,pw=794;b.style.zoom=Math.min(1,avail/pw).toFixed(3)}
 function syncUI(){[['gName','name'],['gHead','head'],['gTel','tel'],['gAddr','addr'],['gYear','year']].forEach(function(p){var el=$('#'+p[0]);if(el)el.value=S.g[p[1]]||''});
   ['aL','aU','bL','bU'].forEach(function(k){var el=$('#q'+k);if(el)el.value=S.q[k]||''});
@@ -695,7 +748,7 @@ function bind(){
   document.addEventListener('change',function(e){if(e.target.id==='ibFoldChk'){S.fold=e.target.checked;save();render();return}var c=e.target.closest('[data-on]');if(c){if(c.checked)delete S.off[c.dataset.on];else S.off[c.dataset.on]=1;save();render()}});
   $('#ibPhoto').addEventListener('change',function(){var f=this.files&&this.files[0];this.value='';if(!f||!curPh)return;var k=curPh;resize(f).then(function(d){PH[k]=d;phPut(k,d);render()}).catch(function(){alert('사진을 불러오지 못했어요. JPG·PNG 사진으로 다시 골라 주세요.')})});
   var pages=$('#ibPages');
-  pages.addEventListener('focusout',function(e){var el=e.target.closest('.ed');if(!el)return;var v=el.innerText.replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');v=untok(v);S.t[el.dataset.k]=v;save();el.innerHTML=fmt(v);if(/_t$/.test(el.dataset.k))list()});
+  pages.addEventListener('focusout',function(e){var el=e.target.closest('.ed');if(!el)return;var v=el.innerText.replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');v=untok(v);S.t[el.dataset.k]=v;save();el.innerHTML=fmt(v);if(/_t$/.test(el.dataset.k))list();else left()});
   pages.addEventListener('paste',function(e){var el=e.target.closest('.ed');if(!el)return;e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,t)});
   pages.addEventListener('keydown',function(e){var el=e.target.closest('.ed');if(el&&e.key==='Enter'&&!e.shiftKey&&/^(H1|H2|SPAN)$/.test(el.tagName)){e.preventDefault();el.blur()}});
   $('#ibAdd').addEventListener('click',function(){if(S.extra.length>=4)return;var id='x'+Date.now().toString(36);S.extra.push({id:id});save();render();var pg=$('#pg-'+id);if(pg)pg.scrollIntoView({block:'start'})});
@@ -707,6 +760,8 @@ function bind(){
   window.addEventListener('resize',zoom);
   window.addEventListener('beforeprint',function(){var b=$('#ibPages');if(b)b.style.zoom=1;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()});
   window.addEventListener('afterprint',zoom);
+  var ck=$('#ibCheck');$('#ibCheckBack').addEventListener('click',function(){ck.close()});$('#ibCheckGo').addEventListener('click',function(){ck.close();setTimeout(afterCheck,50)});
+  ck.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(!g)return;ck.close();var pg=document.getElementById(g.dataset.go);if(!pg)return;pg.scrollIntoView({block:'start'});var t=pg.querySelector('mark');t=t?t.closest('.ed'):pg.querySelector('.ph.empty:not(.c-logo)');if(t){setTimeout(function(){t.focus();t.style.outline='3px solid #F0C94A';setTimeout(function(){t.style.outline=''},2500)},300)}});
   var dlg=$('#ibReg');$('#ibRegCancel').addEventListener('click',function(){dlg.close()});
   $('#ibRegForm').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(this),err=$('#ibRegErr');if(f.get('website'))return;
     var org=(f.get('org')||'').trim(),name=(f.get('name')||'').trim(),tel=(f.get('tel')||'').trim();
@@ -715,13 +770,18 @@ function bind(){
     if(!f.get('agree'))return err.textContent='[필수] 개인정보 수집·이용에 동의해 주셔야 등록할 수 있어요.';
     err.textContent='';var btn=$('#ibRegSend');btn.disabled=true;btn.textContent='등록 중…';
     var body=new URLSearchParams({who:'원장님',type:f.get('type')||'',org:org,name:name,tel:tel,area:'우리 원 소개 책자',msg:'[우리 원 소개 책자 무료 이용 등록] 새 소식 받기: '+(f.get('ad')?'동의':'동의 안 함')});
-    var done=function(){try{localStorage.setItem(KEY+'-reg',JSON.stringify({at:Date.now(),org:org}))}catch(e){}btn.disabled=false;btn.textContent='등록하고 인쇄하기';dlg.close();try{window.JBStats&&JBStats.track('generate_lead',{form:'introbook'})}catch(e){}setTimeout(doPrint,150)};
+    var done=function(){try{localStorage.setItem(KEY+'-reg',JSON.stringify({at:Date.now(),org:org}))}catch(e){}btn.disabled=false;btn.textContent='등록하고 인쇄하기';dlg.close();try{window.JBStats&&JBStats.track('generate_lead',{form:'introbook'})}catch(e){}left();setTimeout(realPrint,150)};
     fetch(FORM_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(function(r){return r.json()}).then(done).catch(done)});
 }
 function registered(){try{return !!localStorage.getItem(KEY+'-reg')}catch(e){return false}}
-function printFlow(){if(registered())return doPrint();var dlg=$('#ibReg');var o=dlg.querySelector('[name=org]');if(o&&!o.value)o.value=S.g.name||'';if(dlg.showModal)dlg.showModal();else doPrint()}
-function doPrint(){var on=order().filter(function(id){return !S.off[id]});if(!on.length)return alert('인쇄할 쪽이 없어요. [넣을 쪽 고르기]에서 한 쪽 이상 체크해 주세요.');var left=($('#ibPages').innerText.match(/\[[^\]\n]{0,80}\]/g)||[]).length;if(left&&!confirm('아직 채우지 않은 빈칸이 '+left+'군데 있어요. 그래도 인쇄할까요?\n(빈칸 글자는 인쇄할 때 노란색 없이 그대로 찍혀요)'))return;
-  if(S.fold){if(!confirm('접는 소책자로 인쇄해요.\n\n인쇄 창에서 꼭 바꿔 주세요.\n① 양면 인쇄 켜기\n② 뒤집기: 짧은 가장자리(짧은 쪽)\n\n다 뽑은 뒤 순서대로 겹쳐 반으로 접으면 A5 소책자가 돼요. 스테이플러로 가운데를 찍으면 더 좋아요.'))return;buildFold();document.body.classList.add('ib-foldp');var st=document.createElement('style');st.id='ibFoldPage';st.textContent='@page{size:A4 landscape;margin:0}';document.body.appendChild(st);var done=function(){document.body.classList.remove('ib-foldp');var s=$('#ibFoldPage');if(s)s.remove();$('#ibFold').innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print();return}
+function printFlow(){var on=order().filter(function(id){return !S.off[id]});if(!on.length)return alert('인쇄할 쪽이 없어요. [넣을 쪽 고르기]에서 한 쪽 이상 체크해 주세요.');var a=audit();if(!a.length&&!S.fold)return afterCheck();
+  var dl=$('#ibCheck'),ul=$('#ibCheckList'),b=0,e=0;a.forEach(function(x){b+=x.b;e+=x.e});
+  $('#ibCheckSum').innerHTML=a.length?'아직 채우지 않은 <b>노란 빈칸 '+b+'곳</b>, <b>빈 사진 '+e+'칸</b>이 있어요. 이대로 인쇄하면 노란 빈칸은 대괄호 글자 그대로, 빈 사진 칸은 연한 색 네모로 찍혀요.':'✓ 빈칸과 빈 사진이 없어요.';
+  ul.innerHTML=a.map(function(x){return '<li><span><b>'+esc(x.num)+'</b> '+esc(x.name)+'<small>'+(x.b?'빈칸 '+x.b:'')+(x.b&&x.e?' · ':'')+(x.e?'빈 사진 '+x.e:'')+'</small></span><button type="button" class="ib-btn" data-go="'+x.id+'">고치러 가기</button></li>'}).join('');
+  var fd=$('#ibCheckFold'),p=pads();fd.hidden=!S.fold;if(S.fold)fd.innerHTML='<b>접는 소책자 인쇄</b>'+(p.length?'<p>⚠ 4쪽 단위라 '+(p.length>1?'상담 메모 '+(p.length-1)+'쪽과 ':'')+'뒷표지가 붙어 '+(on.length+p.length)+'쪽으로 인쇄돼요.</p>':'')+'<p>인쇄 창에서 <b>① 양면 인쇄</b>를 켜고 <b>② 짧은 가장자리로 넘기기</b>를 골라 주세요. 다 뽑은 뒤 순서대로 겹쳐 반으로 접으면 A5 소책자가 돼요.</p>';
+  $('#ibCheckGo').textContent=a.length?'그래도 인쇄하기':'인쇄하기';if(dl.showModal)dl.showModal();else afterCheck()}
+function afterCheck(){if(registered())return realPrint();var dlg=$('#ibReg');var o=dlg.querySelector('[name=org]');if(o&&!o.value)o.value=S.g.name||'';if(dlg.showModal)dlg.showModal();else realPrint()}
+function realPrint(){if(S.fold){buildFold();document.body.classList.add('ib-foldp');var st=document.createElement('style');st.id='ibFoldPage';st.textContent='@page{size:A4 landscape;margin:0}';document.body.appendChild(st);var done=function(){document.body.classList.remove('ib-foldp');var s=$('#ibFoldPage');if(s)s.remove();$('#ibFold').innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print();return}
   window.print()}
 function buildFold(){var f=$('#ibFold'),box=$('#ibPages');f.style.cssText=box.style.cssText;f.style.zoom=1;f.innerHTML='';var pgs=$$('.pg',box).filter(function(p){return !p.classList.contains('off')});while(pgs.length%4)pgs.push(null);var n=pgs.length;
   function slot(p){var d=document.createElement('div');d.className='fslot';if(p){var c=p.cloneNode(true);c.removeAttribute('id');d.appendChild(c)}return d}
