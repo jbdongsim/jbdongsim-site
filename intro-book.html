@@ -423,6 +423,20 @@
 .ib-ckfold p{margin:4px 0 0}
 body[data-page=intro-book] .jb-bbgm{display:none!important}
 @media(max-width:1080px){.ib-tool{padding-bottom:140px}html{scroll-padding-bottom:110px}.ib-themes button{font-size:12.5px;min-height:46px}}
+
+.ib-samples{padding:10px 0 34px}
+.ib-samples h2{font-size:clamp(22px,2.6vw,30px);color:var(--navy);margin:0 0 6px}
+.ib-help2{color:var(--muted);margin:0 0 14px}
+.ib-stabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ib-stabs button{font:inherit;font-weight:800;font-size:14.5px;padding:9px 16px;border-radius:999px;border:1px solid #CBD3DF;background:#fff;color:#334;cursor:pointer;display:flex;gap:6px;align-items:baseline}
+.ib-stabs small{font-weight:600;font-size:12.5px;color:var(--muted)}
+.ib-stabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ib-stabs button[aria-selected=true] small{color:#C9D5E6}
+.ib-stabs button:focus-visible{outline:2px solid #2474AE;outline-offset:2px}
+.ib-smp{margin:0}
+.ib-smp img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 12px 36px rgba(18,41,74,.12)}
+.ib-smp-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.ib-smp-note a{font-weight:800;color:var(--navy)}
 </style>
 </head>
 <body data-page="intro-book">
@@ -458,9 +472,23 @@ body[data-page=intro-book] .jb-bbgm{display:none!important}
     </div>
   </div>
   <figure class="ib-hero-fig">
-    <img src="images/intro-book-preview.jpg?v=1" width="1400" height="1000" alt="완성된 소개 책자 예시. 표지, 인사·목차 쪽, '처음 몇 주는 어떻게 적응하나요?' 쪽" loading="eager">
+    <img src="images/intro-book-preview.jpg?v=1" width="1200" height="900" alt="완성된 소개 책자 예시. 표지와 '처음 몇 주는 어떻게 적응하나요?' 쪽, 반으로 접은 소책자 모습" loading="eager">
     <figcaption>완성 예시 (가상의 원, 그림은 예시용)</figcaption>
   </figure>
+</div></section>
+
+<section class="ib-samples" id="ib-samples"><div class="wrap">
+  <h2>완성 예시 미리 보기</h2>
+  <p class="ib-help2">가상의 원으로 끝까지 채워 본 책자예요. 사진 자리는 예시 그림이고, 디자인과 글씨체는 언제든 바꿀 수 있어요.</p>
+  <div class="ib-stabs" role="tablist" aria-label="완성 예시">
+    <button type="button" role="tab" aria-selected="false" aria-controls="smp4" id="st4" data-smp="4">안내지 4쪽<small>큐트</small></button>
+    <button type="button" role="tab" aria-selected="true" aria-controls="smp8" id="st8" data-smp="8">소책자 8쪽<small>파스텔</small></button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="smp12" id="st12" data-smp="12">전체판 12쪽<small>국제학교</small></button>
+  </div>
+  <figure class="ib-smp" role="tabpanel" id="smp4" aria-labelledby="st4" hidden><a href="images/intro-book-sample-4.jpg" target="_blank" rel="noopener"><img src="images/intro-book-sample-4.jpg" width="2160" height="878" loading="lazy" alt="안내지 4쪽 완성 예시: 표지, 부모님이 가장 많이 묻는 6가지, 하루 일과, 입학 안내"></a></figure>
+  <figure class="ib-smp" role="tabpanel" id="smp8" aria-labelledby="st8"><a href="images/intro-book-sample-8.jpg" target="_blank" rel="noopener"><img src="images/intro-book-sample-8.jpg" width="2160" height="1350" loading="lazy" alt="소책자 8쪽 완성 예시: 표지, 인사와 목차, 적응, 하루, 놀이, 안전, 소식, 입학 안내"></a></figure>
+  <figure class="ib-smp" role="tabpanel" id="smp12" aria-labelledby="st12" hidden><a href="images/intro-book-sample-12.jpg" target="_blank" rel="noopener"><img src="images/intro-book-sample-12.jpg" width="2160" height="1115" loading="lazy" alt="전체판 12쪽 완성 예시"></a></figure>
+  <p class="ib-smp-note">그림을 누르면 크게 볼 수 있어요. <a href="#ib-tool">이대로 만들어 보기 →</a></p>
 </div></section>
 
 <section class="ib-tool" id="ib-tool">
@@ -736,6 +764,7 @@ function resize(file){return new Promise(function(res,rej){var img=new Image(),u
 var curPh=null;
 function bind(){
   var deb;
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-smp]');if(!b)return;$$('[data-smp]').forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);var p=document.getElementById('smp'+x.dataset.smp);if(p)p.hidden=!on})});
   [['gName','name'],['gHead','head'],['gTel','tel'],['gAddr','addr'],['gYear','year']].forEach(function(p){var el=$('#'+p[0]);if(!el)return;el.addEventListener('input',function(){S.g[p[1]]=el.value.trim();clearTimeout(deb);deb=setTimeout(function(){save();render();fprev()},250)})});
   ['aL','aU','bL','bU'].forEach(function(k){var el=$('#q'+k);if(!el)return;el.addEventListener('input',function(){S.q[k]=el.value;clearTimeout(deb);deb=setTimeout(function(){save();render()},300)})});
   document.addEventListener('click',function(e){var t=e.target.closest('[data-theme],[data-ac],[data-set]');if(t&&t.closest('#ibSide')){if(t.dataset.set)S.set=t.dataset.set;if(t.dataset.theme)S.theme=t.dataset.theme;if(t.dataset.ac){S.ac=t.dataset.ac;S.acSet=1}save();syncUI();render();return}
