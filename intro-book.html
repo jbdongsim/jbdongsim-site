@@ -437,6 +437,21 @@ body[data-page=intro-book] .jb-bbgm{display:none!important}
 .ib-smp img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 12px 36px rgba(18,41,74,.12)}
 .ib-smp-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
 .ib-smp-note a{font-weight:800;color:var(--navy)}
+
+/* 모바일 링크·진단 */
+.ib-wide{width:100%;justify-content:center;margin-top:4px}
+.ib-small{font-size:12.3px!important;margin:8px 0 0!important}
+.ib-linkrow{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:2px}
+.ib-linkrow input{padding:9px 10px;border:1px solid #CBD3DF;border-radius:10px;font:inherit;font-size:13px;background:#F5F7FA;color:#1d2433;min-width:0}
+.ib-btn-a{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.ib-pubmsg{margin:8px 0 0;font-size:13px;font-weight:700;color:#1E6B45;min-height:0}
+.ib-pubmsg:empty{display:none}
+.ib-diag{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 28px;margin-bottom:36px}
+.ib-diag h2{margin:0 0 8px}
+.ib-diag p{margin:0}
+.ib-diag-l{margin:12px 0 0;padding-left:20px;line-height:1.75;color:#334}
+.ib-diag-cta{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+@media(max-width:820px){.ib-diag{grid-template-columns:minmax(0,1fr);padding:20px}}
 </style>
 </head>
 <body data-page="intro-book">
@@ -464,11 +479,12 @@ body[data-page=intro-book] .jb-bbgm{display:none!important}
       <li><b>부모님 질문 순서</b>상담에서 묻는 것부터 먼저 답해요</li>
       <li><b>4쪽 · 8쪽 · 12쪽</b>안내지, 소책자, 전체판 중 골라요</li>
       <li><b>접으면 소책자</b>집 프린터 양면 인쇄로 A5 책자 완성</li>
+      <li><b>카카오톡 링크</b>휴대폰으로 보는 모바일 책자도 함께</li>
       <li><b>디자인 10가지</b>글씨체 28가지, 색 9가지</li>
     </ul>
     <div class="ib-deal" id="ibDeal">
       <b>이용료는 없어요. 대신 처음 인쇄할 때 연락처를 한 번 받아요.</b>
-      <p>책자 만들기와 화면 미리보기는 등록 없이 바로 쓸 수 있어요. <b>인쇄·PDF 저장을 처음 누를 때</b> 원 이름·성함·원 유형·휴대폰과 개인정보 동의를 한 번 받습니다. 무료 이용 확인과 문의 회신에만 쓰고(보관 1년), 새 소식 받기는 선택이에요. 책자에 쓴 글과 사진은 어디로도 보내지 않아요.</p>
+      <p>책자 만들기와 화면 미리보기는 등록 없이 바로 쓸 수 있어요. <b>인쇄·PDF 저장이나 모바일 링크 만들기를 처음 누를 때</b> 원 이름·성함·원 유형·휴대폰과 개인정보 동의를 한 번 받습니다. 무료 이용 확인과 문의 회신에만 쓰고(보관 1년), 새 소식 받기는 선택이에요. 책자 글과 사진은 이 컴퓨터에만 저장되고, <b>모바일 링크 만들기를 누를 때만</b> 링크용으로 서버에 올라가요.</p>
     </div>
   </div>
   <figure class="ib-hero-fig">
@@ -532,10 +548,24 @@ body[data-page=intro-book] .jb-bbgm{display:none!important}
       <ul class="ib-list" id="ibList"></ul>
       <button type="button" class="ib-add" id="ibAdd">+ 자유 쪽 더하기 <small>(사진 2장 + 글)</small></button>
     </div>
+    <div class="ib-card ib-pub" id="ibPubBox">
+      <h2 class="ib-h">6. 카카오톡으로 보낼 모바일 책자</h2>
+      <p class="ib-help">부모님이 휴대폰으로 바로 보는 책자 링크를 만들어요. 상담 전에 미리 보내거나, 상담 뒤 다시 보시라고 보내기 좋아요.</p>
+      <button type="button" class="btn btn-teal ib-wide" id="ibPubMake">모바일 링크 만들기</button>
+      <div id="ibPubDone" hidden>
+        <div class="ib-linkrow"><input id="ibPubUrl" readonly aria-label="모바일 책자 주소"><button type="button" class="ib-btn" id="ibPubCopy">복사</button></div>
+        <div class="ib-row2"><button type="button" class="ib-btn" id="ibPubShare">보내기</button><a class="ib-btn ib-btn-a" id="ibPubOpen" href="#" target="_blank" rel="noopener">열어 보기</a></div>
+        <button type="button" class="btn btn-teal ib-wide" id="ibPubAgain">고친 내용 다시 올리기</button>
+        <p class="ib-help ib-small" id="ibPubAt"></p>
+        <button type="button" class="ib-reset" id="ibPubDel">링크 지우기</button>
+      </div>
+      <p class="ib-pubmsg" id="ibPubMsg" aria-live="polite"></p>
+      <p class="ib-help ib-small">링크를 아는 사람은 누구나 볼 수 있고, 검색에는 나오지 않아요. 아이 얼굴이 나온 사진은 보호자 동의를 받은 것만 넣어 주세요. 고친 내용은 [다시 올리기]를 눌러야 링크에 반영돼요.</p>
+    </div>
     <div class="ib-card ib-act">
       <p class="ib-left" id="ibLeft" aria-live="polite"></p>
       <button type="button" class="btn btn-teal ib-print" id="ibPrint">인쇄 · PDF 저장</button>
-      <p class="ib-regnote" id="ibRegNote">처음 인쇄할 때 원 이름·성함·휴대폰을 한 번 등록해요. 이용료는 없어요.</p>
+      <p class="ib-regnote" id="ibRegNote">처음 인쇄하거나 링크를 만들 때 원 이름·성함·휴대폰을 한 번 등록해요. 이용료는 없어요.</p>
       <div class="ib-row2"><button type="button" class="ib-btn" id="ibExport">백업 파일 저장</button><button type="button" class="ib-btn" id="ibImportBtn">백업 불러오기</button></div>
       <input type="file" id="ibImport" accept=".json,application/json" hidden>
       <button type="button" class="ib-reset" id="ibReset">처음부터 다시 쓰기</button>
@@ -554,6 +584,18 @@ body[data-page=intro-book] .jb-bbgm{display:none!important}
 </section>
 
 <section class="ib-after"><div class="wrap">
+  <div class="ib-diag">
+    <div>
+      <p class="ib-kicker">책자를 만든 다음엔</p>
+      <h2>우리 원 첫인상 진단</h2>
+      <p>부모님은 상담 전에 지도 검색, 정보공개, 블로그·홈페이지로 우리 원을 먼저 찾아봐요. 그 첫인상을 살펴 <b>발견·이해·증거·연결</b> 네 가지로 점검하고, 주변 1·3·5km 영유아 수와 바로 고칠 점을 정리해 드려요.</p>
+      <ul class="ib-diag-l"><li>부모님이 처음 보는 공개 정보와 검색 결과 점검</li><li>우리 원 주변 영유아 수 변화</li><li>이번 모집에 바로 쓸 홍보 제안</li></ul>
+    </div>
+    <div class="ib-diag-cta">
+      <button type="button" class="btn btn-teal" id="ibDiag">첫인상 진단 신청</button>
+      <p class="ib-help ib-small">등록하신 연락처로 담당자가 연락드려요. 아직 등록 전이면 한 번 등록 후 신청돼요.</p>
+    </div>
+  </div>
   <h2>책자에 담을 우리 원 자랑거리가 더 필요하신가요?</h2>
   <p>졸업 책나무 앨범과 독서 골든벨이 있는 스마트도서관, 원내행사와 부모교육까지. 중부산동심이 부산 원과 함께 만듭니다.</p>
   <div class="btns"><a class="btn btn-teal" href="/smart-library">우리원 스마트도서관 보기</a><a class="btn btn-line" href="/events">원내행사 보기</a><a class="btn btn-line" href="/contact#quick-contact">상담 신청</a></div>
@@ -571,7 +613,7 @@ body[data-page=intro-book] .jb-bbgm{display:none!important}
 <dialog class="ib-dlg" id="ibReg" aria-labelledby="ibRegT">
   <form method="dialog" id="ibRegForm" novalidate>
     <h2 id="ibRegT">처음 한 번만 등록해 주세요</h2>
-    <p class="ib-dlg-sub">등록하시면 이 컴퓨터에서는 계속 무료로 인쇄·PDF 저장을 할 수 있어요.</p>
+    <p class="ib-dlg-sub">등록하시면 이 컴퓨터에서는 계속 무료로 인쇄·PDF 저장·모바일 링크를 쓸 수 있어요.</p>
     <label class="ib-f">원 이름 <b class="req">*</b><input name="org" required autocomplete="organization"></label>
     <div class="ib-row2">
       <label class="ib-f">성함 <b class="req">*</b><input name="name" required autocomplete="name"></label>
@@ -581,12 +623,12 @@ body[data-page=intro-book] .jb-bbgm{display:none!important}
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="ib-hp">
     <div class="ib-pv">
       <dl><dt>수집 목적</dt><dd>무료 이용 등록 확인, 문의 회신</dd><dt>항목</dt><dd>원 이름, 성함, 휴대폰, 원 유형</dd><dt>보유 기간</dt><dd>1년 (삭제를 요청하시면 바로 파기)</dd></dl>
-      <p>동의하지 않으셔도 책자는 화면에서 계속 만들 수 있어요. 인쇄·PDF 저장만 등록 후 열립니다. 책자에 쓴 글과 사진은 등록과 상관없이 보내지 않아요.</p>
+      <p>동의하지 않으셔도 책자는 화면에서 계속 만들 수 있어요. 인쇄·PDF 저장·모바일 링크만 등록 후 열립니다. 등록할 때 책자 글과 사진은 보내지 않아요.</p>
     </div>
     <label class="ib-chk"><input type="checkbox" name="agree" required> <span><b class="req">[필수]</b> 개인정보 수집·이용에 동의합니다. <a href="/privacy" target="_blank" rel="noopener">개인정보 처리방침</a></span></label>
     <label class="ib-chk"><input type="checkbox" name="ad"> <span>[선택] 중부산동심의 새 자료·교육 소식을 문자·카카오톡으로 받겠습니다.</span></label>
     <p class="ib-err" id="ibRegErr" role="alert"></p>
-    <div class="ib-row2 ib-dlg-btns"><button type="button" class="ib-btn" id="ibRegCancel">닫기</button><button type="submit" class="btn btn-teal" id="ibRegSend">등록하고 인쇄하기</button></div>
+    <div class="ib-row2 ib-dlg-btns"><button type="button" class="ib-btn" id="ibRegCancel">닫기</button><button type="submit" class="btn btn-teal" id="ibRegSend">등록하고 계속하기</button></div>
   </form>
 </dialog>
 </main>
@@ -645,6 +687,7 @@ body[data-page=intro-book] .jb-bbgm{display:none!important}
 (function(){
 'use strict';
 var KEY='jb-introbook-v1', DBN='jb-introbook', FORM_API='https://script.google.com/macros/s/AKfycbybO241e1rYKnStcWjqVraJ1jYatyHDB3PIAIeILcrWSRVGKtlFvdAGveOhjG1tI_3b2A/exec';
+var VIEW=!!document.getElementById('ibView'),SB_URL='https://edyhictbogdinafmzwgb.supabase.co',SB_KEY='sb_publishable_9SVoZ5k_XcViYht1Fv6gaw_xUBkMwGz';
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var THEMES=[['chic','세련'],['lux','고급 클래식'],['cute','큐트'],['pastel','파스텔'],['eng','영어유치원'],['uk','영국 학교'],['intl','국제학교'],['water','수채화'],['modern','모던 심플'],['nature','숲·자연']];
@@ -674,12 +717,13 @@ var TOK=[['{원이름}','name','[원 이름]'],['{원장}','head','[원장 이�
 function tok(s){TOK.forEach(function(t){s=s.split(t[0]).join(S.g[t[1]]||t[2])});return s}
 function untok(s){TOK.forEach(function(t){var v=S.g[t[1]];if(v&&v.length>=2&&t[1]!=='year')s=s.split(v).join(t[0]);if(t[1]!=='year')s=s.split(t[2]).join(t[0])});return s}
 function fmt(s){return esc(tok(s)).replace(/\[([^\]\n]{0,80})\]/g,'<mark>[$1]</mark>').replace(/\n/g,'<br>')}
-function T(k,def,tag,cls){tag=tag||'div';var v=(S.t[k]!=null)?S.t[k]:def;return '<'+tag+' class="ed '+(cls||'')+'" contenteditable="true" spellcheck="false" data-k="'+k+'">'+fmt(v)+'</'+tag+'>'}
-function P(k,label,cls,style){var has=!!PH[k];return '<div class="ph '+(has?'':'empty ')+(cls||'')+'" data-p="'+k+'" role="button" tabindex="0" aria-label="'+esc(label)+' 사진 '+(has?'바꾸기':'넣기')+'"'+(style?' style="'+style+'"':'')+'>'+(has?'<img src="'+PH[k]+'" alt=""><button type="button" class="ph-x" data-x="'+k+'" aria-label="사진 빼기">×</button>':'<span>'+esc(label)+'<br><small>눌러서 사진 넣기</small></span>')+'</div>'}
+function fmtV(s){return esc(tok(s)).replace(/\[([^\]\n]{0,80})\]/g,'$1').replace(/\n/g,'<br>')}
+function T(k,def,tag,cls){tag=tag||'div';var v=(S.t[k]!=null)?S.t[k]:def;if(VIEW)return '<'+tag+(cls?' class="'+cls+'"':'')+'>'+fmtV(v)+'</'+tag+'>';return '<'+tag+' class="ed '+(cls||'')+'" contenteditable="true" spellcheck="false" data-k="'+k+'">'+fmt(v)+'</'+tag+'>'}
+function P(k,label,cls,style){var has=!!PH[k];if(VIEW)return has?'<div class="ph '+(cls||'')+'"><img src="'+esc(PH[k])+'" alt="'+esc(label)+'" loading="lazy"></div>':'<div class="ph empty '+(cls||'')+'"></div>';return '<div class="ph '+(has?'':'empty ')+(cls||'')+'" data-p="'+k+'" role="button" tabindex="0" aria-label="'+esc(label)+' 사진 '+(has?'바꾸기':'넣기')+'"'+(style?' style="'+style+'"':'')+'>'+(has?'<img src="'+PH[k]+'" alt=""><button type="button" class="ph-x" data-x="'+k+'" aria-label="사진 빼기">×</button>':'<span>'+esc(label)+'<br><small>눌러서 사진 넣기</small></span>')+'</div>'}
 function looksUrl(s){return /^(https?:\/\/|www\.)/i.test(s)||/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(s)}
 function autoLabel(u){var m=[[/blog\.naver/,'원 블로그'],[/pf\.kakao|open\.kakao/,'카카오톡 채널'],[/band\.us/,'밴드'],[/instagram/,'인스타그램'],[/youtu/,'유튜브'],[/cafe\.naver/,'네이버 카페']];for(var i=0;i<m.length;i++)if(m[i][0].test(u))return m[i][1];return '홈페이지'}
 function qrInfo(w){var u=(S.q[w+'U']||'').trim(),l=(S.q[w+'L']||'').trim();if(!u&&looksUrl(l)){u=l;l=''}if(u&&!/^https?:\/\//i.test(u))u='https://'+u;return {u:u,l:l||(u?autoLabel(u):(w==='a'?'원 블로그':'카카오톡 채널'))}}
-function QR(w){var qi=qrInfo(w),u=qi.u,img='QR 주소를 넣으면<br>여기에 생겨요';
+function QR(w){var qi=qrInfo(w),u=qi.u;if(VIEW)return u?'<a class="qlink" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(qi.l)+' 바로 가기 ›</a>':'';var img='QR 주소를 넣으면<br>여기에 생겨요';
   if(u&&window.qrcode){try{if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];var q=qrcode(0,'M');q.addData(u);q.make();img=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}}
   return '<div class="qr"><div class="qr-img">'+img+'</div><div>'+esc(qi.l)+'</div></div>'}
 
@@ -733,15 +777,15 @@ function order(){return (SETS[S.set]||SETS.book8).concat(S.extra.map(function(x)
 function nameOf(id){if(id==='hello'||Q[id]&&id!=='back'&&id!=='memo')return qt(id);if(NAMES[id])return NAMES[id];var x=S.extra.filter(function(e){return e.id===id})[0];var t=x&&S.t[id+'_t'];return t&&!/^\[/.test(t)?t:'자유 쪽'}
 function pads(){if(!S.fold)return [];var on=order().filter(function(id){return !S.off[id]}).length;var p=(4-on%4)%4,a=[];for(var i=0;i<p-1;i++)a.push('memo'+i);if(p)a.push('back');return a}
 function render(){
-  var box=$('#ibPages');if(!box)return;
+  var box=$(VIEW?'#ibView':'#ibPages');if(!box)return;
   var hf=fontOf('h'),bf=fontOf('b');box.style.setProperty('--hf',hf[3]);box.style.setProperty('--hw',hf[4]);box.style.setProperty('--hs',hf[5]);box.style.setProperty('--bf',bf[3]);box.style.setProperty('--bs',bf[5]);var c=COLORS.filter(function(x){return x[0]===S.ac})[0];if(c&&c[2])box.style.setProperty('--uac',c[2]);else box.style.removeProperty('--uac');
-  var addr=esc(S.g.addr||'')||'<mark>[도로명 주소]</mark>',tel=esc(S.g.tel||'')||'<mark>[000-000-0000]</mark>';
-  var ids=order().concat(pads()),num={},n=0;ids.forEach(function(id){if(!S.off[id]){n++;num[id]=n}});
-  var toc=ids.filter(function(id){return !S.off[id]&&id!=='cover'&&id!=='hello'&&!/^memo|^back$/.test(id)}).map(function(id){return '<li><span>'+esc(nameOf(id))+'</span><i></i><b>'+num[id]+'</b></li>'}).join('');
+  var addr=esc(S.g.addr||'')||'<mark>[도로명 주소]</mark>',tel=esc(S.g.tel||'')||'<mark>[000-000-0000]</mark>';if(VIEW){addr=esc(S.g.addr||'');tel=S.g.tel?'<a href="tel:'+esc(S.g.tel.replace(/[^0-9+]/g,''))+'">'+esc(S.g.tel)+'</a>':''}
+  var ids=VIEW?order().filter(function(id){return !S.off[id]}):order().concat(pads()),num={},n=0;ids.forEach(function(id){if(!S.off[id]){n++;num[id]=n}});
+  var toc=ids.filter(function(id){return !S.off[id]&&id!=='cover'&&id!=='hello'&&!/^memo|^back$/.test(id)}).map(function(id){return VIEW?'<li><a href="#pg-'+id+'">'+esc(nameOf(id))+'</a></li>':'<li><span>'+esc(nameOf(id))+'</span><i></i><b>'+num[id]+'</b></li>'}).join('');
   box.innerHTML=ids.map(function(id){var off=!!S.off[id];var x=S.extra.filter(function(e){return e.id===id})[0];var key=/^memo/.test(id)?'memo':id;
     var html=(PAGES[key]?PAGES[key]():extraHtml(x)).split('{ADDR}').join(addr).split('{TEL}').join(tel).split('{TOC}').join(toc);
     var pad=/^memo|^back$/.test(id);
-    return '<section class="pg t-'+S.theme+(id==='cover'?' cov':'')+(id==='back'?' cov bkpg':'')+(off?' off':'')+(pad?' padpg':'')+'" id="pg-'+id+'" aria-label="'+esc(pad?(id==='back'?'뒷표지':'상담 메모'):nameOf(id))+'">'+(off?'<div class="offtag">인쇄에서 빠지는 쪽</div>':'')+(pad?'<div class="offtag padtag">접기용으로 자동으로 붙은 쪽</div>':'')+html+(id==='cover'||id==='back'?'':'<div class="pfoot"><span>'+esc(S.g.name||'우리 원')+' 소개</span><span>'+(off?'':num[id])+'</span></div>')+'</section>'}).join('');
+    return '<section class="pg t-'+S.theme+(id==='cover'?' cov':'')+(id==='back'?' cov bkpg':'')+(off?' off':'')+(pad?' padpg':'')+'" id="pg-'+id+'" aria-label="'+esc(pad?(id==='back'?'뒷표지':'상담 메모'):nameOf(id))+'">'+(off?'<div class="offtag">인쇄에서 빠지는 쪽</div>':'')+(pad?'<div class="offtag padtag">접기용으로 자동으로 붙은 쪽</div>':'')+html+(VIEW||id==='cover'||id==='back'?'':'<div class="pfoot"><span>'+esc(S.g.name||'우리 원')+' 소개</span><span>'+(off?'':num[id])+'</span></div>')+'</section>'}).join('');
   list();zoom();
 }
 function list(){var ul=$('#ibList');if(!ul)return;ul.innerHTML=order().map(function(id){var ex=!NAMES[id];return '<li class="'+(S.off[id]?'off':'')+'"><input type="checkbox" data-on="'+id+'" '+(S.off[id]?'':'checked')+' aria-label="'+esc(nameOf(id))+' 인쇄에 넣기"><a href="#pg-'+id+'">'+esc(nameOf(id))+'</a>'+(ex?'<button type="button" class="ib-del" data-del="'+id+'">삭제</button>':'')+'</li>'}).join('');
@@ -782,10 +826,12 @@ function bind(){
   pages.addEventListener('keydown',function(e){var el=e.target.closest('.ed');if(el&&e.key==='Enter'&&!e.shiftKey&&/^(H1|H2|SPAN)$/.test(el.tagName)){e.preventDefault();el.blur()}});
   $('#ibAdd').addEventListener('click',function(){if(S.extra.length>=4)return;var id='x'+Date.now().toString(36);S.extra.push({id:id});save();render();var pg=$('#pg-'+id);if(pg)pg.scrollIntoView({block:'start'})});
   $('#ibReset').addEventListener('click',function(){if(!confirm('쓴 글과 사진을 모두 지우고 처음부터 다시 쓸까요? 필요하면 먼저 [백업 파일 저장]을 눌러 두세요.'))return;S=fresh();PH={};phClear();save();syncUI();render()});
-  $('#ibExport').addEventListener('click',function(){var blob=new Blob([JSON.stringify({v:1,s:S,ph:PH})],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(S.g.name||'우리원')+'_소개책자_백업.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);flash('백업 파일을 내려받았어요')});
+  $('#ibExport').addEventListener('click',function(){var blob=new Blob([JSON.stringify({v:1,s:S,ph:PH})],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(S.g.name||'우리원')+'_우리원디자인_백업.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);flash('백업 파일을 내려받았어요')});
   $('#ibImportBtn').addEventListener('click',function(){$('#ibImport').click()});
   $('#ibImport').addEventListener('change',function(){var f=this.files&&this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.s||!d.s.g)throw 0;S=d.s;['t','off','q'].forEach(function(k){if(!S[k])S[k]={}});if(!S.extra)S.extra=[];mig(S);PH=d.ph||{};phClear();Object.keys(PH).forEach(function(k){phPut(k,PH[k])});save();syncUI();render();flash('백업을 불러왔어요')}catch(e){alert('백업 파일을 읽지 못했어요. 이 화면에서 저장한 .json 파일인지 확인해 주세요.')}};r.readAsText(f)});
   $('#ibPrint').addEventListener('click',printFlow);
+  if($('#ibPubMake')){$('#ibPubMake').addEventListener('click',pubFlow);$('#ibPubAgain').addEventListener('click',pubFlow);$('#ibPubDel').addEventListener('click',pubDelete);$('#ibPubCopy').addEventListener('click',copyLink);$('#ibPubShare').addEventListener('click',pubShare);pubUI('')}
+  if($('#ibDiag'))$('#ibDiag').addEventListener('click',function(){needReg(sendDiag)});
   window.addEventListener('resize',zoom);
   window.addEventListener('beforeprint',function(){var b=$('#ibPages');if(b)b.style.zoom=1;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()});
   window.addEventListener('afterprint',zoom);
@@ -798,18 +844,58 @@ function bind(){
     if(!/^01[016789][-\s]?\d{3,4}[-\s]?\d{4}$/.test(tel))return err.textContent='휴대폰 번호를 010-0000-0000 처럼 적어 주세요.';
     if(!f.get('agree'))return err.textContent='[필수] 개인정보 수집·이용에 동의해 주셔야 등록할 수 있어요.';
     err.textContent='';var btn=$('#ibRegSend');btn.disabled=true;btn.textContent='등록 중…';
-    var body=new URLSearchParams({who:'원장님',type:f.get('type')||'',org:org,name:name,tel:tel,area:'우리 원 소개 책자',msg:'[우리 원 소개 책자 무료 이용 등록] 새 소식 받기: '+(f.get('ad')?'동의':'동의 안 함')});
-    var done=function(){try{localStorage.setItem(KEY+'-reg',JSON.stringify({at:Date.now(),org:org}))}catch(e){}btn.disabled=false;btn.textContent='등록하고 인쇄하기';dlg.close();try{window.JBStats&&JBStats.track('generate_lead',{form:'introbook'})}catch(e){}left();setTimeout(realPrint,150)};
+    var body=new URLSearchParams({who:'원장님',type:f.get('type')||'',org:org,name:name,tel:tel,area:'우리 원을 디자인해요',msg:'[우리 원을 디자인해요(소개 책자) 무료 이용 등록] 새 소식 받기: '+(f.get('ad')?'동의':'동의 안 함')});
+    var done=function(){try{localStorage.setItem(KEY+'-reg',JSON.stringify({at:Date.now(),org:org,name:name,tel:tel}))}catch(e){}btn.disabled=false;btn.textContent='등록하고 계속하기';dlg.close();try{window.JBStats&&JBStats.track('generate_lead',{form:'introbook'})}catch(e){}left();var go=afterReg;afterReg=realPrint;setTimeout(go,150)};
     fetch(FORM_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(function(r){return r.json()}).then(done).catch(done)});
 }
+function pubGet(){try{return JSON.parse(localStorage.getItem(KEY+'-pub'))||null}catch(e){return null}}
+function pubSet(v){try{if(v)localStorage.setItem(KEY+'-pub',JSON.stringify(v));else localStorage.removeItem(KEY+'-pub')}catch(e){}}
+function rpc(f,b){return fetch(SB_URL+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.text().then(function(t){var d=null;try{d=JSON.parse(t)}catch(e){}if(!r.ok)throw new Error((d&&d.message)||('HTTP '+r.status));return d})})}
+function hsh(s){var h=5381,i=0,st=Math.max(1,Math.floor(s.length/4000));for(;i<s.length;i+=st)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)+s.length.toString(36)}
+function toWebJpeg(d){return new Promise(function(res,rej){var im=new Image();im.onload=function(){var m=1100,s=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight));var c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.8)};im.onerror=rej;im.src=d})}
+function linkUrl(slug){return location.origin+'/won?b='+slug}
+function pubUI(msg,busy){var box=$('#ibPubBox');if(!box)return;var p=pubGet();var m=$('#ibPubMsg');if(m)m.textContent=msg||'';
+  $('#ibPubMake').hidden=!!p;$('#ibPubDone').hidden=!p;$('#ibPubMake').disabled=!!busy;$$('#ibPubDone button').forEach(function(b){b.disabled=!!busy});
+  if(p){$('#ibPubUrl').value=linkUrl(p.slug);$('#ibPubOpen').href=linkUrl(p.slug);var t=$('#ibPubAt');if(t)t.textContent='마지막으로 올린 때: '+new Date(p.at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}}
+function pubFlow(){ckMode='pub';var on=order().filter(function(id){return !S.off[id]});if(!on.length)return alert('링크에 담을 쪽이 없어요. [넣을 쪽 고르기]에서 한 쪽 이상 체크해 주세요.');var a=audit();if(!a.length)return afterCheck();
+  var dl=$('#ibCheck'),b=0,e=0;a.forEach(function(x){b+=x.b;e+=x.e});$('#ibCheckT').textContent='링크를 만들기 전에 확인해 주세요';
+  $('#ibCheckSum').innerHTML='아직 채우지 않은 <b>노란 빈칸 '+b+'곳</b>, <b>빈 사진 '+e+'칸</b>이 있어요. 모바일 책자에서는 노란 빈칸이 대괄호만 빠진 글자 그대로 보이고, 빈 사진 칸은 감춰져요.';
+  $('#ibCheckList').innerHTML=a.map(function(x){return '<li><span><b>'+esc(x.num)+'</b> '+esc(x.name)+'<small>'+(x.b?'빈칸 '+x.b:'')+(x.b&&x.e?' · ':'')+(x.e?'빈 사진 '+x.e:'')+'</small></span><button type="button" class="ib-btn" data-go="'+x.id+'">고치러 가기</button></li>'}).join('');
+  $('#ibCheckFold').hidden=true;$('#ibCheckGo').textContent='그래도 링크 만들기';if(dl.showModal)dl.showModal();else afterCheck()}
+function publishNow(){var p=pubGet()||{};var reg={};try{reg=JSON.parse(localStorage.getItem(KEY+'-reg'))||{}}catch(e){}
+  if(!p.token){var a=new Uint8Array(18);crypto.getRandomValues(a);p.token=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');p.ph={}}
+  var org=S.g.name||reg.org||'';pubUI('링크를 만드는 중이에요… 사진이 많으면 1분쯤 걸려요.',true);
+  var keys=[];$$('#ibPages .pg:not(.off):not(.padpg) .ph[data-p]').forEach(function(el){var k=el.dataset.p;if(PH[k]&&keys.indexOf(k)<0)keys.push(k)});
+  var first=p.slug?Promise.resolve(p.slug):rpc('ib_save',{p_slug:null,p_token:p.token,p_org:org,p_data:{v:1}});
+  first.then(function(slug){p.slug=slug;p.at=p.at||Date.now();pubSet(p);var map={},i=0;
+    function next(){if(i>=keys.length)return Promise.resolve();var k=keys[i++],h=hsh(PH[k]);if(p.ph[k]&&p.ph[k].h===h){map[k]=p.ph[k].url;return next()}
+      pubUI('사진 올리는 중… ('+i+'/'+keys.length+')',true);
+      return toWebJpeg(PH[k]).then(function(blob){var path=slug+'/'+k+'-'+h+'.jpg';return fetch(SB_URL+'/storage/v1/object/ib/'+path,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'image/jpeg'},body:blob}).then(function(r){if(!r.ok&&r.status!==409&&r.status!==400)throw new Error('사진 올리기 실패');var url=SB_URL+'/storage/v1/object/public/ib/'+path;map[k]=url;p.ph[k]={h:h,url:url}})}).then(next)}
+    return next().then(function(){var s=JSON.parse(JSON.stringify(S));return rpc('ib_save',{p_slug:slug,p_token:p.token,p_org:org,p_data:{v:1,s:s,ph:map}})})})
+  .then(function(){p.at=Date.now();pubSet(p);pubUI('✓ 링크가 준비됐어요. 복사해서 카카오톡으로 보내 보세요.');try{window.JBStats&&JBStats.track('introbook_publish',{})}catch(e){}})
+  .catch(function(err){pubSet(p.slug?p:null);pubUI('링크를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요. ('+(err&&err.message||'')+')')})}
+function pubDelete(){var p=pubGet();if(!p)return;if(!confirm('모바일 책자 링크를 지울까요? 이미 보낸 링크도 더 이상 열리지 않고, 올린 사진도 서버에서 지워져요.'))return;pubUI('지우는 중…',true);
+  rpc('ib_delete',{p_slug:p.slug,p_token:p.token}).then(function(){return fetch(SB_URL+'/storage/v1/object/list/ib',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({prefix:p.slug+'/',limit:200})}).then(function(r){return r.json()}).then(function(list){var names=(list||[]).map(function(o){return p.slug+'/'+o.name});if(!names.length)return;return fetch(SB_URL+'/storage/v1/object/ib',{method:'DELETE',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({prefixes:names})})})})
+  .then(function(){pubSet(null);pubUI('링크와 올린 사진을 지웠어요.')}).catch(function(){pubUI('지우지 못했어요. 잠시 뒤 다시 눌러 주세요.')})}
+function pubShare(){var p=pubGet();if(!p)return;var u=linkUrl(p.slug),t=(S.g.name||'우리 원')+' 소개 책자';if(navigator.share){navigator.share({title:t,text:t+'예요. 부모님이 궁금해하시는 것부터 먼저 답해 드릴게요.',url:u}).catch(function(){});return}copyLink()}
+function copyLink(){var p=pubGet();if(!p)return;var u=linkUrl(p.slug);var ok=function(){pubUI('✓ 링크를 복사했어요. 카카오톡 대화창에 붙여 넣으세요.')};if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok).catch(function(){$('#ibPubUrl').select();document.execCommand('copy');ok()});else{$('#ibPubUrl').select();document.execCommand('copy');ok()}}
+function sendDiag(){var reg={};try{reg=JSON.parse(localStorage.getItem(KEY+'-reg'))||{}}catch(e){}
+  if(!reg.tel){alert('등록 정보에 휴대폰 번호가 없어요. 상담 신청 화면으로 안내해 드릴게요.');location.href='/contact#quick-contact';return}
+  if(!confirm('등록하신 연락처('+reg.tel+')로 담당자가 연락드려요.\n우리 원 첫인상 진단을 신청할까요?'))return;
+  var body=new URLSearchParams({who:'원장님',type:'',org:reg.org||S.g.name||'',name:reg.name||'',tel:reg.tel,area:'우리 원 첫인상 진단',msg:'[우리 원 첫인상 진단 신청] 우리 원을 디자인해요에서 신청'+(pubGet()?' / 모바일 책자: '+linkUrl(pubGet().slug):'')});
+  var b=$('#ibDiag');if(b){b.disabled=true;b.textContent='신청 중…'}
+  var fin=function(){if(b){b.disabled=false;b.textContent='✓ 신청했어요'}alert('신청했어요. 담당자가 곧 연락드릴게요.');try{window.JBStats&&JBStats.track('generate_lead',{form:'introbook_diag'})}catch(e){}};
+  fetch(FORM_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(fin).catch(fin)}
 function registered(){try{return !!localStorage.getItem(KEY+'-reg')}catch(e){return false}}
-function printFlow(){var on=order().filter(function(id){return !S.off[id]});if(!on.length)return alert('인쇄할 쪽이 없어요. [넣을 쪽 고르기]에서 한 쪽 이상 체크해 주세요.');var a=audit();if(!a.length&&!S.fold)return afterCheck();
+function printFlow(){ckMode='print';var on=order().filter(function(id){return !S.off[id]});if(!on.length)return alert('인쇄할 쪽이 없어요. [넣을 쪽 고르기]에서 한 쪽 이상 체크해 주세요.');var a=audit();if(!a.length&&!S.fold)return afterCheck();
   var dl=$('#ibCheck'),ul=$('#ibCheckList'),b=0,e=0;a.forEach(function(x){b+=x.b;e+=x.e});
   $('#ibCheckSum').innerHTML=a.length?'아직 채우지 않은 <b>노란 빈칸 '+b+'곳</b>, <b>빈 사진 '+e+'칸</b>이 있어요. 이대로 인쇄하면 노란 빈칸은 대괄호 글자 그대로, 빈 사진 칸은 연한 색 네모로 찍혀요.':'✓ 빈칸과 빈 사진이 없어요.';
   ul.innerHTML=a.map(function(x){return '<li><span><b>'+esc(x.num)+'</b> '+esc(x.name)+'<small>'+(x.b?'빈칸 '+x.b:'')+(x.b&&x.e?' · ':'')+(x.e?'빈 사진 '+x.e:'')+'</small></span><button type="button" class="ib-btn" data-go="'+x.id+'">고치러 가기</button></li>'}).join('');
   var fd=$('#ibCheckFold'),p=pads();fd.hidden=!S.fold;if(S.fold)fd.innerHTML='<b>접는 소책자 인쇄</b>'+(p.length?'<p>⚠ 4쪽 단위라 '+(p.length>1?'상담 메모 '+(p.length-1)+'쪽과 ':'')+'뒷표지가 붙어 '+(on.length+p.length)+'쪽으로 인쇄돼요.</p>':'')+'<p>인쇄 창에서 <b>① 양면 인쇄</b>를 켜고 <b>② 짧은 가장자리로 넘기기</b>를 골라 주세요. 다 뽑은 뒤 순서대로 겹쳐 반으로 접으면 A5 소책자가 돼요.</p>';
-  $('#ibCheckGo').textContent=a.length?'그래도 인쇄하기':'인쇄하기';if(dl.showModal)dl.showModal();else afterCheck()}
-function afterCheck(){if(registered())return realPrint();var dlg=$('#ibReg');var o=dlg.querySelector('[name=org]');if(o&&!o.value)o.value=S.g.name||'';if(dlg.showModal)dlg.showModal();else realPrint()}
+  $('#ibCheckGo').textContent=a.length?'그래도 인쇄하기':'인쇄하기';$('#ibCheckT').textContent='인쇄 전에 확인해 주세요';if(dl.showModal)dl.showModal();else afterCheck()}
+var afterReg=realPrint,ckMode='print';
+function needReg(fn){if(registered())return fn();afterReg=fn;var dlg=$('#ibReg');var o=dlg.querySelector('[name=org]');if(o&&!o.value)o.value=S.g.name||'';if(dlg.showModal)dlg.showModal();else fn()}
+function afterCheck(){needReg(ckMode==='pub'?publishNow:realPrint)}
 function realPrint(){if(S.fold){buildFold();document.body.classList.add('ib-foldp');var st=document.createElement('style');st.id='ibFoldPage';st.textContent='@page{size:A4 landscape;margin:0}';document.body.appendChild(st);var done=function(){document.body.classList.remove('ib-foldp');var s=$('#ibFoldPage');if(s)s.remove();$('#ibFold').innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print();return}
   window.print()}
 function buildFold(){var f=$('#ibFold'),box=$('#ibPages');f.style.cssText=box.style.cssText;f.style.zoom=1;f.innerHTML='';var pgs=$$('.pg',box).filter(function(p){return !p.classList.contains('off')});while(pgs.length%4)pgs.push(null);var n=pgs.length;
@@ -817,7 +903,13 @@ function buildFold(){var f=$('#ibFold'),box=$('#ibPages');f.style.cssText=box.st
   function sheet(a,b){var s=document.createElement('div');s.className='fsheet';s.appendChild(slot(pgs[a]));s.appendChild(slot(pgs[b]));f.appendChild(s)}
   for(var i=0;i<n/4;i++){sheet(n-1-2*i,2*i);sheet(2*i+1,n-2-2*i)}}
 
-idb().then(phAll).then(function(){buildUI();syncUI();render();bind()});
+if(VIEW){var sl=new URLSearchParams(location.search).get('b')||'';var vb=$('#ibView');
+  if(!/^[a-z0-9]{6,12}$/.test(sl)){vb.innerHTML='<p class="vw-msg">주소가 올바르지 않아요. 받으신 링크를 다시 확인해 주세요.</p>'}
+  else rpc('ib_get',{p_slug:sl}).then(function(d){if(!d||!d.data||!d.data.s){vb.innerHTML='<p class="vw-msg">지워졌거나 없는 소개 책자예요.</p>';return}
+    S=d.data.s;['t','off','q','g'].forEach(function(k){if(!S[k])S[k]={}});if(!S.extra)S.extra=[];mig(S);PH=d.data.ph||{};
+    var nm=S.g.name||d.org||'우리 원';document.title=nm+' 소개 책자';var hn=$('#vwName');if(hn)hn.textContent=nm;var ht=$('#vwTel');if(ht){if(S.g.tel){ht.href='tel:'+S.g.tel.replace(/[^0-9+]/g,'');ht.hidden=false}}
+    render()}).catch(function(){vb.innerHTML='<p class="vw-msg">책자를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'})}
+else idb().then(phAll).then(function(){buildUI();syncUI();render();bind()});
 })();
 
 </script>
